@@ -1,0 +1,453 @@
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #000516;
+}
+
+.app {
+  text-align: center;
+  padding: 40px;
+  color: white;
+}
+
+h1 {
+  color: #ffffff;
+}
+
+button {
+  padding: 12px 25px;
+  margin: 5px;
+  font-size: 18px;
+  cursor: pointer;
+  background: rgb(51, 110, 112);
+  color: white;
+  border: none;
+}
+
+/* Normal selection buttons */
+button.selection-button {
+  background-color: rgb(51, 110, 112);
+  color: #222222;
+  border: 2px solid rgb(51, 110, 112);
+  padding: 10px 16px;
+  border-radius: 8px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+/* Selected category or difficulty */
+button.selection-button.selected {
+  background-color: rgb(28, 75, 77);
+  color: white;
+  border-color: rgb(28, 75, 77);
+}
+
+
+.card {
+  width: 350px;
+  min-height: 150px;
+  margin: 40px auto;
+  padding: 25px;
+  background: rgb(51, 110, 112);
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  cursor: pointer;
+  transition: transform 0.4s;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.card-front,
+.card-back {
+  text-align: center;
+}
+
+.answer {
+  margin-top: 20px;
+  font-weight: bold;
+}
+
+
+.game-title {
+  font-size: 48px;
+  font-weight: bold;
+  letter-spacing: 10px;
+  margin-bottom: 32px;
+  color: rgb(218, 208, 69);
+}
+
+.game-subtitle {
+  font-size: 20px;
+  margin-top: 15px;
+  margin-bottom: 35px;
+  color: rgb(197, 197, 186);
+}
+
+.game-mode-container {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 30px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+button.game-mode-card {
+  flex: 1;
+  max-width: 400px;
+  padding: 15px;
+  background: rgb(5, 12, 43);
+  color: rgb(195, 209, 255);
+  /* border: rgb(32, 67, 223) solid 4px; */
+  box-shadow: 0 0px 16px rgba(98, 163, 206, 0.5);
+  border-radius: 16px;
+  white-space: normal;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+button.game-mode-card:hover {
+  transform: translateY(-5px);
+  border: 2px solid rgba(73, 91, 172, 0.5);
+  box-shadow: 0 0px 16px rgba(183, 226, 255, 0.5);
+}
+
+.game-mode-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.game-mode-card h2 {
+  margin-bottom: 5px;
+}
+
+.game-mode-card p {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 650px) {
+  .game-mode-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  button.game-mode-card {
+    width: 100%;
+  }
+
+  .game-title {
+    font-size: 34px;
+  }
+}
+
+.home-button {
+  display: block;
+  margin: 25px auto 0;
+  padding: 10px 20px;
+  background: transparent;
+  color: rgb(28, 75, 77);
+  border: 2px solid rgb(28, 75, 77);
+  border-radius: 8px;
+}
+
+.home-button:hover {
+  background: rgb(28, 75, 77);
+  color: white;
+}
+
+
+/* Player Setup Screen */
+.setup-screen {
+  width: 100%;
+  max-width: 850px;
+  margin: 30px auto;
+  padding: 30px;
+  box-sizing: border-box;
+  color: #f1f5f9;
+  background: linear-gradient(145deg, #163d40, #10272f);
+  border: rgb(230, 197, 16) solid 4px;
+  border-radius: 22px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+}
+
+.setup-title {
+  margin: 0 0 8px;
+  font-size: 36px;
+  letter-spacing: 2px;
+  color: #ffffff;
+  text-align: center;
+}
+
+.setup-subtitle {
+  margin: 0 0 30px;
+  color: #b8d5d5;
+  text-align: center;
+  font-size: 16px;
+}
+
+.setup-section {
+  margin-bottom: 28px;
+}
+
+.setup-section h3 {
+  margin-bottom: 14px;
+  font-size: 19px;
+  color: #e2f5f4;
+}
+
+.play-style-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+button.play-style-card {
+  min-width: 0;
+  padding: 22px 16px;
+  color: #e2f5f4;
+  background: #20494c;
+  border: 2px solid #396669;
+  border-radius: 14px;
+  white-space: normal;
+  transition: border-color 0.2s, background-color 0.2s,
+    transform 0.2s;
+}
+
+button.play-style-card:hover {
+  transform: translateY(-2px);
+  border-color: #80d9d3;
+}
+
+button.play-style-card.selected {
+  color: #ffffff;
+  background: #176c6b;
+  border-color: #76e0d7;
+  box-shadow: 0 0 0 2px rgba(118, 224, 215, 0.12);
+}
+
+.play-style-card h4 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.play-style-card p {
+  margin: 0;
+  font-size: 14px;
+  color: #c3dddd;
+}
+
+.setup-count {
+  width: 100%;
+  max-width: 220px;
+  padding: 12px;
+  color: #ffffff;
+  background: #20494c;
+  border: 1px solid #578184;
+  border-radius: 9px;
+  font-size: 16px;
+}
+
+.player-name-list {
+  display: grid;
+  justify-content: center;
+  gap: 14px;
+}
+
+.player-name-field {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 10px;
+}
+
+.player-name-field label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #bfe4e1;
+}
+
+.player-name-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  color: #214a52;
+  font-weight: bold;
+  background: #65bbbb;
+  border: 2px solid transparent;
+  border-radius: 9px;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.player-name-field input:focus {
+  border-color: #5ed4cb;
+  box-shadow: 0 0 0 3px rgba(94, 212, 203, 0.18);
+}
+
+.setup-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.setup-actions button {
+  margin: 0;
+  padding: 12px 22px;
+  border-radius: 9px;
+}
+
+button.setup-back-button {
+  color: #d7eeee;
+  background: transparent;
+  border: 1px solid #719a9b;
+}
+
+button.setup-continue-button {
+  color: #103235;
+  background: #80e0d7;
+  font-weight: 700;
+}
+
+button.Questions-setup-button {
+  display: block;
+  margin: 20px auto 20px;
+  padding: 10px 20px;
+  background: transparent;
+  color: rgb(28, 75, 77);
+  border: 2px solid rgb(28, 75, 77);
+  border-radius: 8px;
+}
+
+button.setup-continue-button:hover {
+  background: #a1eee7;
+}
+
+@media (max-width: 600px) {
+  .setup-screen {
+    margin: 15px auto;
+    padding: 22px 16px;
+  }
+
+  .setup-title {
+    font-size: 28px;
+  }
+
+  .play-style-options {
+    grid-template-columns: 1fr;
+  }
+
+  .setup-actions button {
+    padding: 11px 14px;
+    font-size: 15px;
+  }
+}
+
+
+/* Maze board size selection */
+.board-size-selection {
+  margin: 24px 0;
+}
+
+.board-size-selection p {
+  margin-bottom: 12px;
+}
+
+.board-size-options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.board-size-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px 8px;
+  border: 2px solid #578184;
+  border-radius: 10px;
+  background: #163d40;
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.board-size-card strong {
+  font-size: 17px;
+}
+
+.board-size-card span {
+  font-size: 13px;
+}
+
+.board-size-card:hover {
+  background: #24565a;
+}
+
+.board-size-card.selected {
+  border-color: #e9c46a;
+  background: #28645d;
+  box-shadow: 0 0 0 2px #e9c46a;
+}
+
+@media (max-width: 500px) {
+  .board-size-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Player color selection */
+.player-color-settings input[type="color"] {
+  width: 32px;
+  height: 32px;
+  padding: 2px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.player-color-settings input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.player-color-settings input[type="color"]::-webkit-color-swatch {
+  border: 2px solid #888;
+  border-radius: 50%;
+}
+
+.player-color-settings input[type="color"]::-moz-color-swatch {
+  border: 2px solid #888;
+  border-radius: 50%;
+}
+
+.player-color-settings {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 10px;
+}
+
+.player-color-settings label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.player-color-settings input[type="color"] {
+  flex-shrink: 0;
+}
