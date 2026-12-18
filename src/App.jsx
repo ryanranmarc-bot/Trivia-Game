@@ -141,7 +141,7 @@ function App() {
                 alt="Maze Mode"
                 className="game-mode-image"
               />
-              <h2>Maze Mode</h2>
+              <h2 className="game-mode-title">Maze Mode</h2>
               <p>Answer. Move. Escape.</p>
             </button>
 
@@ -157,7 +157,7 @@ function App() {
                 alt="Board Game"
                 className="game-mode-image"
               />
-              <h2>Board Game</h2>
+              <h2 className="game-mode-title">Board Game</h2>
               <p>Answer your way to victory.</p>
             </button>
           </div>

@@ -42,6 +42,7 @@ button.selection-button.selected {
 }
 
 
+
 .card {
   width: 350px;
   min-height: 150px;
@@ -52,6 +53,13 @@ button.selection-button.selected {
   box-shadow: 0 5px 15px rgba(0,0,0,0.2);
   cursor: pointer;
   transition: transform 0.4s;
+}
+
+@media (max-width: 400px) {
+  .card {
+    width: 50%;
+    padding: 20px;
+  }
 }
 
 .card:hover {
@@ -68,6 +76,11 @@ button.selection-button.selected {
   font-weight: bold;
 }
 
+.game-mode-title {
+  font-size: 24px;
+  font-weight: bold;
+  padding-top: 15px;
+}
 
 .game-title {
   font-size: 48px;
