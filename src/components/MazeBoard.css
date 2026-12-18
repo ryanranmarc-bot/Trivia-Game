@@ -124,7 +124,8 @@
 }
 
 .maze-cell.player {
-  background: #23966c;
+  /* background: #23966c; */
+  background: #929997;
   color: white;
   outline: 2px solid #ffffff;
   outline-offset: -3px;
