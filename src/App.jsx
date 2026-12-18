@@ -125,18 +125,6 @@ function App() {
 
       {screen === "home" && (
         <>
-
-          <svg class="crest" viewBox="0 0 44 44" aria-hidden="true">
-            <defs>
-              <linearGradient id="crest-gold" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#fff1a8" />
-                <stop offset="1" stop-color="#b8860b" />
-              </linearGradient>
-            </defs>
-            <circle cx="22" cy="22" r="19" fill="none" stroke="url(#crest-gold)" stroke-width="2.5" />
-            <circle cx="22" cy="22" r="14.5" fill="none" stroke="url(#crest-gold)" stroke-width="1" opacity=".6" />
-            <text x="22" y="30" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="900" font-size="22" fill="url(#crest-gold)">?</text>
-          </svg>
           <h1 class="game-title">Trivia Quest</h1>
           <p className="game-subtitle">Choose Your Adventure</p>
 
