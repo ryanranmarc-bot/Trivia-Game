@@ -226,7 +226,7 @@
 
 /* Enlarge the visible maze window */
 .maze-container:fullscreen .maze-viewport {
-  width: min(70vh, 80vw);
+  width: min(50vh, 80vw);
   max-width: none;
   flex: 0 0 auto;
 }
