@@ -57,7 +57,7 @@ button.selection-button.selected {
 
 @media (max-width: 600px) {
   .card {
-    width: 50%;
+    width: 75%;
     padding: 20px;
   }
 }
