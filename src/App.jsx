@@ -5,8 +5,18 @@ import questions from "./data";
 import QuestionCard from "./components/QuestionCard";
 import MazeBoard, { generateMaze } from "./components/MazeBoard";
 
+const pictureGuesserImages = Object.values(
+  import.meta.glob("./assets/picture-guesser/**/*.{jpg,jpeg,png,webp}", {
+    eager: true,
+    import: "default",
+    query: "?url",
+  })
+);
+
 function App() {
   const [question, setQuestion] = useState(null);
+  const [pictureGuesserImage, setPictureGuesserImage] = useState(null);
+  const [pictureGuesserRound, setPictureGuesserRound] = useState(0);
   const [showAnswer, setShowAnswer] = useState(false);
   const [category, setCategory] = useState("All");
   const [usedQuestions, setUsedQuestions] = useState([]);
@@ -49,6 +59,16 @@ function App() {
     { row: 1, col: 1 },
     { row: 1, col: 1 },
   ]);
+
+  function choosePictureGuesserImage() {
+    if (pictureGuesserImages.length === 0) {
+      throw new Error("No Picture Guesser images are available.");
+    }
+
+    const randomIndex = Math.floor(Math.random() * pictureGuesserImages.length);
+    setPictureGuesserImage(pictureGuesserImages[randomIndex]);
+    setPictureGuesserRound((round) => round + 1);
+  }
 
   function generateQuestion() {
     const filteredQuestions = questions.filter((q) => {
@@ -353,6 +373,16 @@ function App() {
             <button
               className="continue-setup-button"
               onClick={() => {
+                if (gameMode === "picture") {
+                  if (!window.confirm("Are you sure you want to play Picture Guesser?")) {
+                    return;
+                  }
+
+                  choosePictureGuesserImage();
+                  setScreen("pictureGuesser");
+                  return;
+                }
+
                 setCurrentPlayerIndex(0);
                 setTurnDifficulty(null);
                 setQuestion(null);
@@ -382,6 +412,31 @@ function App() {
       )
       }
 
+      {screen === "pictureGuesser" && pictureGuesserImage && (
+        <div className="setup-screen picture-guesser-screen">
+          <h1 className="setup-title">Picture Guesser</h1>
+          <p>Guess the movie or TV show!</p>
+          <img
+            key={pictureGuesserRound}
+            className="picture-guesser-image"
+            src={pictureGuesserImage}
+            alt="Picture Guesser clue"
+          />
+          <div className="setup-actions">
+            <button
+              className="setup-back-button"
+              onClick={() => setScreen("setup")}
+            >
+              Back to Setup
+            </button>
+            <button
+              onClick={choosePictureGuesserImage}
+            >
+              Next Picture
+            </button>
+          </div>
+        </div>
+      )}
 
       {
         screen === "turnDifficulty" && (

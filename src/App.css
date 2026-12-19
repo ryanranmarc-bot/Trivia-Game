@@ -244,6 +244,12 @@ button.game-mode-card:hover {
   box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
 }
 
+.setup-screen.picture-guesser-screen {
+  background:#000516;
+  border: rgb(16, 91, 230) solid 4px;
+  box-shadow: 0 18px 45px rgba(134, 141, 150, 0.25);
+}
+
 .setup-title {
   margin: 0 0 8px;
   font-size: 36px;
@@ -655,6 +661,30 @@ button.continue-setup-button {
   font-weight: 600;
   border-radius: 10px;
   color: black;
+}
+
+.picture-guesser-screen > p {
+  color: #b8d5d5;
+}
+
+.picture-guesser-image {
+  display: block;
+  max-width: 100%;
+  max-height: 65vh;
+  margin: 24px auto;
+  object-fit: contain;
+  border-radius: 12px;
+  animation: picture-guesser-reveal 10s linear forwards;
+}
+
+@keyframes picture-guesser-reveal {
+  from {
+    filter: blur(30px);
+  }
+
+  to {
+    filter: blur(0);
+  }
 }
 
 /* For screens with a min-width of 600px */
