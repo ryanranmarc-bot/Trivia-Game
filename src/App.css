@@ -735,9 +735,12 @@ button.continue-setup-button {
     flex-direction: column;
   }
 
+  .setup-count {
+    margin-bottom: 10px;
+  }
+
   .setup-count button {
     min-height: 44px;   /* comfortable tap size */
-    margin-bottom: 10px;
   }
 
   /* Player rows: color circle + name fill the width */
