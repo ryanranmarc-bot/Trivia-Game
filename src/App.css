@@ -6,6 +6,11 @@
     --gold-3: #b8860b;
 }
 
+:root {
+  --cinzel-font: "Cinzel", Georgia, serif;
+  --nunito-font: "Nunito", Georgia, serif;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -91,23 +96,23 @@ button.selection-button.selected {
 
 .game-mode-title {
   font-size: 24px;
-  font-family: "Nunito", Georgia, serif;
+  font-family: var(--nunito-font);
   font-weight: bold;
   padding-top: 15px;
 }
 
 .game-mode-description {
   font-size: 16px;
-  font-family: "Nunito", Georgia, serif;
+  font-family: var(--nunito-font);
   color: #b8d5d5;
 }
 
-h1.game-title,
-.game-title h1 {
+h1.title,
+.title h1 {
     margin: 0;
-    font-family: "Cinzel", Georgia, serif;
+    font-family: var(--cinzel-font);
     font-weight: 900;
-    font-size: clamp(2.6rem, 8vw, 5rem);
+    font-size: 60px;
     letter-spacing: .12em;
     line-height: 1;
     text-transform: uppercase;
@@ -120,7 +125,24 @@ h1.game-title,
     position: relative;
 }
 
-.game-subtitle {
+.player-setup-title {
+  margin: 0;
+  font-family: var(--cinzel-font);
+  font-weight: 900;
+  font-size: 32px;
+  letter-spacing: .12em;
+  line-height: 1;
+  text-transform: uppercase;
+  padding-left: .12em;
+  background: linear-gradient(180deg, var(--gold-1) 0%, var(--gold-2) 48%, var(--gold-3) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, .5)) drop-shadow(0 0 22px rgba(240, 201, 60, .28));
+}
+
+.game-subtitle,
+.player-setup-subtitle {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -134,14 +156,17 @@ h1.game-title,
 }
 
 .game-subtitle::before,
-.game-subtitle::after {
+.game-subtitle::after,
+.player-setup-subtitle::before,
+.player-setup-subtitle::after {
   content: "";
   flex: 1;
   height: 1px;
   background: linear-gradient(90deg, transparent, rgba(159, 184, 255, .55));
 }
 
-.game-subtitle::after {
+.game-subtitle::after,
+.player-setup-subtitle::after {
   transform: scaleX(-1);
 }
 
@@ -256,19 +281,49 @@ button.game-mode-card:hover {
   color: #e2f5f4;
 }
 
+.play-style-selection {
+  height: 60%;
+  width: auto;
+  margin: 20px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-direction: row;
+  border: 2px solid #051136;
+  font-size: 19px;
+  background-color: #01071b;;
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.play-style-title {
+  font-family: var(--nunito-font);
+  margin: 0;              /* removes the default top margin that pushes it down */
+  padding-right: 100px;
+  text-align: left;
+  line-height: 1;         /* removes extra space above the letters */
+}
+
 .play-style-options {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-direction: row;
   gap: 16px;
+  margin-left: auto;   /* pushes the cards to the right edge */
 }
 
 button.play-style-card {
-  min-width: 0;
-  padding: 22px 16px;
+  width: 310px;
+  height: 75px;
+  align-items: right;
+  display: flex;
+  flex-direction: row;
+  padding: 10px;
   color: #e2f5f4;
-  background: #20494c;
-  border: 2px solid #396669;
-  border-radius: 14px;
+  font-size: 20px;
+  font-family: var(--nunito-font);
+  background: #01081f;;
+  border: 2px solid #051136;
+  border-radius: 12px;
   white-space: normal;
   transition: border-color 0.2s, background-color 0.2s,
     transform 0.2s;
@@ -276,14 +331,14 @@ button.play-style-card {
 
 button.play-style-card:hover {
   transform: translateY(-2px);
-  border-color: #80d9d3;
+  border-color: var(--gold-1);
 }
 
 button.play-style-card.selected {
   color: #ffffff;
-  background: #176c6b;
-  border-color: #76e0d7;
-  box-shadow: 0 0 0 2px rgba(118, 224, 215, 0.12);
+  font-family: var(--nunito-font);
+  background: #010511;;
+  border-color: var(--gold-3);
 }
 
 .play-style-card h4 {

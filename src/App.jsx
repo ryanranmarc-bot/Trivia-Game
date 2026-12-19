@@ -125,7 +125,7 @@ function App() {
 
       {screen === "home" && (
         <>
-          <h1 class="game-title">Trivia Quest</h1>
+          <h1 class="title">Trivia Quest</h1>
           <p className="game-subtitle">Choose Your Adventure</p>
 
           <div className="game-mode-container">
@@ -164,15 +164,20 @@ function App() {
         </>
       )}
 
-      {screen === "setup" && (
-        <div className="setup-screen">
-          <h1 className="setup-title">PLAYER SETUP</h1>
-          <p className="setup-subtitle">
-            Choose your players and get ready to play.
-          </p>
 
-          <div>
-            <h3>How are you playing?</h3>
+
+      {screen === "setup" && (
+        <div className="title-screen">
+          <header>
+            <h2 className="player-setup-title">PLAYER SETUP</h2>
+            <p className="player-setup-subtitle">
+              Choose how you want to play
+            </p>
+          </header>
+
+          
+            <div className="play-style-selection">
+              <h3 className="play-style-title">Play Style</h3>
 
             <button
               className={`play-style-card ${playStyle === "individual" ? "selected" : ""
