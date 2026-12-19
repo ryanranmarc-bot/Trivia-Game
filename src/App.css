@@ -1,14 +1,14 @@
-
 /* For TRIVIA QUEST title gradient */
 :root {
-    --gold-1: #fff1a8;
-    --gold-2: #f0c93c;
-    --gold-3: #b8860b;
-}
+  --gold-1: #fff1a8;
+  --gold-2: #f0c93c;
+  --gold-3: #b8860b;
 
-:root {
   --cinzel-font: "Cinzel", Georgia, serif;
   --nunito-font: "Nunito", Georgia, serif;
+
+  --background-color: #081333;
+  --nonselected-background: #132047;
 }
 
 body {
@@ -30,16 +30,6 @@ body {
 
 h1 {
   color: #ffffff;
-}
-
-button {
-  padding: 12px 25px;
-  margin: 5px;
-  font-size: 18px;
-  cursor: pointer;
-  background: rgb(51, 110, 112);
-  color: white;
-  border: none;
 }
 
 /* Normal selection buttons */
@@ -68,7 +58,7 @@ button.selection-button.selected {
   padding: 25px;
   background: rgb(51, 110, 112);
   border-radius: 15px;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
   cursor: pointer;
   transition: transform 0.4s;
 }
@@ -109,20 +99,20 @@ button.selection-button.selected {
 
 h1.title,
 .title h1 {
-    margin: 0;
-    font-family: var(--cinzel-font);
-    font-weight: 900;
-    font-size: 60px;
-    letter-spacing: .12em;
-    line-height: 1;
-    text-transform: uppercase;
-    padding-left: .12em;
-    background: linear-gradient(180deg, var(--gold-1) 0%, var(--gold-2) 48%, var(--gold-3) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    filter: drop-shadow(0 2px 0 rgba(0, 0, 0, .5)) drop-shadow(0 0 22px rgba(240, 201, 60, .28));
-    position: relative;
+  margin: 0;
+  font-family: var(--cinzel-font);
+  font-weight: 900;
+  font-size: 60px;
+  letter-spacing: .12em;
+  line-height: 1;
+  text-transform: uppercase;
+  padding-left: .12em;
+  background: linear-gradient(180deg, var(--gold-1) 0%, var(--gold-2) 48%, var(--gold-3) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, .5)) drop-shadow(0 0 22px rgba(240, 201, 60, .28));
+  position: relative;
 }
 
 .player-setup-title {
@@ -227,13 +217,11 @@ button.game-mode-card:hover {
 }
 
 .home-button {
-  display: block;
-  margin: 25px auto 0;
-  padding: 10px 20px;
   background: transparent;
-  color: rgb(28, 75, 77);
-  border: 2px solid rgb(28, 75, 77);
-  border-radius: 8px;
+  color: #9fb8ff;
+  font-family: var(--nunito-font);
+  display: flex;
+
 }
 
 .home-button:hover {
@@ -291,7 +279,7 @@ button.game-mode-card:hover {
   border: 2px solid #0a1b4e;
   border-bottom: 1px solid #0a1b4e;
   font-size: 19px;
-  background-color: #01071b;;
+  background: var(--background-color);
   border-radius: 14px;
   border-bottom-left-radius: 0px;
   border-bottom-right-radius: 0px;
@@ -299,45 +287,55 @@ button.game-mode-card:hover {
 }
 
 .players-selection {
-  width: auto;
   margin: 0 20px 0px 20px;
-  display: flex;
-  align-items: flex-start;
-  justify-content: flex-start;
-  flex-direction: row;
   border: 2px solid #0a1b4e;
   border-top: 1px solid #0a1b4e;
+  border-bottom: 1px solid #0a1b4e;
   font-size: 19px;
-  background-color: #01071b;;
-  border-radius: 14px;
-  border-top-left-radius: 0px;
-  border-top-right-radius: 0px;
+  background: var(--background-color);
   padding: 20px;
 }
 
+.player-count-selection {
+  display: flex;
+  flex-direction: row;
+
+}
+
 .play-style-title {
+  width: 240px;
   font-family: var(--nunito-font);
   font-size: 18px;
-  margin: 0;              /* removes the default top margin that pushes it down */
-  padding-right: 130px;
+  margin: 0;
+  /* removes the default top margin that pushes it down */
   text-align: left;
-  line-height: 1;         /* removes extra space above the letters */
+  line-height: 1;
+  /* removes extra space above the letters */
 }
 
 .player-count-title {
+  min-width: 240px;
   font-family: var(--nunito-font);
   font-size: 18px;
-  margin: 0;              /* removes the default top margin that pushes it down */
-  padding-right: 130px;
+  margin: 0;
+  /* removes the default top margin that pushes it down */
   text-align: left;
-  line-height: 1;         /* removes extra space above the letters */
+  line-height: 1;
+  /* removes extra space above the letters */
+}
+
+.player-count-setup {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
 .setup-count {
-  width: 100%;
+  width: 130px;
   display: flex;
+  overflow: hidden;
   align-items: center;
-  background: #01081f;
+  background: var(--background-color);
   border: 2px solid #0a1b4e;
   border-radius: 12px;
   display: flex;
@@ -346,26 +344,46 @@ button.game-mode-card:hover {
   margin-top: 10px;
 }
 
+button {
+  padding: 10px 16px;
+  font-size: 18px;
+  cursor: pointer;
+  background: #1e2436;
+  color: white;
+  border: none;
+}
+
+.setup-count span {
+  width: 100%;
+}
+
 .play-style-options {
   display: flex;
   flex-direction: row;
   gap: 16px;
-  margin-left: auto;   /* pushes the cards to the right edge */
+  margin-left: auto;
+  /* pushes the cards to the right edge */
 }
 
 button.play-style-card {
-  width: 350px;
+  width: 100%;
   height: 75px;
-  padding: 10px;
   color: #e2f5f4;
+  margin-right: 10px;
   font-size: 20px;
   font-family: var(--nunito-font);
   font-weight: bold;
-  background: #01081f;;
+  background: var(--nonselected-background);
   border: 2px solid #0a1b4e;
   border-radius: 12px;
   transition: border-color 0.2s, background-color 0.2s,
     transform 0.2s;
+}
+
+.play-style-buttons {
+  display: flex;
+  flex-direction: row;
+  flex-grow: 1
 }
 
 button.play-style-card:hover {
@@ -376,7 +394,7 @@ button.play-style-card:hover {
 button.play-style-card.selected {
   color: #ffffff;
   font-family: var(--nunito-font);
-  background: #3f4864;
+  background: #1e2436;
   border-color: var(--gold-3);
 }
 
@@ -401,8 +419,8 @@ button.play-style-card.selected {
 
 .player-name-field {
   display: flex;
-  flex-direction: column;
-  width: 70%;
+  flex-direction: row;
+  width: 80%;
   gap: 10px;
 }
 
@@ -413,8 +431,8 @@ button.play-style-card.selected {
   color: #ffffff;
   font-family: var(--nunito-font);
   font-weight: bold;
-  background: #3f4864;
-  border: 2px solid transparent;
+  background: #1e2436;
+  border: 2px solid #0a1b4e;
   border-radius: 9px;
   font-size: 16px;
   outline: none;
@@ -424,6 +442,56 @@ button.play-style-card.selected {
 .player-name-field input:focus {
   border-color: #5ed4cb;
   box-shadow: 0 0 0 3px rgba(94, 212, 203, 0.18);
+}
+
+/* Player color selection */
+.player-color-settings input[type="color"] {
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  margin-bottom: 10px;
+  border: 3px solid var(--gold-3);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.player-color-settings input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.player-color-settings input[type="color"]::-webkit-color-swatch {
+  border-radius: 50%;
+}
+
+.player-color-settings input[type="color"]::-moz-color-swatch {
+  border-radius: 50%;
+  border: 3px solid var(--gold-3);
+}
+
+
+.player-color-settings {
+  order: -1;
+  /* Moves the color settings to the left of the name input */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 10px;
+}
+
+.player-color-settings label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.player-color-settings input[type="color"] {
+  flex-shrink: 0;
 }
 
 .setup-actions {
@@ -449,16 +517,6 @@ button.setup-continue-button {
   color: #103235;
   background: #80e0d7;
   font-weight: 700;
-}
-
-button.Questions-setup-button {
-  display: block;
-  margin: 20px auto 20px;
-  padding: 10px 20px;
-  background: transparent;
-  color: rgb(28, 75, 77);
-  border: 2px solid rgb(28, 75, 77);
-  border-radius: 8px;
 }
 
 button.setup-continue-button:hover {
@@ -488,34 +546,67 @@ button.setup-continue-button:hover {
 
 /* Maze board size selection */
 .board-size-selection {
-  margin: 24px 0;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  margin: 0 20px;
+  border: 2px solid #0a1b4e;
+  border-top: 1px solid #0a1b4e;
+  border-bottom: 1px solid #0a1b4e;
+  font-size: 19px;
+  background: var(--background-color);
+  padding: 20px;
 }
 
-.board-size-selection p {
-  margin-bottom: 12px;
+.board-size-title {
+  flex: 0 0 240px;
+  font-family: var(--nunito-font);
+  font-size: 18px;
+  margin: 0;
+  text-align: left;
+  line-height: 1;
 }
 
 .board-size-options {
+  flex: 1;
+  min-width: 0;
+  /* lets the grid shrink inside the flex parent */
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
-  max-width: 600px;
-  margin: 0 auto;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+}
+
+button.board-size-card.selected {
+  color: #ffffff;
+  font-family: var(--nunito-font);
+  background: #2a3144;
+  border-color: var(--gold-3);
 }
 
 .board-size-card {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 14px 8px;
-  border: 2px solid #578184;
-  border-radius: 10px;
-  background: #163d40;
-  color: white;
-  cursor: pointer;
-  transition: background 0.2s, border-color 0.2s;
+  text-align: left;
+  padding: 16px;
+  background: var(--nonselected-background);
+  border-radius: 12px;
+  border: 2px solid #0a1b4e;
+  /* removed width: 150px and height: 100% so the grid controls the size */
+}
+
+@media (max-width: 700px) {
+  .board-size-selection {
+    flex-direction: column;
+  }
+
+  .board-size-title {
+    flex: none;
+    min-width: 0;
+  }
+
+  .board-size-options {
+    width: 100%;
+  }
 }
 
 .board-size-card strong {
@@ -526,65 +617,42 @@ button.setup-continue-button:hover {
   font-size: 13px;
 }
 
-.board-size-card:hover {
-  background: #24565a;
-}
-
-.board-size-card.selected {
-  border-color: #e9c46a;
-  background: #28645d;
-  box-shadow: 0 0 0 2px #e9c46a;
-}
-
 @media (max-width: 500px) {
   .board-size-options {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-/* Player color selection */
-.player-color-settings input[type="color"] {
-  width: 32px;
-  height: 32px;
-  padding: 2px;
-  border: none;
-  border-radius: 50%;
+.setup-footer {
+  width: auto;
+  margin: 0px 20px 0px 20px;
+  display: flex;
+  justify-content: right;
+  flex-direction: row;
+  border: 2px solid #0a1b4e;
+  font-size: 19px;
+  background: var(--background-color);
+  border-radius: 14px;
+  border-top-left-radius: 0px;
+  border-top-right-radius: 0px;
+  padding: 20px;
+}
+
+button.Questions-setup-button {
   background: transparent;
-  cursor: pointer;
-  appearance: none;
-  -webkit-appearance: none;
+  margin-right: 12px;
+  font-family: var(--nunito-font);
+  font-weight: 600;
+  color: white;
+  border: 2px solid #0a1b4e;
+  border-radius: 10px;
 }
 
-.player-color-settings input[type="color"]::-webkit-color-swatch-wrapper {
-  padding: 0;
-}
-
-.player-color-settings input[type="color"]::-webkit-color-swatch {
-  border: 2px solid #888;
-  border-radius: 50%;
-}
-
-.player-color-settings input[type="color"]::-moz-color-swatch {
-  border: 2px solid #888;
-  border-radius: 50%;
-}
-
-.player-color-settings {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 24px;
-  margin-top: 10px;
-}
-
-.player-color-settings label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
-  white-space: nowrap;
-}
-
-.player-color-settings input[type="color"] {
-  flex-shrink: 0;
+button.continue-setup-button {
+  background: linear-gradient(180deg, var(--gold-1), var(--gold-2) 55%, var(--gold-3));
+  width: 125px;
+  font-family: var(--nunito-font);
+  font-weight: 600;
+  border-radius: 10px;
+  color: black;
 }

@@ -36,11 +36,9 @@ function App() {
     );
   };
 
-  const [playerColors, setPlayerColors] = useState([
-    { circle: "#f59e0b" },
-    { circle: "#ef4444" },
-    { circle: "#9333ea" },
-  ]);
+  const [playerColors, setPlayerColors] = useState(
+    Array.from({ length: 6 }, () => ({ circle: "#f8f8f8" }))
+  );
 
   const [currentPlayerIndex, setCurrentPlayerIndex] = useState(0);
   const [turnDifficulty, setTurnDifficulty] = useState(null);
@@ -137,7 +135,7 @@ function App() {
 
       {screen === "home" && (
         <>
-          <h1 class="title">Trivia Quest</h1>
+          <h1 className="title">Trivia Quest</h1>
           <p className="game-subtitle">Choose Your Adventure</p>
 
           <div className="game-mode-container">
@@ -179,7 +177,16 @@ function App() {
 
 
       {screen === "setup" && (
+
         <div className="title-screen">
+
+          <button
+            className="home-button"
+            onClick={() => setScreen("home")}
+          >
+            ← Back
+          </button>
+
           <header>
             <h2 className="player-setup-title">PLAYER SETUP</h2>
             <p className="player-setup-subtitle">
@@ -190,106 +197,107 @@ function App() {
           <div className="play-style-selection">
             <h3 className="play-style-title">Play Style</h3>
 
-            <button
-              className={`play-style-card ${playStyle === "individual" ? "selected" : ""
-                }`}
-              onClick={() => {
-                setPlayStyle("individual");
-                setPlayerCount(3);
-                setPlayerNames(["Player 1", "Player 2", "Player 3"]);
-              }}
-            >
-              Individual Players
-            </button>
+            <div className="play-style-buttons">
+              <button
+                className={`play-style-card ${playStyle === "individual" ? "selected" : ""
+                  }`}
+                onClick={() => {
+                  setPlayStyle("individual");
+                  setPlayerCount(1);
+                  setPlayerNames(["Player 1"]);
+                }}
+              >
+                Individual Players
+              </button>
 
-            <button
-              className={`play-style-card ${playStyle === "teams" ? "selected" : ""
-                }`}
-              onClick={() => {
-                setPlayStyle("teams");
-                setPlayerCount(2);
-                setPlayerNames(["Team 1", "Team 2"]);
-              }}
-            >
-              Teams
-            </button>
+              <button
+                className={`play-style-card ${playStyle === "teams" ? "selected" : ""
+                  }`}
+                onClick={() => {
+                  setPlayStyle("teams");
+                  setPlayerCount(1);
+                  setPlayerNames(["Team 1"]);
+                }}
+              >
+                Teams
+              </button>
+            </div>
           </div>
 
           <div className="players-selection">
-            <div>
+            <div className="player-count-selection">
               <h3 className="player-count-title">
                 {playStyle === "individual"
                   ? "Players"
                   : "Teams"}
               </h3>
 
-              <div className="setup-count">
-                <button
-                  type="button"
-                  onClick={() => handleCountChange(playerCount - 1)}
-                  disabled={playerCount <= 1}
-                >
-                  -
-                </button>
+              <div className="player-count-setup">
+                <div className="setup-count">
+                  <button
+                    type="button"
+                    onClick={() => handleCountChange(playerCount - 1)}
+                    disabled={playerCount <= 1}
+                  >
+                    -
+                  </button>
 
-                <span>{playerCount}</span>
+                  <span>{playerCount}</span>
 
-                <button
-                  type="button"
-                  onClick={() => handleCountChange(playerCount + 1)}
-                  disabled={playerCount >= 6}
-                >
-                  +
-                </button>
-              </div>
-            </div>
-
-            <div className="player-name-list">
-
-              {playerNames.map((name, index) => (
-                <div className="player-name-field" key={index}>
-
-                  <input
-                    type="text"
-                    value={name}
-                    onChange={(e) => {
-                      const updatedNames = [...playerNames];
-                      updatedNames[index] = e.target.value;
-                      setPlayerNames(updatedNames);
-                    }}
-                    placeholder="Enter name"
-                  />
-
-                  <div className="player-color-settings">
-                    <label>
-                      Circle Color
-                      <input
-                        type="color"
-                        value={playerColors[index]?.circle || "#f59e0b"}
-                        onChange={(e) => {
-                          const updatedColors = [...playerColors];
-                          updatedColors[index] = {
-                            ...updatedColors[index],
-                            circle: e.target.value,
-                          };
-                          setPlayerColors(updatedColors);
-                        }}
-                      />
-                    </label>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleCountChange(playerCount + 1)}
+                    disabled={playerCount >= 6}
+                  >
+                    +
+                  </button>
                 </div>
-              ))}
+
+
+                <div className="player-name-list">
+
+                  {playerNames.map((name, index) => (
+                    <div className="player-name-field" key={index}>
+
+                      <input
+                        type="text"
+                        value={name}
+                        onChange={(e) => {
+                          const updatedNames = [...playerNames];
+                          updatedNames[index] = e.target.value;
+                          setPlayerNames(updatedNames);
+                        }}
+                        placeholder="Enter name"
+                      />
+
+                      <div className="player-color-settings">
+                        <input
+                          type="color"
+                          value={playerColors[index]?.circle || "#f8f8f8"}
+                          onChange={(e) => {
+                            const updatedColors = [...playerColors];
+                            updatedColors[index] = {
+                              ...updatedColors[index],
+                              circle: e.target.value,
+                            };
+                            setPlayerColors(updatedColors);
+                          }}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
 
           {gameMode === "maze" && (
             <div className="board-size-selection">
-              <h3>Maze Size</h3>
-              <p>Choose the size of your maze.</p>
 
+              <h3 className="board-size-title">Maze Size</h3>
 
               <div className="board-size-options">
-                {[9, 15, 21, 30].map((size) => (
+                {[9, 15, 21, 30, 50].map((size) => (
                   <button
                     key={size}
                     type="button"
@@ -305,7 +313,11 @@ function App() {
                           ? " Medium"
                           : size === 21
                             ? " Large"
-                            : " Extra Large"}
+                            : size === 30
+                              ? " Extra Large"
+                              : size === 50
+                                ? " Huge"
+                                : ""}
                     </span>
                   </button>
                 ))}
@@ -313,49 +325,43 @@ function App() {
             </div>
           )}
 
-          <button
-            className="Questions-setup-button"
-            onClick={() => setScreen("menu")}
-          >
-            Questions Setup
-          </button>
+          <div className="setup-footer">
 
-          <button
-            className="home-button"
-            onClick={() => setScreen("home")}
-          >
-            ← Back to Home
-          </button>
+            <button
+              className="Questions-setup-button"
+              onClick={() => setScreen("menu")}
+            >
+              Question Setup
+            </button>
 
+            <button
+              className="continue-setup-button"
+              onClick={() => {
+                setCurrentPlayerIndex(0);
+                setTurnDifficulty(null);
+                setQuestion(null);
+                setShowAnswer(false);
+                setUsedQuestions([]);
 
+                setPlayerPositions(
+                  Array.from({ length: playerCount }, () => ({
+                    row: 1,
+                    col: 1,
+                  }))
+                );
 
-          <button
-            className="selection-button"
-            onClick={() => {
-              setCurrentPlayerIndex(0);
-              setTurnDifficulty(null);
-              setQuestion(null);
-              setShowAnswer(false);
-              setUsedQuestions([]);
+                setMaze(generateMaze(boardSize));
 
-              setPlayerPositions(
-                Array.from({ length: playerCount }, () => ({
-                  row: 1,
-                  col: 1,
-                }))
-              );
-
-              setMaze(generateMaze(boardSize));
-
-              if (gameMode === "maze") {
-                setScreen("maze");
-              } else {
-                setScreen("turnDifficulty");
-              }
-            }}
-          >
-            Continue →
-          </button>
+                if (gameMode === "maze") {
+                  setScreen("maze");
+                } else {
+                  setScreen("turnDifficulty");
+                }
+              }}
+            >
+              Continue
+            </button>
+          </div>
         </div>
       )
       }
