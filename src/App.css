@@ -225,8 +225,9 @@ button.game-mode-card:hover {
 }
 
 .home-button:hover {
-  background: rgb(28, 75, 77);
+  background: rgba(157, 157, 226, 0.15);
   color: white;
+  border-radius: 8px;
 }
 
 
