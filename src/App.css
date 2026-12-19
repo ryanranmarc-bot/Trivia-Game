@@ -737,6 +737,7 @@ button.continue-setup-button {
 
   .setup-count button {
     min-height: 44px;   /* comfortable tap size */
+    margin-bottom: 10px;
   }
 
   /* Player rows: color circle + name fill the width */
@@ -746,7 +747,7 @@ button.continue-setup-button {
 
   .player-name-field {
     width: 100%;
-    margin-top: 10px;
+    margin-top: 0;
     align-items: center;
   }
 
