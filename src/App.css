@@ -726,7 +726,7 @@ button.continue-setup-button {
     width: 100%;
     height: auto;
     min-height: 56px;
-    margin-right: 0;
+    margin-right: 10px;
     font-size: 18px;
   }
 
