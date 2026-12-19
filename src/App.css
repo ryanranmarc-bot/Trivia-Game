@@ -657,3 +657,125 @@ button.continue-setup-button {
   border-radius: 10px;
   color: black;
 }
+
+/* For screens with a min-width of 600px */
+
+/* ===== Phones (600px and under) ===== */
+@media (max-width: 600px) {
+
+  .app {
+    padding: 16px 12px;
+  }
+
+  /* Titles: smaller so they don't wrap awkwardly */
+  h1.title,
+  .title h1 {
+    font-size: 34px;
+    letter-spacing: .08em;
+  }
+
+  .player-setup-title {
+    font-size: 24px;
+    letter-spacing: .08em;
+  }
+
+  .game-subtitle,
+  .player-setup-subtitle {
+    font-size: 1rem;
+    gap: 10px;
+    margin: 14px auto 24px;
+  }
+
+  /* Home screen cards stack with less gap */
+  .game-mode-container {
+    gap: 20px;
+  }
+
+  /* All setup panels: full width, tighter padding */
+  .play-style-selection,
+  .players-selection,
+  .board-size-selection,
+  .setup-footer {
+    margin-left: 0;
+    margin-right: 0;
+    padding: 16px;
+  }
+
+  /* Section titles sit above their controls instead of beside them */
+  .play-style-title,
+  .player-count-title,
+  .board-size-title {
+    width: auto;
+    min-width: 0;
+    margin-bottom: 12px;
+  }
+
+  /* Play style: title on top, cards stacked */
+  .play-style-selection {
+    flex-direction: column;
+  }
+
+  .play-style-options {
+    flex-direction: column;
+    width: 100%;
+    margin-left: 0;
+    gap: 10px;
+  }
+
+  button.play-style-card {
+    width: 100%;
+    height: auto;
+    min-height: 56px;
+    margin-right: 0;
+    font-size: 18px;
+  }
+
+  /* Player count */
+  .player-count-selection {
+    flex-direction: column;
+  }
+
+  .setup-count button {
+    min-height: 44px;   /* comfortable tap size */
+  }
+
+  /* Player rows: color circle + name fill the width */
+  .player-name-list {
+    margin-top: 0;
+  }
+
+  .player-name-field {
+    width: 100%;
+    align-items: center;
+  }
+
+  .player-color-settings {
+    margin-top: 0;
+  }
+
+  .player-color-settings input[type="color"] {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 0;   /* the desktop margin throws off the vertical alignment */
+  }
+
+  /* Maze sizes: two per row */
+  .board-size-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Footer: stacked, full width, Continue on top */
+  .setup-footer {
+    flex-direction: column-reverse;
+    gap: 10px;
+  }
+
+  button.Questions-setup-button {
+    width: 100%;
+    margin-right: 0;
+  }
+
+  button.continue-setup-button {
+    width: 100%;
+  }
+}
