@@ -170,6 +170,22 @@ function App() {
               <h2 className="game-mode-title">Board Game</h2>
               <p className="game-mode-description">Answer your way to victory.</p>
             </button>
+
+            <button
+              className="game-mode-card"
+              onClick={() => {
+                setGameMode("picture");
+                setScreen("setup");
+              }}
+            >
+              <img
+                src="Picture-Guesser.jpg"
+                alt="Picture Guesser"
+                className="game-mode-image"
+              />
+              <h2 className="game-mode-title">Picture Guesser</h2>
+              <p className="game-mode-description">Guess the movie/TV show first to score points.</p>
+            </button>
           </div>
         </>
       )}
