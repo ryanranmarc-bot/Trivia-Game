@@ -594,6 +594,7 @@ button.board-size-card.selected {
 
 .board-size-card {
   display: flex;
+  font-family: var(--nunito-font);
   flex-direction: column;
   text-align: left;
   padding: 16px;
@@ -601,6 +602,11 @@ button.board-size-card.selected {
   border-radius: 12px;
   border: 2px solid #0a1b4e;
   /* removed width: 150px and height: 100% so the grid controls the size */
+}
+
+.maze-size-numbers {
+  font-size: 16px;
+  margin-bottom: 5px;
 }
 
 @media (max-width: 700px) {
