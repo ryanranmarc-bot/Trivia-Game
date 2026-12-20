@@ -46,6 +46,9 @@ const pictureGuesserPointsByDifficulty = {
   hard: 3,
 };
 
+const pictureGuesserRevealEffects = ["Blur", "Magnify", "Pixelate"];
+const pictureGuesserPixelSizes = [4, 8, 16, 32, 64, 128, 256, 512, 1024];
+
 const pictureGuesserImages = Object.entries(
   import.meta.glob("./assets/picture-guesser/**/*.{jpg,jpeg,png,webp}", {
     eager: true,
@@ -73,6 +76,13 @@ const pictureGuesserImages = Object.entries(
 
 function App() {
   const pictureGuesserImageRef = useRef(null);
+  const pictureGuesserImagePoolRef = useRef([]);
+  const [pictureGuesserRevealMode, setPictureGuesserRevealMode] = useState("Blur");
+  const [pictureGuesserActiveRevealMode, setPictureGuesserActiveRevealMode] = useState("Blur");
+  const [pictureGuesserMagnifyOrigin, setPictureGuesserMagnifyOrigin] = useState("50% 50%");
+  const [pictureGuesserPixelFrames, setPictureGuesserPixelFrames] = useState([]);
+  const [pictureGuesserPixelFrameIndex, setPictureGuesserPixelFrameIndex] = useState(0);
+  const [pictureGuesserPixelationError, setPictureGuesserPixelationError] = useState(null);
   const [question, setQuestion] = useState(null);
   const [pictureGuesserImage, setPictureGuesserImage] = useState(null);
   const [pictureGuesserRound, setPictureGuesserRound] = useState(0);
@@ -152,13 +162,164 @@ function App() {
     return () => window.clearTimeout(timer);
   }, [pictureGuesserCountdown, pictureGuesserDialogStep]);
 
+  useEffect(() => {
+    if (
+      !pictureGuesserImage ||
+      pictureGuesserActiveRevealMode !== "Pixelate"
+    ) {
+      return undefined;
+    }
+
+    let cancelled = false;
+
+    const sourceImage = new Image();
+    sourceImage.onload = () => {
+      if (cancelled) return;
+
+      const maxSide = Math.max(sourceImage.naturalWidth, sourceImage.naturalHeight);
+      const frames = pictureGuesserPixelSizes
+        .filter((pixelSize) => pixelSize < maxSide)
+        .map((pixelSize) => {
+          const scale = pixelSize / maxSide;
+          const smallCanvas = document.createElement("canvas");
+          smallCanvas.width = Math.max(
+            1,
+            Math.round(sourceImage.naturalWidth * scale)
+          );
+          smallCanvas.height = Math.max(
+            1,
+            Math.round(sourceImage.naturalHeight * scale)
+          );
+
+          const smallContext = smallCanvas.getContext("2d");
+          if (!smallContext) {
+            setPictureGuesserPixelationError(
+              "Could not create the pixelation canvas."
+            );
+            return null;
+          }
+          smallContext.drawImage(
+            sourceImage,
+            0,
+            0,
+            smallCanvas.width,
+            smallCanvas.height
+          );
+
+          const pixelCanvas = document.createElement("canvas");
+          pixelCanvas.width = sourceImage.naturalWidth;
+          pixelCanvas.height = sourceImage.naturalHeight;
+          const pixelContext = pixelCanvas.getContext("2d");
+          if (!pixelContext) {
+            setPictureGuesserPixelationError(
+              "Could not create the pixelation canvas."
+            );
+            return null;
+          }
+          pixelContext.imageSmoothingEnabled = false;
+          pixelContext.drawImage(
+            smallCanvas,
+            0,
+            0,
+            pixelCanvas.width,
+            pixelCanvas.height
+          );
+          return pixelCanvas.toDataURL("image/png");
+        });
+
+      if (cancelled) return;
+      if (frames.some((frame) => frame === null)) return;
+      setPictureGuesserPixelFrames([...frames, pictureGuesserImage.src]);
+    };
+    sourceImage.onerror = () => {
+      if (!cancelled) {
+        setPictureGuesserPixelationError(
+          "Could not load the image for pixelation."
+        );
+      }
+    };
+    sourceImage.src = pictureGuesserImage.src;
+
+    return () => {
+      cancelled = true;
+    };
+  }, [pictureGuesserActiveRevealMode, pictureGuesserImage]);
+
+  useEffect(() => {
+    if (
+      pictureGuesserActiveRevealMode !== "Pixelate" ||
+      pictureGuesserPaused ||
+      pictureGuesserAnswerRevealed ||
+      pictureGuesserPixelFrames.length === 0 ||
+      pictureGuesserPixelFrameIndex >= pictureGuesserPixelFrames.length - 1
+    ) {
+      return undefined;
+    }
+
+    const interval = 10000 / (pictureGuesserPixelFrames.length - 1);
+    const timer = window.setTimeout(() => {
+      setPictureGuesserPixelFrameIndex((index) => index + 1);
+    }, interval);
+
+    return () => window.clearTimeout(timer);
+  }, [
+    pictureGuesserActiveRevealMode,
+    pictureGuesserAnswerRevealed,
+    pictureGuesserPaused,
+    pictureGuesserPixelFrameIndex,
+    pictureGuesserPixelFrames,
+  ]);
+
   function choosePictureGuesserImage() {
     if (pictureGuesserImages.length === 0) {
       throw new Error("No Picture Guesser images are available.");
     }
 
-    const randomIndex = Math.floor(Math.random() * pictureGuesserImages.length);
-    setPictureGuesserImage(pictureGuesserImages[randomIndex]);
+    if (pictureGuesserImagePoolRef.current.length === 0) {
+      const shuffledImages = [...pictureGuesserImages];
+      for (let index = shuffledImages.length - 1; index > 0; index -= 1) {
+        const randomIndex = Math.floor(Math.random() * (index + 1));
+        [shuffledImages[index], shuffledImages[randomIndex]] = [
+          shuffledImages[randomIndex],
+          shuffledImages[index],
+        ];
+      }
+
+      if (
+        shuffledImages.length > 1 &&
+        pictureGuesserImage &&
+        shuffledImages[shuffledImages.length - 1].src ===
+          pictureGuesserImage.src
+      ) {
+        const swapIndex = Math.floor(Math.random() * (shuffledImages.length - 1));
+        [
+          shuffledImages[swapIndex],
+          shuffledImages[shuffledImages.length - 1],
+        ] = [
+          shuffledImages[shuffledImages.length - 1],
+          shuffledImages[swapIndex],
+        ];
+      }
+
+      pictureGuesserImagePoolRef.current = shuffledImages;
+    }
+
+    const nextImage = pictureGuesserImagePoolRef.current.pop();
+    const nextRevealMode =
+      pictureGuesserRevealMode === "Shuffle"
+        ? pictureGuesserRevealEffects[
+            Math.floor(Math.random() * pictureGuesserRevealEffects.length)
+          ]
+        : pictureGuesserRevealMode;
+
+    setPictureGuesserImage(nextImage);
+    setPictureGuesserActiveRevealMode(nextRevealMode);
+    setPictureGuesserMagnifyOrigin(
+      `${Math.random() * 100}% ${Math.random() * 100}%`
+    );
+    setPictureGuesserPixelFrames([]);
+    setPictureGuesserPixelFrameIndex(0);
+    setPictureGuesserPixelationError(null);
     setPictureGuesserPaused(false);
     setPictureGuesserDialogStep(null);
     setPictureGuesserAnswerRevealed(false);
@@ -208,15 +369,29 @@ function App() {
     }
 
     setPictureGuesserAnswerRevealed(true);
-    const image = pictureGuesserImageRef.current;
-    if (image) {
-      const currentFilter = window.getComputedStyle(image).filter;
-      image.style.animation = "none";
-      image.style.filter = currentFilter;
-      image.style.transition = "filter 700ms linear";
-      window.requestAnimationFrame(() => {
-        image.style.filter = "blur(0px)";
-      });
+    if (pictureGuesserActiveRevealMode === "Pixelate") {
+      setPictureGuesserPixelFrameIndex(pictureGuesserPixelSizes.length);
+    } else {
+      const image = pictureGuesserImageRef.current;
+      if (image) {
+        if (pictureGuesserActiveRevealMode === "Magnify") {
+          const currentTransform = window.getComputedStyle(image).transform;
+          image.style.animation = "none";
+          image.style.transform = currentTransform;
+          image.style.transition = "transform 700ms ease-out";
+          window.requestAnimationFrame(() => {
+            image.style.transform = "scale(1)";
+          });
+        } else {
+          const currentFilter = window.getComputedStyle(image).filter;
+          image.style.animation = "none";
+          image.style.filter = currentFilter;
+          image.style.transition = "filter 700ms linear";
+          window.requestAnimationFrame(() => {
+            image.style.filter = "blur(0px)";
+          });
+        }
+      }
     }
 
     if (winnerFound) {
@@ -281,7 +456,6 @@ function App() {
     setShowAnswer(false);
     setScreen("card");
   }
-
 
   function generateTurnQuestionFor(selectedDifficulty) {
     const filteredQuestions = questions.filter((q) => {
@@ -560,6 +734,27 @@ function App() {
             </div>
           )}
 
+          {gameMode === "picture" && (
+            <div className="picture-guesser-target-selection picture-guesser-reveal-selection">
+              <h3 className="picture-guesser-target-title">Reveal</h3>
+              <div className="picture-guesser-target-options">
+                {[...pictureGuesserRevealEffects, "Shuffle"].map((mode) => (
+                  <button
+                    key={mode}
+                    type="button"
+                    aria-pressed={pictureGuesserRevealMode === mode}
+                    className={`picture-guesser-target-card ${
+                      pictureGuesserRevealMode === mode ? "selected" : ""
+                    }`}
+                    onClick={() => setPictureGuesserRevealMode(mode)}
+                  >
+                    <strong>{mode}</strong>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
           <div className="setup-footer">
 
             <button
@@ -629,8 +824,32 @@ function App() {
             <img
               ref={pictureGuesserImageRef}
               key={pictureGuesserRound}
-              className={`picture-guesser-image ${pictureGuesserPaused ? "paused" : ""}`}
-              src={pictureGuesserImage.src}
+              className={`picture-guesser-image ${pictureGuesserActiveRevealMode.toLowerCase()} ${
+                pictureGuesserPaused ? "paused" : ""
+              } ${
+                pictureGuesserAnswerRevealed ||
+                (pictureGuesserActiveRevealMode === "Pixelate" &&
+                  pictureGuesserPixelFrames.length > 0 &&
+                  pictureGuesserPixelFrameIndex >=
+                    pictureGuesserPixelFrames.length - 1)
+                  ? "revealed"
+                  : ""
+              } ${
+                pictureGuesserActiveRevealMode === "Pixelate" &&
+                pictureGuesserPixelFrames.length === 0 &&
+                !pictureGuesserPixelationError
+                  ? "pixelation-loading"
+                  : ""
+              }`}
+              style={{
+                "--picture-guesser-magnify-origin": pictureGuesserMagnifyOrigin,
+              }}
+              src={
+                pictureGuesserActiveRevealMode === "Pixelate"
+                  ? pictureGuesserPixelFrames[pictureGuesserPixelFrameIndex] ||
+                    pictureGuesserImage.src
+                  : pictureGuesserImage.src
+              }
               alt="Picture Guesser clue"
               onClick={() => {
                 if (pictureGuesserAnswerRevealed) return;
@@ -639,6 +858,11 @@ function App() {
               }}
             />
           </div>
+          {pictureGuesserPixelationError && (
+            <p className="picture-guesser-pixelation-error" role="alert">
+              {pictureGuesserPixelationError}
+            </p>
+          )}
           {pictureGuesserAnswerRevealed && (
             <p className="picture-guesser-answer">
               {pictureGuesserImage.title}

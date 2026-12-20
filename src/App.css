@@ -692,6 +692,10 @@ button.picture-guesser-target-card.selected {
   border-color: var(--border-color);
 }
 
+.picture-guesser-reveal-selection .picture-guesser-target-options {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
 @media (max-width: 700px) {
   .picture-guesser-target-selection {
     flex-direction: column;
@@ -705,6 +709,12 @@ button.picture-guesser-target-card.selected {
 
   .picture-guesser-target-options {
     width: 100%;
+  }
+}
+
+@media (max-width: 500px) {
+  .picture-guesser-reveal-selection .picture-guesser-target-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -801,6 +811,8 @@ button.continue-setup-button {
   width: fit-content;
   max-width: 100%;
   margin: 24px auto;
+  overflow: hidden;
+  border-radius: 12px;
 }
 
 .picture-guesser-points-badge {
@@ -833,12 +845,36 @@ button.continue-setup-button {
   margin: 0 auto;
   object-fit: contain;
   border-radius: 12px;
-  animation: picture-guesser-reveal 10s linear forwards;
   cursor: pointer;
+}
+
+.picture-guesser-image.blur {
+  animation: picture-guesser-reveal 10s linear forwards;
+}
+
+.picture-guesser-image.magnify {
+  transform-origin: var(--picture-guesser-magnify-origin, center);
+  animation: picture-guesser-magnify 10s linear forwards;
+}
+
+.picture-guesser-image.pixelate {
+  image-rendering: pixelated;
+}
+
+.picture-guesser-image.pixelation-loading {
+  visibility: hidden;
+}
+
+.picture-guesser-image.pixelate.revealed {
+  image-rendering: auto;
 }
 
 .picture-guesser-image.paused {
   animation-play-state: paused;
+}
+
+.picture-guesser-pixelation-error {
+  color: #ffb4b4 !important;
 }
 
 .picture-guesser-answer {
@@ -946,6 +982,16 @@ button.picture-guesser-no-button:focus {
 
   to {
     filter: blur(0);
+  }
+}
+
+@keyframes picture-guesser-magnify {
+  from {
+    transform: scale(8);
+  }
+
+  to {
+    transform: scale(1);
   }
 }
 
