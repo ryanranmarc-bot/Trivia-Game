@@ -514,7 +514,7 @@ function App() {
                       }`}
                     onClick={() => setBoardSize(size)}
                   >
-                    <strong>{size} × {size}</strong>
+                    <p className="maze-size-numbers">{size} × {size}</p>
                     <span>
                       {size === 9
                         ? " Small"
