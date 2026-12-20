@@ -7,8 +7,11 @@
   --cinzel-font: "Cinzel", Georgia, serif;
   --nunito-font: "Nunito", Georgia, serif;
 
-  --background-color: #081333;
-  --nonselected-background: #132047;
+  --background-color: /*#081333*/ rgba(5, 10, 38, 0.72);
+  --nonselected-background: /*#132047*/ rgba(255, 255, 255, 0.02);
+  --selected-background: /*#1e2436*/ rgba(255, 255, 255, 0.05);
+
+  --border-color: #f0c93c;
 }
 
 body {
@@ -400,8 +403,8 @@ button.play-style-card:hover {
 button.play-style-card.selected {
   color: #ffffff;
   font-family: var(--nunito-font);
-  background: #1e2436;
-  border-color: var(--gold-3);
+  background: var(--selected-background);
+  border-color: var(--border-color);
 }
 
 .play-style-card h4 {
@@ -585,8 +588,8 @@ button.setup-continue-button:hover {
 button.board-size-card.selected {
   color: #ffffff;
   font-family: var(--nunito-font);
-  background: #2a3144;
-  border-color: var(--gold-3);
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--border-color);
 }
 
 .board-size-card {
