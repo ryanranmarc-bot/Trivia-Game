@@ -14,3 +14,10 @@ The React Compiler is not enabled on this template because of its impact on dev 
 ## Expanding the ESLint configuration
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
+## Running on local
+ If you receive an error that you need to enable running scripts on this system, you can temporarily enable this by running:
+ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+
+ Then run
+ npm run dev
