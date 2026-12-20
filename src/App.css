@@ -611,6 +611,7 @@ button.board-size-card.selected {
   .board-size-title {
     flex: none;
     min-width: 0;
+    margin-bottom: 12px;
   }
 
   .board-size-options {
@@ -629,6 +630,75 @@ button.board-size-card.selected {
 @media (max-width: 500px) {
   .board-size-options {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.picture-guesser-target-selection {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  margin: 0 20px;
+  padding: 20px;
+  background: var(--background-color);
+  border: 2px solid #0a1b4e;
+  font-size: 19px;
+}
+
+.picture-guesser-target-title {
+  flex: 0 0 240px;
+  margin: 0;
+  text-align: left;
+  line-height: 1;
+}
+
+.picture-guesser-target-options {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+button.picture-guesser-target-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 10px;
+  color: #e2f5f4;
+  background: var(--nonselected-background);
+  border: 2px solid #0a1b4e;
+  border-radius: 12px;
+}
+
+button.picture-guesser-target-card span {
+  font-size: 14px;
+  color: #b8d5d5;
+}
+
+button.picture-guesser-target-card:hover {
+  border-color: var(--gold-1);
+}
+
+button.picture-guesser-target-card.selected {
+  color: #ffffff;
+  background: var(--selected-background);
+  border-color: var(--border-color);
+}
+
+@media (max-width: 700px) {
+  .picture-guesser-target-selection {
+    flex-direction: column;
+  }
+
+  .picture-guesser-target-title {
+    flex: none;
+    min-width: 0;
+    margin-bottom: 12px;
+  }
+
+  .picture-guesser-target-options {
+    width: 100%;
   }
 }
 
@@ -670,14 +740,197 @@ button.continue-setup-button {
   color: #b8d5d5;
 }
 
+.picture-guesser-scoreboard {
+  display: grid;
+  max-width: 700px;
+  gap: 12px;
+  margin: 24px auto 0;
+}
+
+.picture-guesser-score {
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+}
+
+.picture-guesser-score-header,
+.picture-guesser-score-player {
+  display: flex;
+  align-items: center;
+}
+
+.picture-guesser-score-header {
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.picture-guesser-score-player {
+  gap: 8px;
+  font-weight: 700;
+}
+
+.picture-guesser-score strong {
+  color: var(--gold-2);
+  white-space: nowrap;
+}
+
+.picture-guesser-score-progress {
+  height: 12px;
+  margin-top: 10px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+
+.picture-guesser-score-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-3), var(--gold-1));
+  border-radius: inherit;
+  transition: width 250ms ease;
+}
+
+.picture-guesser-image-frame {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: 24px auto;
+}
+
+.picture-guesser-points-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1;
+  display: flex;
+  width: 32px;
+  height: 24px;
+  align-items: center;
+  justify-content: center;
+  color: #101010;
+  background: #ffffff;
+  border: 2px solid rgb(25, 11, 73);
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+.picture-guesser-points-badge strong {
+  font-size: 18px;
+  line-height: 1;
+}
+
 .picture-guesser-image {
   display: block;
   max-width: 100%;
   max-height: 65vh;
-  margin: 24px auto;
+  margin: 0 auto;
   object-fit: contain;
   border-radius: 12px;
   animation: picture-guesser-reveal 10s linear forwards;
+  cursor: pointer;
+}
+
+.picture-guesser-image.paused {
+  animation-play-state: paused;
+}
+
+.picture-guesser-answer {
+  margin: -12px 0 24px;
+  color: #FFF !important;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  margin-top: 16px;
+}
+
+.picture-guesser-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.78);
+}
+
+.picture-guesser-modal {
+  width: min(100%, 520px);
+  box-sizing: border-box;
+  padding: 28px;
+  color: #f1f5f9;
+  background:#000516;
+  border: rgb(16, 91, 230) solid 4px;
+  box-shadow: 0 18px 45px rgba(134, 141, 150, 0.25);
+  border-radius: 18px;
+}
+
+.picture-guesser-modal h2 {
+  margin: 0 0 20px;
+  color: #c3e3f5;
+}
+
+.picture-guesser-player-list,
+.picture-guesser-result-actions {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+button.picture-guesser-player {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+}
+
+.picture-guesser-player-color {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  border-radius: 50%;
+}
+
+.picture-guesser-countdown {
+  color: #ffffff;
+  font-size: 72px;
+  font-weight: 700;
+  padding: 40px 0px;
+}
+
+button.picture-guesser-skip-countdown {
+  padding: 8px;
+  color: #b8d5d5;
+  background: transparent;
+  font-size: 16px;
+  text-decoration: underline;
+}
+
+button.picture-guesser-skip-countdown:hover {
+  color: #ffffff;
+}
+
+.picture-guesser-result-actions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 20px;
+}
+
+.picture-guesser-result-actions button {
+  border-radius: 9px;
+  background: #1f2242;
+}
+
+.picture-guesser-result-actions button:hover,
+button.picture-guesser-player:hover {
+  background: #b8b2ff40;
+}
+
+button.picture-guesser-no-button:focus {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
 }
 
 @keyframes picture-guesser-reveal {
@@ -727,6 +980,7 @@ button.continue-setup-button {
   .play-style-selection,
   .players-selection,
   .board-size-selection,
+  .picture-guesser-target-selection,
   .setup-footer {
     margin-left: 0;
     margin-right: 0;
@@ -736,7 +990,8 @@ button.continue-setup-button {
   /* Section titles sit above their controls instead of beside them */
   .play-style-title,
   .player-count-title,
-  .board-size-title {
+  .board-size-title,
+  .picture-guesser-target-title {
     width: auto;
     min-width: 0;
     margin-bottom: 12px;

@@ -1,22 +1,89 @@
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./App.css";
 import questions from "./data";
 import QuestionCard from "./components/QuestionCard";
 import MazeBoard, { generateMaze } from "./components/MazeBoard";
 
-const pictureGuesserImages = Object.values(
+const pictureGuesserTitles = {
+  "arrow": "Arrow",
+  "back-to-the-future-1": "Back to the Future",
+  "back-to-the-future-2": "Back to the Future Part II",
+  "back-to-the-future-3": "Back to the Future Part III",
+  "cmiyc": "Catch Me If You Can",
+  "curious-george-boofest": "Curious George: A Halloween Boo Fest",
+  "curious-george-very-monkey-christmas": "Curious George: A Very Monkey Christmas",
+  "curious-george-very-monkey-curious": "Curious George: A Very Monkey Christmas",
+  "curoius-george-very-monkey-christmas": "Curious George: A Very Monkey Christmas",
+  "forrest-gump": "Forrest Gump",
+  "glee": "Glee",
+  "hawaii-5o": "Hawaii Five-0",
+  "home-alone-1": "Home Alone",
+  "home-alone-2": "Home Alone 2: Lost in New York",
+  "home-along-2": "Home Alone 2: Lost in New York",
+  "hsm1": "High School Musical",
+  "hsm2": "High School Musical 2",
+  "hsm3": "High School Musical 3: Senior Year",
+  "miss-congeniality": "Miss Congeniality",
+  "project-hm": "Project Hail Mary",
+  "rwrb": "Red, White & Royal Blue",
+  "santa-clause-1": "The Santa Clause",
+  "santa-clause-2": "The Santa Clause 2",
+  "santa-clause-3": "The Santa Clause 3: The Escape Clause",
+  "spiderman-ffh": "Spider-Man: Far From Home",
+  "spiderman-homecoming": "Spider-Man: Homecoming",
+  "spiderman-nwh": "Spider-Man: No Way Home",
+  "the-proposal": "The Proposal",
+  "tpg": "The Perfect Game",
+  "vampire-diaries": "The Vampire Diaries",
+  "wild-kratts-creature-christmas": "Wild Kratts: A Creature Christmas",
+  "zack-and-cody": "The Suite Life of Zack & Cody",
+};
+
+const pictureGuesserPointsByDifficulty = {
+  easy: 1,
+  medium: 2,
+  hard: 3,
+};
+
+const pictureGuesserImages = Object.entries(
   import.meta.glob("./assets/picture-guesser/**/*.{jpg,jpeg,png,webp}", {
     eager: true,
     import: "default",
     query: "?url",
   })
-);
+).map(([path, src]) => {
+  const filename = path.split("/").pop();
+  const titleKey = filename.replace(/\.(jpg|jpeg|png|webp)$/i, "").replace(/-(easy|medium|hard)$/i, "");
+  const difficulty = path
+    .split("/")
+    .find((segment) => segment in pictureGuesserPointsByDifficulty);
+  const points = pictureGuesserPointsByDifficulty[difficulty];
+
+  if (points === undefined) {
+    throw new Error(`Picture Guesser image has no difficulty folder: ${path}`);
+  }
+
+  return {
+    src,
+    title: pictureGuesserTitles[titleKey] || titleKey,
+    points,
+  };
+});
 
 function App() {
+  const pictureGuesserImageRef = useRef(null);
   const [question, setQuestion] = useState(null);
   const [pictureGuesserImage, setPictureGuesserImage] = useState(null);
   const [pictureGuesserRound, setPictureGuesserRound] = useState(0);
+  const [pictureGuesserPaused, setPictureGuesserPaused] = useState(false);
+  const [pictureGuesserDialogStep, setPictureGuesserDialogStep] = useState(null);
+  const [pictureGuesserCountdown, setPictureGuesserCountdown] = useState(3);
+  const [pictureGuesserAnswerRevealed, setPictureGuesserAnswerRevealed] = useState(false);
+  const [pictureGuesserScores, setPictureGuesserScores] = useState([]);
+  const [pictureGuesserCurrentPlayerIndex, setPictureGuesserCurrentPlayerIndex] = useState(null);
+  const [pictureGuesserTargetScore, setPictureGuesserTargetScore] = useState(20);
+  const [pictureGuesserWinnerIndex, setPictureGuesserWinnerIndex] = useState(null);
   const [showAnswer, setShowAnswer] = useState(false);
   const [category, setCategory] = useState("All");
   const [usedQuestions, setUsedQuestions] = useState([]);
@@ -60,6 +127,31 @@ function App() {
     { row: 1, col: 1 },
   ]);
 
+  useEffect(() => {
+    if (
+      pictureGuesserDialogStep !== "countdown" &&
+      pictureGuesserDialogStep !== "nextGuessCountdown"
+    ) {
+      return undefined;
+    }
+
+    const timer = window.setTimeout(() => {
+      if (pictureGuesserCountdown === 1) {
+        setPictureGuesserCountdown(0);
+        if (pictureGuesserDialogStep === "countdown") {
+          setPictureGuesserDialogStep("result");
+        } else {
+          setPictureGuesserDialogStep(null);
+          setPictureGuesserPaused(false);
+        }
+      } else {
+        setPictureGuesserCountdown((countdown) => countdown - 1);
+      }
+    }, 1000);
+
+    return () => window.clearTimeout(timer);
+  }, [pictureGuesserCountdown, pictureGuesserDialogStep]);
+
   function choosePictureGuesserImage() {
     if (pictureGuesserImages.length === 0) {
       throw new Error("No Picture Guesser images are available.");
@@ -67,7 +159,88 @@ function App() {
 
     const randomIndex = Math.floor(Math.random() * pictureGuesserImages.length);
     setPictureGuesserImage(pictureGuesserImages[randomIndex]);
+    setPictureGuesserPaused(false);
+    setPictureGuesserDialogStep(null);
+    setPictureGuesserAnswerRevealed(false);
+    setPictureGuesserCurrentPlayerIndex(null);
     setPictureGuesserRound((round) => round + 1);
+  }
+
+  function getPictureGuesserPlayerName(name, index) {
+    return (
+      name.trim() ||
+      `${playStyle === "individual" ? "Player" : "Team"} ${index + 1}`
+    );
+  }
+
+  function choosePictureGuesserPlayer(index) {
+    setPictureGuesserCurrentPlayerIndex(index);
+    setPictureGuesserCountdown(3);
+    setPictureGuesserDialogStep("countdown");
+  }
+
+  function closePictureGuesserDialog() {
+    setPictureGuesserDialogStep(null);
+    setPictureGuesserPaused(false);
+  }
+
+  function revealPictureGuesserAnswer() {
+    let winnerFound = false;
+
+    if (
+      !pictureGuesserAnswerRevealed &&
+      pictureGuesserCurrentPlayerIndex !== null
+    ) {
+      const updatedScore =
+        (pictureGuesserScores[pictureGuesserCurrentPlayerIndex] || 0) +
+        pictureGuesserImage.points;
+
+      setPictureGuesserScores((scores) => {
+        const updatedScores = [...scores];
+        updatedScores[pictureGuesserCurrentPlayerIndex] = updatedScore;
+        return updatedScores;
+      });
+
+      if (updatedScore >= pictureGuesserTargetScore) {
+        winnerFound = true;
+        setPictureGuesserWinnerIndex(pictureGuesserCurrentPlayerIndex);
+      }
+    }
+
+    setPictureGuesserAnswerRevealed(true);
+    const image = pictureGuesserImageRef.current;
+    if (image) {
+      const currentFilter = window.getComputedStyle(image).filter;
+      image.style.animation = "none";
+      image.style.filter = currentFilter;
+      image.style.transition = "filter 700ms linear";
+      window.requestAnimationFrame(() => {
+        image.style.filter = "blur(0px)";
+      });
+    }
+
+    if (winnerFound) {
+      setPictureGuesserDialogStep("winner");
+      setPictureGuesserPaused(false);
+    } else {
+      closePictureGuesserDialog();
+    }
+  }
+
+  function continuePictureGuesserGuessing() {
+    setPictureGuesserCountdown(3);
+    setPictureGuesserDialogStep("nextGuessCountdown");
+  }
+
+  function skipPictureGuesserCountdown() {
+    if (pictureGuesserDialogStep === "nextGuessCountdown") {
+      setPictureGuesserDialogStep(null);
+      setPictureGuesserPaused(false);
+      return;
+    }
+
+    setPictureGuesserCountdown(0);
+    setPictureGuesserDialogStep("result");
   }
 
   function generateQuestion() {
@@ -361,6 +534,32 @@ function App() {
             </div>
           )}
 
+          {gameMode === "picture" && (
+            <div className="picture-guesser-target-selection">
+              <h3 className="picture-guesser-target-title">Points to Win</h3>
+              <div className="picture-guesser-target-options">
+                {[
+                  { name: "Quick", points: 10 },
+                  { name: "Normal", points: 20 },
+                  { name: "Long", points: 30 },
+                ].map(({ name, points }) => (
+                  <button
+                    key={name}
+                    type="button"
+                    aria-pressed={pictureGuesserTargetScore === points}
+                    className={`picture-guesser-target-card ${
+                      pictureGuesserTargetScore === points ? "selected" : ""
+                    }`}
+                    onClick={() => setPictureGuesserTargetScore(points)}
+                  >
+                    <strong>{name}</strong>
+                    <span>{points} points</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
           <div className="setup-footer">
 
             <button
@@ -374,10 +573,12 @@ function App() {
               className="continue-setup-button"
               onClick={() => {
                 if (gameMode === "picture") {
-                  if (!window.confirm("Are you sure you want to play Picture Guesser?")) {
-                    return;
-                  }
-
+                  setPictureGuesserDialogStep(null);
+                  setPictureGuesserPaused(false);
+                  setPictureGuesserWinnerIndex(null);
+                  setPictureGuesserScores(
+                    Array.from({ length: playerCount }, () => 0)
+                  );
                   choosePictureGuesserImage();
                   setScreen("pictureGuesser");
                   return;
@@ -416,12 +617,156 @@ function App() {
         <div className="setup-screen picture-guesser-screen">
           <h1 className="setup-title">Picture Guesser</h1>
           <p>Guess the movie or TV show!</p>
-          <img
-            key={pictureGuesserRound}
-            className="picture-guesser-image"
-            src={pictureGuesserImage}
-            alt="Picture Guesser clue"
-          />
+          <div className="picture-guesser-image-frame">
+            <span
+              className="picture-guesser-points-badge"
+              aria-label={`${pictureGuesserImage.points} ${
+                pictureGuesserImage.points === 1 ? "point" : "points"
+              }`}
+            >
+              <strong>{pictureGuesserImage.points}</strong>
+            </span>
+            <img
+              ref={pictureGuesserImageRef}
+              key={pictureGuesserRound}
+              className={`picture-guesser-image ${pictureGuesserPaused ? "paused" : ""}`}
+              src={pictureGuesserImage.src}
+              alt="Picture Guesser clue"
+              onClick={() => {
+                if (pictureGuesserAnswerRevealed) return;
+                setPictureGuesserPaused(true);
+                setPictureGuesserDialogStep("players");
+              }}
+            />
+          </div>
+          {pictureGuesserAnswerRevealed && (
+            <p className="picture-guesser-answer">
+              {pictureGuesserImage.title}
+            </p>
+          )}
+          {pictureGuesserDialogStep && (
+            <div className="picture-guesser-modal-backdrop">
+              <section
+                className="picture-guesser-modal"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="picture-guesser-modal-title"
+              >
+                {pictureGuesserDialogStep === "players" && (
+                  <>
+                    <h2 id="picture-guesser-modal-title">Who is guessing?</h2>
+                    <p>
+                      All other players should look away while the selected player guesses.
+                    </p>
+                    <div className="picture-guesser-player-list">
+                      {playerNames.slice(0, playerCount).map((name, index) => {
+                        return (
+                          <button
+                            className="picture-guesser-player"
+                            key={index}
+                            onClick={() => choosePictureGuesserPlayer(index)}
+                          >
+                            <span
+                              className="picture-guesser-player-color"
+                              style={{
+                                backgroundColor:
+                                  playerColors[index]?.circle || "#f8f8f8",
+                              }}
+                            />
+                            {getPictureGuesserPlayerName(name, index)}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </>
+                )}
+                {pictureGuesserDialogStep === "countdown" && (
+                  <>
+                    <p className="picture-guesser-countdown">
+                      {pictureGuesserCountdown}
+                    </p>
+                    <button
+                      className="picture-guesser-skip-countdown"
+                      onClick={skipPictureGuesserCountdown}
+                    >
+                      Click to skip countdown
+                    </button>
+                  </>
+                )}
+                {pictureGuesserDialogStep === "nextGuessCountdown" && (
+                  <>
+                    <p>Other players can keep guessing!</p>
+                    <p className="picture-guesser-countdown">
+                      {pictureGuesserCountdown}
+                    </p>
+                    <button
+                      className="picture-guesser-skip-countdown"
+                      onClick={skipPictureGuesserCountdown}
+                    >
+                      Click to skip countdown
+                    </button>
+                  </>
+                )}
+                {pictureGuesserDialogStep === "result" && (
+                  <>
+                    <h2 id="picture-guesser-modal-title">
+                      {pictureGuesserImage.title}
+                    </h2>
+                    <p>Did you get it right?</p>
+                    <div className="picture-guesser-result-actions">
+                      <button onClick={revealPictureGuesserAnswer}>Yes!</button>
+                      <button
+                        className="picture-guesser-no-button"
+                        autoFocus
+                        onClick={continuePictureGuesserGuessing}
+                      >
+                        No
+                      </button>
+                    </div>
+                  </>
+                )}
+                {pictureGuesserDialogStep === "winner" &&
+                  pictureGuesserWinnerIndex !== null && (
+                    <>
+                      <h2 id="picture-guesser-modal-title">
+                        {getPictureGuesserPlayerName(
+                          playerNames[pictureGuesserWinnerIndex],
+                          pictureGuesserWinnerIndex
+                        )}{" "}
+                        wins!
+                      </h2>
+                      <p>
+                        They reached {pictureGuesserScores[pictureGuesserWinnerIndex]}{" "}
+                        points!
+                      </p>
+                      <div className="picture-guesser-result-actions">
+                        <button
+                          onClick={() => {
+                            setPictureGuesserScores(
+                              Array.from({ length: playerCount }, () => 0)
+                            );
+                            setPictureGuesserWinnerIndex(null);
+                            choosePictureGuesserImage();
+                          }}
+                        >
+                          Play Again
+                        </button>
+                        <button
+                          onClick={() => {
+                            setPictureGuesserWinnerIndex(null);
+                            setPictureGuesserDialogStep(null);
+                            setPictureGuesserPaused(false);
+                            setScreen("setup");
+                          }}
+                        >
+                          Back to Setup
+                        </button>
+                      </div>
+                    </>
+                  )}
+              </section>
+            </div>
+          )}
           <div className="setup-actions">
             <button
               className="setup-back-button"
@@ -434,6 +779,49 @@ function App() {
             >
               Next Picture
             </button>
+          </div>
+          <div className="picture-guesser-scoreboard">
+            {playerNames.slice(0, playerCount).map((name, index) => {
+              const score = pictureGuesserScores[index] || 0;
+              const displayName = getPictureGuesserPlayerName(name, index);
+              const progress = Math.min(
+                (score / pictureGuesserTargetScore) * 100,
+                100
+              );
+
+              return (
+                <div className="picture-guesser-score" key={index}>
+                  <div className="picture-guesser-score-header">
+                    <div className="picture-guesser-score-player">
+                      <span
+                        className="picture-guesser-player-color"
+                        style={{
+                          backgroundColor:
+                            playerColors[index]?.circle || "#f8f8f8",
+                        }}
+                      />
+                      <span>{displayName}</span>
+                    </div>
+                    <strong>
+                      {score} / {pictureGuesserTargetScore}
+                    </strong>
+                  </div>
+                  <div
+                    className="picture-guesser-score-progress"
+                    role="progressbar"
+                    aria-label={`${displayName} score`}
+                    aria-valuemin={0}
+                    aria-valuemax={pictureGuesserTargetScore}
+                    aria-valuenow={Math.min(score, pictureGuesserTargetScore)}
+                  >
+                    <div
+                      className="picture-guesser-score-progress-fill"
+                      style={{ width: `${progress}%` }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       )}
