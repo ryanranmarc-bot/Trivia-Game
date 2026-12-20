@@ -696,6 +696,10 @@ button.picture-guesser-target-card.selected {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
+.picture-guesser-guess-style-selection .picture-guesser-target-options {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 @media (max-width: 700px) {
   .picture-guesser-target-selection {
     flex-direction: column;
@@ -908,6 +912,14 @@ button.continue-setup-button {
 
 .picture-guesser-modal h2 {
   margin: 0 0 20px;
+  color: #c3e3f5;
+}
+
+.picture-guesser-modal h2.picture-guesser-answer-title {
+  color: #ffffff;
+}
+
+.picture-guesser-modal .picture-guesser-guess-prompt {
   color: #c3e3f5;
 }
 
