@@ -647,6 +647,8 @@ button.board-size-card.selected {
   padding: 20px;
   background: var(--background-color);
   border: 2px solid #0a1b4e;
+  border-top: 1px solid #0a1b4e;
+  border-bottom: 1px solid #0a1b4e;
   font-size: 19px;
 }
 
