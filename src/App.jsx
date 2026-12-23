@@ -4,6 +4,8 @@ import "./App.css";
 import questions from "./data";
 import QuestionCard from "./components/QuestionCard";
 import MazeBoard, { generateMaze } from "./components/MazeBoard";
+import Character from "./components/Character";
+import { CHARACTER_OPTIONS } from "./components/characterOptions";
 
 const pictureGuesserTitles = {
   "arrow": "Arrow",
@@ -127,6 +129,9 @@ function App() {
 
   const [playerColors, setPlayerColors] = useState(
     Array.from({ length: 6 }, () => ({ circle: "#f8f8f8" }))
+  );
+  const [playerCharacters, setPlayerCharacters] = useState(
+    Array.from({ length: 6 }, () => "pepperoni")
   );
 
   const [currentPlayerIndex, setCurrentPlayerIndex] = useState(0);
@@ -656,36 +661,67 @@ function App() {
                   </button>
                 </div>
 
-
                 <div className="player-name-list">
 
                   {playerNames.map((name, index) => (
-                    <div className="player-name-field" key={index}>
+                    <div className="player-setup-card" key={index}>
+                      <div className="player-name-field">
 
-                      <input
-                        type="text"
-                        value={name}
-                        onChange={(e) => {
-                          const updatedNames = [...playerNames];
-                          updatedNames[index] = e.target.value;
-                          setPlayerNames(updatedNames);
-                        }}
-                        placeholder="Enter name"
-                      />
-
-                      <div className="player-color-settings">
                         <input
-                          type="color"
-                          value={playerColors[index]?.circle || "#f8f8f8"}
+                          type="text"
+                          value={name}
                           onChange={(e) => {
-                            const updatedColors = [...playerColors];
-                            updatedColors[index] = {
-                              ...updatedColors[index],
-                              circle: e.target.value,
-                            };
-                            setPlayerColors(updatedColors);
+                            const updatedNames = [...playerNames];
+                            updatedNames[index] = e.target.value;
+                            setPlayerNames(updatedNames);
                           }}
+                          placeholder="Enter name"
                         />
+
+                        <div className="player-color-settings">
+                          <input
+                            type="color"
+                            aria-label={`${name || `Player ${index + 1}`} accent color`}
+                            value={playerColors[index]?.circle || "#f8f8f8"}
+                            onChange={(e) => {
+                              const updatedColors = [...playerColors];
+                              updatedColors[index] = {
+                                ...updatedColors[index],
+                                circle: e.target.value,
+                              };
+                              setPlayerColors(updatedColors);
+                            }}
+                          />
+                        </div>
+                      </div>
+
+                      <div
+                        className="player-character-options"
+                        role="group"
+                        aria-label={`${name || `Player ${index + 1}`} character selection`}
+                      >
+                        {CHARACTER_OPTIONS.map(({ id, name: characterName }) => (
+                          <button
+                            className={`player-character-option ${playerCharacters[index] === id ? "selected" : ""}`}
+                            type="button"
+                            key={id}
+                            aria-label={`${name || `Player ${index + 1}`}: select ${characterName}`}
+                            aria-pressed={playerCharacters[index] === id}
+                            onClick={() => {
+                              const updatedCharacters = [...playerCharacters];
+                              updatedCharacters[index] = id;
+                              setPlayerCharacters(updatedCharacters);
+                            }}
+                          >
+                            <Character
+                              character={id}
+                              accent={playerColors[index]?.circle || "#f8f8f8"}
+                              size={36}
+                              title={characterName}
+                            />
+                            <span>{characterName}</span>
+                          </button>
+                        ))}
                       </div>
                     </div>
                   ))}
@@ -1411,6 +1447,13 @@ function App() {
       {
         screen === "maze" && gameMode === "maze" && (
           <>
+            <button
+              className="home-button"
+              onClick={() => setScreen("setup")}
+            >
+              ← Back to Player Setup
+            </button>
+
             <MazeBoard
               size={boardSize}
               maze={maze}
@@ -1427,6 +1470,7 @@ function App() {
               }}
               playerNames={playerNames}
               playerColors={playerColors}
+              playerCharacters={playerCharacters}
               playerPositions={playerPositions}
               setPlayerPositions={setPlayerPositions}
               currentPlayerIndex={currentPlayerIndex}
@@ -1437,20 +1481,6 @@ function App() {
               onClick={() => setScreen("turnDifficulty")}
             >
               Answer Question to Earn Moves
-            </button>
-
-            <button
-              className="home-button"
-              onClick={() => setScreen("menu")}
-            >
-              ← Back to Menu
-            </button>
-
-            <button
-              className="home-button"
-              onClick={() => setScreen("home")}
-            >
-              ← Back to Home
             </button>
           </>
         )

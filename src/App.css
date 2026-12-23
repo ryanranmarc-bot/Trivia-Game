@@ -339,6 +339,27 @@ button.game-mode-card:hover {
   flex-direction: column;
 }
 
+.character-selection-title {
+  margin: 20px 0 10px;
+  color: #e2f5f4;
+  font-family: var(--nunito-font);
+  font-size: 18px;
+  text-align: left;
+}
+
+.player-setup-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 0 14px;
+  border-bottom: 1px solid rgba(148, 220, 218, 0.2);
+}
+
+.player-setup-card:last-child {
+  border-bottom: 0;
+}
+
 .setup-count {
   width: 130px;
   display: flex;
@@ -451,6 +472,53 @@ button.play-style-card.selected {
 .player-name-field input:focus {
   border-color: #5ed4cb;
   box-shadow: 0 0 0 3px rgba(94, 212, 203, 0.18);
+}
+
+.player-name-field input[type="text"] {
+  flex: 1;
+  min-width: 0;
+}
+
+.player-character-options {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  width: 80%;
+}
+
+.player-character-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 92px;
+  padding: 6px 3px;
+  color: #e2f5f4;
+  font-family: var(--nunito-font);
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 1.15;
+  text-align: center;
+  background: #1e2436;
+  border: 2px solid #0a1b4e;
+  border-radius: 10px;
+  transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
+}
+
+.player-character-option:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold-1);
+}
+
+.player-character-option.selected {
+  color: #ffffff;
+  background: var(--selected-background);
+  border-color: var(--border-color);
+}
+
+.player-character-option span {
+  overflow-wrap: anywhere;
 }
 
 /* Player color selection */
@@ -1105,6 +1173,17 @@ button.picture-guesser-no-button:focus {
     width: 100%;
     margin-top: 0;
     align-items: center;
+  }
+
+  .player-character-options {
+    width: 100%;
+    gap: 4px;
+  }
+
+  .player-character-option {
+    min-height: 84px;
+    padding: 5px 2px;
+    font-size: 10px;
   }
 
   .player-color-settings {

@@ -1,6 +1,9 @@
 
 import { useMemo, useState, useRef, useEffect } from "react";
 import "./MazeBoard.css";
+import Character from "./Character";
+
+const MOVE_DISPLAY_MS = 500;   // how long a character shows his move direction
 
 export function generateMaze(size) {
     const maze = Array.from({ length: size }, () =>
@@ -56,305 +59,334 @@ export function generateMaze(size) {
     return maze;
 }
 
-function MazeBoard({
-    size = 25,
-    maze,
-    movesAvailable = 0,
-    onMovesUsed,
-    onTurnEnd,
-    playerNames,
-    playerColors,
-    playerPositions,
-    setPlayerPositions,
-    currentPlayerIndex,
-}) {
+    function MazeBoard({
+        size = 25,
+        maze,
+        movesAvailable = 0,
+        onMovesUsed,
+        onTurnEnd,
+        playerNames,
+        playerColors,
+        playerCharacters,
+        playerPositions,
+        setPlayerPositions,
+        currentPlayerIndex,
+    }) {
 
-    const mazeContainerRef = useRef(null);
-    const [isFullscreen, setIsFullscreen] = useState(false);
+        const mazeContainerRef = useRef(null);
+        const [isFullscreen, setIsFullscreen] = useState(false);
 
-    async function toggleFullscreen() {
-        if (!document.fullscreenElement) {
-            await mazeContainerRef.current?.requestFullscreen();
-        } else {
-            await document.exitFullscreen();
-        }
-    }
-
-    useEffect(() => {
-        function handleFullscreenChange() {
-            setIsFullscreen(Boolean(document.fullscreenElement));
+        async function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                await mazeContainerRef.current?.requestFullscreen();
+            } else {
+                await document.exitFullscreen();
+            }
         }
 
-        document.addEventListener("fullscreenchange", handleFullscreenChange);
+        useEffect(() => {
+            function handleFullscreenChange() {
+                setIsFullscreen(Boolean(document.fullscreenElement));
+            }
 
-        return () => {
-            document.removeEventListener(
-                "fullscreenchange",
-                handleFullscreenChange
-            );
-        };
-    }, []);
+            document.addEventListener("fullscreenchange", handleFullscreenChange);
 
-    const viewSize = 5;
-    const viewRadius = Math.floor(viewSize / 2);
+            return () => {
+                document.removeEventListener(
+                    "fullscreenchange",
+                    handleFullscreenChange
+                );
+            };
+        }, []);
 
-    const playerPosition = playerPositions[currentPlayerIndex] || ({
-        row: 1,
-        col: 1,
-    });
+        useEffect(() => {
+            const timers = facingTimers.current;
+            return () => Object.values(timers).forEach(clearTimeout);
+        }, []);
 
-    const [hasWon, setHasWon] = useState(false);
-    const [turnComplete, setTurnComplete] = useState(false);
+        const viewSize = 5;
+        const viewRadius = Math.floor(viewSize / 2);
 
-    const [discoveredTiles, setDiscoveredTiles] = useState(
-        new Set(["1,1"])
-    );
-
-
-    function moveTo(row, col) {
-        if (movesAvailable <= 0) return;
-        if (hasWon) return;
-
-        const rowDistance = Math.abs(row - playerPosition.row);
-        const colDistance = Math.abs(col - playerPosition.col);
-
-        // Only allow movement to an adjacent tile.
-        if (rowDistance + colDistance !== 1) return;
-
-        // Prevent movement through walls.
-        if (maze[row][col] === 1) return;
-
-        setPlayerPositions((previous) =>
-            previous.map((position, index) =>
-                index === currentPlayerIndex
-                    ? { row, col }
-                    : position
-            )
-        );
-        onMovesUsed();
-
-        if (movesAvailable === 1 && maze[row][col] !== 3) {
-            setTurnComplete(true);
-        }
-
-        setDiscoveredTiles((previous) => {
-            const updated = new Set(previous);
-            updated.add(`${row},${col}`);
-            return updated;
+        const playerPosition = playerPositions[currentPlayerIndex] || ({
+            row: 1,
+            col: 1,
         });
 
-        // Check whether the player reached the exit.
-        if (maze[row][col] === 3) {
-            setHasWon(true);
+        const [hasWon, setHasWon] = useState(false);
+        const [turnComplete, setTurnComplete] = useState(false);
+        const [playerFacings, setPlayerFacings] = useState({});
+        const facingTimers = useRef({});
+
+        const [discoveredTiles, setDiscoveredTiles] = useState(
+            new Set(["1,1"])
+        );
+
+
+        function moveTo(row, col) {
+            if (movesAvailable <= 0) return;
+            if (hasWon) return;
+
+            const rowDistance = Math.abs(row - playerPosition.row);
+            const colDistance = Math.abs(col - playerPosition.col);
+
+            // Only allow movement to an adjacent tile.
+            if (rowDistance + colDistance !== 1) return;
+
+            // Prevent movement through walls.
+            if (maze[row][col] === 1) return;
+
+            setPlayerFacings((previous) => ({
+                ...previous,
+                [currentPlayerIndex]:
+                    row < playerPosition.row ? "up" :
+                        row > playerPosition.row ? "down" :
+                            col < playerPosition.col ? "left" : "right",
+            }));
+
+            clearTimeout(facingTimers.current[currentPlayerIndex]);
+            const movingPlayerIndex = currentPlayerIndex;
+            facingTimers.current[movingPlayerIndex] = setTimeout(() => {
+                setPlayerFacings((previous) => {
+                    const updated = { ...previous };
+                    delete updated[movingPlayerIndex];
+                    return updated;
+                });
+            }, MOVE_DISPLAY_MS);
+
+            setPlayerPositions((previous) =>
+                previous.map((position, index) =>
+                    index === currentPlayerIndex
+                        ? { row, col }
+                        : position
+                )
+            );
+            onMovesUsed();
+
+            if (movesAvailable === 1 && maze[row][col] !== 3) {
+                setTurnComplete(true);
+            }
+
+            setDiscoveredTiles((previous) => {
+                const updated = new Set(previous);
+                updated.add(`${row},${col}`);
+                return updated;
+            });
+
+            // Check whether the player reached the exit.
+            if (maze[row][col] === 3) {
+                setHasWon(true);
+            }
         }
-    }
 
-    function movePlayer(rowChange, colChange) {
-        moveTo(
-            playerPosition.row + rowChange,
-            playerPosition.col + colChange
-        );
-    }
+        function movePlayer(rowChange, colChange) {
+            moveTo(
+                playerPosition.row + rowChange,
+                playerPosition.col + colChange
+            );
+        }
 
-    function restartMaze() {
-        setPlayerPositions(
-            playerNames.map(() => ({ row: 1, col: 1 }))
-        );
-        setDiscoveredTiles(new Set(["1,1"]));
-        setHasWon(false);
-        setTurnComplete(false);
-    }
+        function restartMaze() {
+            setPlayerPositions(
+                playerNames.map(() => ({ row: 1, col: 1 }))
+            );
+            setDiscoveredTiles(new Set(["1,1"]));
+            setHasWon(false);
+            setTurnComplete(false);
+            setPlayerFacings({});
+        }
 
-    if (hasWon) {
-        return (
-            <div className="maze-container maze-victory-screen">
-                <div className="victory-content">
-                    <div className="victory-icon">🏆</div>
+        if (hasWon) {
+            return (
+                <div className="maze-container maze-victory-screen">
+                    <div className="victory-content">
+                        <div className="victory-icon">🏆</div>
 
-                    <h1>You Reached the Exit!</h1>
+                        <h1>You Reached the Exit!</h1>
 
-                    <p>Congratulations! You successfully escaped the maze!</p>
+                        <p>Congratulations! You successfully escaped the maze!</p>
 
-                    <button
-                        className="maze-fullscreen-button"
-                        onClick={restartMaze}
-                    >
-                        Play Again
-                    </button>
+                        <button
+                            className="maze-fullscreen-button"
+                            onClick={restartMaze}
+                        >
+                            Play Again
+                        </button>
+                    </div>
                 </div>
-            </div>
-        );
-    }
+            );
+        }
 
-    return (
-        <div
-            ref={mazeContainerRef}
-            className={`maze-container ${isFullscreen ? "maze-fullscreen" : ""}`}
-        >
-            <h2>Your Maze</h2>
-            <p>Find the exit!</p>
-
-            <button
-                className="maze-fullscreen-button"
-                onClick={toggleFullscreen}
+        return (
+            <div
+                ref={mazeContainerRef}
+                className={`maze-container ${isFullscreen ? "maze-fullscreen" : ""}`}
             >
-                {isFullscreen ? "✕ Exit Full Screen" : "⛶ Full Screen"}
-            </button>
+                <h2>Your Maze</h2>
+                <p>Find the exit!</p>
 
-            <div className="maze-controls">
                 <button
-                    onClick={() => movePlayer(-1, 0)}
-                    disabled={maze[playerPosition.row - 1]?.[playerPosition.col] === 1}
-                    aria-label="Move up"
+                    className="maze-fullscreen-button"
+                    onClick={toggleFullscreen}
                 >
-                    ↑
+                    {isFullscreen ? "✕ Exit Full Screen" : "⛶ Full Screen"}
                 </button>
 
-                <div className="maze-control-middle">
+                <div className="maze-controls">
                     <button
-                        onClick={() => movePlayer(0, -1)}
-                        disabled={maze[playerPosition.row]?.[playerPosition.col - 1] === 1}
-                        aria-label="Move left"
+                        onClick={() => movePlayer(-1, 0)}
+                        disabled={maze[playerPosition.row - 1]?.[playerPosition.col] === 1}
+                        aria-label="Move up"
                     >
-                        ←
+                        ↑
                     </button>
 
-                    <button
-                        onClick={() => movePlayer(1, 0)}
-                        disabled={maze[playerPosition.row + 1]?.[playerPosition.col] === 1}
-                        aria-label="Move down"
-                    >
-                        ↓
-                    </button>
+                    <div className="maze-control-middle">
+                        <button
+                            onClick={() => movePlayer(0, -1)}
+                            disabled={maze[playerPosition.row]?.[playerPosition.col - 1] === 1}
+                            aria-label="Move left"
+                        >
+                            ←
+                        </button>
 
-                    <button
-                        onClick={() => movePlayer(0, 1)}
-                        disabled={maze[playerPosition.row]?.[playerPosition.col + 1] === 1}
-                        aria-label="Move right"
-                    >
-                        →
-                    </button>
+                        <button
+                            onClick={() => movePlayer(1, 0)}
+                            disabled={maze[playerPosition.row + 1]?.[playerPosition.col] === 1}
+                            aria-label="Move down"
+                        >
+                            ↓
+                        </button>
+
+                        <button
+                            onClick={() => movePlayer(0, 1)}
+                            disabled={maze[playerPosition.row]?.[playerPosition.col + 1] === 1}
+                            aria-label="Move right"
+                        >
+                            →
+                        </button>
+                    </div>
                 </div>
-            </div>
 
 
 
-            <div className="maze-viewport">
-                <div
-                    className="maze-grid maze-hidden"
-                    style={{
-                        gridTemplateColumns: `repeat(${viewSize}, minmax(0, 1fr))`,
-                        gridTemplateRows: `repeat(${viewSize}, minmax(0, 1fr))`,
-                    }}
-                >
-                    {Array.from({ length: viewSize * viewSize }, (_, index) => {
-                        const rowIndex =
-                            playerPosition.row + Math.floor(index / viewSize) - viewRadius;
-                        const colIndex =
-                            playerPosition.col + (index % viewSize) - viewRadius;
+                <div className="maze-viewport">
+                    <div
+                        className="maze-grid maze-hidden"
+                        style={{
+                            gridTemplateColumns: `repeat(${viewSize}, minmax(0, 1fr))`,
+                            gridTemplateRows: `repeat(${viewSize}, minmax(0, 1fr))`,
+                        }}
+                    >
+                        {Array.from({ length: viewSize * viewSize }, (_, index) => {
+                            const rowIndex =
+                                playerPosition.row + Math.floor(index / viewSize) - viewRadius;
+                            const colIndex =
+                                playerPosition.col + (index % viewSize) - viewRadius;
 
-                        const insideMaze =
-                            rowIndex >= 0 &&
-                            rowIndex < size &&
-                            colIndex >= 0 &&
-                            colIndex < size;
+                            const insideMaze =
+                                rowIndex >= 0 &&
+                                rowIndex < size &&
+                                colIndex >= 0 &&
+                                colIndex < size;
 
-                        const cell = insideMaze ? maze[rowIndex][colIndex] : 1;
+                            const cell = insideMaze ? maze[rowIndex][colIndex] : 1;
 
-                        const isPlayer =
-                            rowIndex === playerPosition.row &&
-                            colIndex === playerPosition.col;
+                            const isPlayer =
+                                rowIndex === playerPosition.row &&
+                                colIndex === playerPosition.col;
 
-                        const isDiscovered = discoveredTiles.has(
-                            `${rowIndex},${colIndex}`
-                        );
-
-                        const isNearby =
-                            Math.abs(rowIndex - playerPosition.row) <= 1 &&
-                            Math.abs(colIndex - playerPosition.col) <= 1;
-
-                        const playersOnTile = playerPositions
-                            .map((position, index) => ({ position, index }))
-                            .filter(({ position }) =>
-                                position.row === rowIndex &&
-                                position.col === colIndex
+                            const isDiscovered = discoveredTiles.has(
+                                `${rowIndex},${colIndex}`
                             );
 
-                        return (
-                            <div
-                                key={`${rowIndex}-${colIndex}`}
-                                className={`maze-cell ${cell === 1 ? "wall" :
-                                    cell === 2 ? "start" :
-                                        cell === 3 ? "exit" : "path"
-                                    } ${isPlayer ? "player" : ""} ${isDiscovered ? "discovered" : ""
-                                    } ${isNearby ? "nearby" : ""} ${!insideMaze ? "outside-maze" : ""
-                                    }`}
-                                onClick={() => {
-                                    if (insideMaze) {
-                                        moveTo(rowIndex, colIndex);
-                                    }
-                                }}
+                            const isNearby =
+                                Math.abs(rowIndex - playerPosition.row) <= 1 &&
+                                Math.abs(colIndex - playerPosition.col) <= 1;
 
-                            >
+                            const playersOnTile = playerPositions
+                                .map((position, index) => ({ position, index }))
+                                .filter(({ position }) =>
+                                    position.row === rowIndex &&
+                                    position.col === colIndex
+                                );
+
+                            return (
                                 <div
-                                    className={`maze-player-markers ${playersOnTile.length === 1 ? "one-player" :
+                                    key={`${rowIndex}-${colIndex}`}
+                                    className={`maze-cell ${cell === 1 ? "wall" :
+                                        cell === 2 ? "start" :
+                                            cell === 3 ? "exit" : "path"
+                                        } ${isPlayer ? "player" : ""} ${isDiscovered ? "discovered" : ""
+                                        } ${isNearby ? "nearby" : ""} ${!insideMaze ? "outside-maze" : ""
+                                        }`}
+                                    onClick={() => {
+                                        if (insideMaze) {
+                                            moveTo(rowIndex, colIndex);
+                                        }
+                                    }}
+
+                                >
+                                    <div
+                                        className={`maze-player-markers ${playersOnTile.length === 1 ? "one-player" :
                                             playersOnTile.length === 2 ? "two-players" :
                                                 playersOnTile.length === 3 ? "three-players" :
                                                     playersOnTile.length === 4 ? "four-players" :
                                                         "many-players"
-                                        }`}
-                                >
-                                    {playersOnTile.map(({ index }) => (
-                                        <span
-                                            key={index}
-                                            className={`maze-player-marker ${index === currentPlayerIndex ? "active-player" : ""
-                                                }`}
-                                            style={{
-                                                backgroundColor: playerColors[index]?.circle || "#f59e0b",
-                                            }}
-                                            title={playerNames[index]}
-                                        >
-                                            {playerNames[index]?.charAt(0).toUpperCase() || index + 1}
-                                        </span>
-                                    ))}
+                                            }`}
+                                    >
+                                        {playersOnTile.map(({ index }) => (
+                                            <span
+                                                key={index}
+                                                className={`maze-player-marker ${index === currentPlayerIndex ? "active-player" : ""
+                                                    }`}
+                                                title={playerNames[index]}
+                                            >
+                                                <Character
+                                                    character={playerCharacters?.[index] || "pepperoni"}
+                                                    accent={playerColors[index]?.circle || "#f59e0b"}
+                                                    facing={playerFacings[index] || "down"}
+                                                    title={playerNames[index]}
+                                                />
+                                            </span>
+                                        ))}
+                                    </div>
                                 </div>
-                            </div>
-                        );
-                    })}
+                            );
+                        })}
+                    </div>
                 </div>
-            </div>
 
 
-            {maze[playerPosition.row][playerPosition.col] === 3 && (
-                <h3 className="maze-victory">
-                    🎉 You reached the exit!
-                </h3>
-            )}
+                {maze[playerPosition.row][playerPosition.col] === 3 && (
+                    <h3 className="maze-victory">
+                        🎉 You reached the exit!
+                    </h3>
+                )}
 
-            <div className="maze-legend">
-                <span>🟢 Start</span>
-                <span>⬜ Path</span>
-                <span>🏁 Exit</span>
-            </div>
-
-
-            {turnComplete && (
-                <div className="maze-turn-complete">
-                    <h3>Turn Complete!</h3>
-                    <p>You have used all your moves.</p>
-
-                    <button
-                        className="maze-fullscreen-button"
-                        onClick={onTurnEnd}
-                    >
-                        Next Turn →
-                    </button>
+                <div className="maze-legend">
+                    <span>🟢 Start</span>
+                    <span>⬜ Path</span>
+                    <span>🏁 Exit</span>
                 </div>
-            )}
 
 
-        </div>
-    );
-}
+                {turnComplete && (
+                    <div className="maze-turn-complete">
+                        <h3>Turn Complete!</h3>
+                        <p>You have used all your moves.</p>
+
+                        <button
+                            className="maze-fullscreen-button"
+                            onClick={onTurnEnd}
+                        >
+                            Next Turn →
+                        </button>
+                    </div>
+                )}
+
+
+            </div>
+        );
+    }
 
 export default MazeBoard;

@@ -42,6 +42,11 @@
   font-size: clamp(6px, 1.5vw, 13px);
   font-weight: 800;
   box-sizing: border-box;
+
+  position: relative;
+  /* add this line */
+  display: flex;
+  /* ...everything else stays the same... */
 }
 
 .maze-cell.wall {
@@ -239,32 +244,33 @@
 }
 
 /* Give each player a unique marker for their position on the maze */
-.maze-player-marker {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background-color: #2563eb;
-  color: white;
-  font-size: 12px;
-  font-weight: bold;
-  margin: 1px;
-}
-
-.maze-player-marker.active-player {
-  background-color: #f59e0b;
-  color: #000;
-  outline: 2px solid white;
-}
-
-/* Position the player markers in a grid over the maze cell */
 .maze-player-markers {
   position: absolute;
+  inset: 0;
   display: grid;
   place-items: center;
   pointer-events: none;
+}
+
+.maze-player-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.maze-player-marker svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Replaces the old orange circle + white outline */
+.maze-player-marker.active-player svg {
+  filter: drop-shadow(0 0 3px #ffffff) drop-shadow(0 0 6px #ffffff);
 }
 
 .maze-player-markers.one-player {
