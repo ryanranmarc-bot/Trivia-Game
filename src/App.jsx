@@ -79,6 +79,7 @@ const pictureGuesserImages = Object.entries(
 function App() {
   const pictureGuesserImageRef = useRef(null);
   const pictureGuesserImagePoolRef = useRef([]);
+  const returnToMazeFullscreenRef = useRef(false);
   const [pictureGuesserRevealMode, setPictureGuesserRevealMode] = useState("Blur");
   const [pictureGuesserActiveRevealMode, setPictureGuesserActiveRevealMode] = useState("Blur");
   const [pictureGuesserMagnifyOrigin, setPictureGuesserMagnifyOrigin] = useState("50% 50%");
@@ -143,6 +144,30 @@ function App() {
     { row: 1, col: 1 },
     { row: 1, col: 1 },
   ]);
+
+  function openMazeQuestion() {
+    returnToMazeFullscreenRef.current = Boolean(
+      document.fullscreenElement?.classList.contains("maze-container")
+    );
+    setScreen("turnDifficulty");
+  }
+
+  function returnToMaze() {
+    setScreen("maze");
+    if (!returnToMazeFullscreenRef.current) return;
+
+    returnToMazeFullscreenRef.current = false;
+    window.requestAnimationFrame(() => {
+      const mazeContainer = document.querySelector(
+        ".maze-screen .maze-container"
+      );
+      if (!mazeContainer || document.fullscreenElement) return;
+
+      mazeContainer.requestFullscreen().catch((error) => {
+        console.error("Could not restore maze fullscreen.", error);
+      });
+    });
+  }
 
   useEffect(() => {
     if (
@@ -1426,7 +1451,7 @@ function App() {
               className="selection-button"
               onClick={() => {
                 if (gameMode === "maze") {
-                  setScreen("maze");
+                  returnToMaze();
                 } else {
                   setTurnDifficulty(null);
                   setCurrentPlayerIndex(
@@ -1446,9 +1471,9 @@ function App() {
 
       {
         screen === "maze" && gameMode === "maze" && (
-          <>
+          <div className="maze-screen">
             <button
-              className="home-button"
+              className="maze-screen-back-button"
               onClick={() => setScreen("setup")}
             >
               ← Back to Player Setup
@@ -1461,6 +1486,7 @@ function App() {
               onMovesUsed={() => {
                 setMovesEarned((previous) => Math.max(0, previous - 1));
               }}
+              onAnswerQuestion={openMazeQuestion}
               onTurnEnd={() => {
                 setTurnDifficulty(null);
                 setCurrentPlayerIndex(
@@ -1475,14 +1501,7 @@ function App() {
               setPlayerPositions={setPlayerPositions}
               currentPlayerIndex={currentPlayerIndex}
             />
-
-            <button
-              className="selection-button"
-              onClick={() => setScreen("turnDifficulty")}
-            >
-              Answer Question to Earn Moves
-            </button>
-          </>
+          </div>
         )
       }
     </div >

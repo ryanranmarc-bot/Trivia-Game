@@ -12,6 +12,11 @@
   --selected-background: /*#1e2436*/ rgba(255, 255, 255, 0.05);
 
   --border-color: #f0c93c;
+  --maze-panel-background: #081333;
+  --maze-control-background: #132047;
+  --maze-panel-border: #0a1b4e;
+  --maze-text-color: #eef2ff;
+  --maze-muted-color: #9fb8ff;
 }
 
 body {
@@ -230,6 +235,29 @@ button.game-mode-card:hover {
   background: rgba(157, 157, 226, 0.15);
   color: white;
   border-radius: 8px;
+}
+
+.maze-screen {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.maze-screen-back-button {
+  display: block;
+  margin: 0 0 10px;
+  padding: 4px 0;
+  color: var(--maze-muted-color);
+  background: transparent;
+  border: 0;
+  font-family: var(--nunito-font);
+  font-size: 14px;
+  text-align: left;
+}
+
+.maze-screen-back-button:hover {
+  color: var(--maze-text-color);
+  text-decoration: underline;
 }
 
 
