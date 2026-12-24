@@ -80,6 +80,7 @@ function App() {
   const pictureGuesserImageRef = useRef(null);
   const pictureGuesserImagePoolRef = useRef([]);
   const returnToMazeFullscreenRef = useRef(false);
+  const [isMazeFullscreen, setIsMazeFullscreen] = useState(false);
   const [pictureGuesserRevealMode, setPictureGuesserRevealMode] = useState("Blur");
   const [pictureGuesserActiveRevealMode, setPictureGuesserActiveRevealMode] = useState("Blur");
   const [pictureGuesserMagnifyOrigin, setPictureGuesserMagnifyOrigin] = useState("50% 50%");
@@ -105,6 +106,7 @@ function App() {
   const [difficulty, setDifficulty] = useState("All");
   const [screen, setScreen] = useState("home");
   const [gameMode, setGameMode] = useState(null);
+  const [showMazeDifficultyOnReturn, setShowMazeDifficultyOnReturn] = useState(false);
   const [boardSize, setBoardSize] = useState(15);
   const [maze, setMaze] = useState(null);
 
@@ -145,11 +147,32 @@ function App() {
     { row: 1, col: 1 },
   ]);
 
-  function openMazeQuestion() {
-    returnToMazeFullscreenRef.current = Boolean(
-      document.fullscreenElement?.classList.contains("maze-container")
-    );
-    setScreen("turnDifficulty");
+  useEffect(() => {
+    function handleFullscreenChange() {
+      const isFullscreen = Boolean(
+        document.fullscreenElement?.classList.contains("app")
+      );
+      setIsMazeFullscreen(isFullscreen);
+
+      if (!isFullscreen) {
+        returnToMazeFullscreenRef.current = false;
+      }
+    }
+
+    document.addEventListener("fullscreenchange", handleFullscreenChange);
+    return () => document.removeEventListener("fullscreenchange", handleFullscreenChange);
+  }, []);
+
+  useEffect(() => {
+    if (screen === "maze" && showMazeDifficultyOnReturn) {
+      setShowMazeDifficultyOnReturn(false);
+    }
+  }, [screen, showMazeDifficultyOnReturn]);
+
+  async function exitMazeFullscreen() {
+    if (document.fullscreenElement?.classList.contains("app")) {
+      await document.exitFullscreen();
+    }
   }
 
   function returnToMaze() {
@@ -163,7 +186,8 @@ function App() {
       );
       if (!mazeContainer || document.fullscreenElement) return;
 
-      mazeContainer.requestFullscreen().catch((error) => {
+      const appRoot = mazeContainer.closest(".app");
+      appRoot?.requestFullscreen().catch((error) => {
         console.error("Could not restore maze fullscreen.", error);
       });
     });
@@ -523,7 +547,7 @@ function App() {
       alert(
         `No more ${selectedDifficulty} questions available in this category.`
       );
-      setScreen("turnDifficulty");
+      setScreen(gameMode === "maze" ? "maze" : "turnDifficulty");
       return;
     }
 
@@ -1374,81 +1398,140 @@ function App() {
 
       {
         screen === "turnQuestion" && question && (
-          <div className="setup-screen">
-            <h1 className="setup-title">
-              {playerNames[currentPlayerIndex]}'s Turn
-            </h1>
+          <div className="setup-screen turn-question-screen">
+            <header className="turn-question-player">
+              <Character
+                character={playerCharacters[currentPlayerIndex] || "pepperoni"}
+                accent={playerColors[currentPlayerIndex]?.circle || "#f8f8f8"}
+                size={68}
+                title={playerNames[currentPlayerIndex]}
+              />
+              <div className="turn-question-player-name">
+                <span className="turn-question-eyebrow">Answering player</span>
+                <h1>{playerNames[currentPlayerIndex]}'s turn</h1>
+              </div>
+              <span className="turn-question-difficulty">
+                {turnDifficulty} · {turnDifficulty === "Easy" ? "1 move" : turnDifficulty === "Medium" ? "2 moves" : "3 moves"}
+              </span>
+              {gameMode === "maze" && isMazeFullscreen && (
+                <button
+                  className="turn-question-fullscreen-exit"
+                  type="button"
+                  onClick={exitMazeFullscreen}
+                >
+                  ✕ Exit Full Screen
+                </button>
+              )}
+            </header>
 
-            <p>
-              Difficulty: <strong>{turnDifficulty}</strong>
-            </p>
+            <section className="turn-question-card" aria-label="Question">
+              <div className="turn-question-show">
+                <span className="turn-question-eyebrow">TV show</span>
+                <h2>{question.category}</h2>
+              </div>
 
-            <QuestionCard
-              question={question}
-              showAnswer={showAnswer}
-              setShowAnswer={setShowAnswer}
-            />
+              <div className="turn-question-prompt">
+                <span className="turn-question-eyebrow">Question</span>
+                <p>{question.question}</p>
+              </div>
 
-            {!showAnswer && (
-              <p>Answer the question, then reveal the answer.</p>
-            )}
-
+              {showAnswer ? (
+                <div className="turn-question-answer" aria-live="polite">
+                  <span className="turn-question-eyebrow">Answer</span>
+                  <p>{question.answer}</p>
+                </div>
+              ) : (
+                <>
+                  <p className="turn-question-instruction">Answer out loud, then reveal the answer.</p>
+                  <button
+                    className="turn-question-reveal"
+                    type="button"
+                    onClick={() => setShowAnswer(true)}
+                  >
+                    Reveal Answer
+                  </button>
+                </>
+              )}
+            </section>
 
             {showAnswer && (
-              <div>
-                <p>Did you answer correctly?</p>
+              <section className="turn-question-result" aria-label="Answer result">
+                <p>Did {playerNames[currentPlayerIndex]} answer correctly?</p>
+                <div className="turn-question-actions">
+                  <button
+                    className="turn-question-correct"
+                    type="button"
+                    onClick={() => {
+                      const moves =
+                        turnDifficulty === "Easy" ? 1 :
+                          turnDifficulty === "Medium" ? 2 : 3;
 
-                <button
-                  className="selection-button"
-                  onClick={() => {
-                    const moves =
-                      turnDifficulty === "Easy" ? 1 :
-                        turnDifficulty === "Medium" ? 2 : 3;
+                      setMovesEarned(moves);
+                      setScreen("turnResult");
+                    }}
+                  >
+                    Correct!
+                  </button>
 
-                    setMovesEarned(moves);
-                    setScreen("turnResult");
-                  }}
-                >
-                  Correct!
-                </button>
-
-                <button
-                  className="selection-button"
-                  onClick={() => {
-                    setTurnDifficulty(null);
-                    setCurrentPlayerIndex(
-                      (currentPlayerIndex + 1) % playerCount
-                    );
-                    setScreen("turnDifficulty");
-                  }}
-                >
-                  Incorrect
-                </button>
-              </div>
+                  <button
+                    className="turn-question-incorrect"
+                    type="button"
+                    onClick={() => {
+                      setTurnDifficulty(null);
+                      setCurrentPlayerIndex(
+                        (currentPlayerIndex + 1) % playerCount
+                      );
+                      if (gameMode === "maze") {
+                        setShowMazeDifficultyOnReturn(true);
+                        setScreen("maze");
+                      } else {
+                        setScreen("turnDifficulty");
+                      }
+                    }}
+                  >
+                    Incorrect
+                  </button>
+                </div>
+              </section>
             )}
-
           </div>
         )
       }
 
       {
         screen === "turnResult" && (
-          <div className="setup-screen">
-            <h1 className="setup-title">CORRECT!</h1>
+          <div className="setup-screen turn-result-screen">
+            <div className="turn-result-player">
+              <Character
+                character={playerCharacters[currentPlayerIndex] || "pepperoni"}
+                accent={playerColors[currentPlayerIndex]?.circle || "#f8f8f8"}
+                size={68}
+                title={playerNames[currentPlayerIndex]}
+              />
+              <div>
+                <span className="turn-question-eyebrow">Answering player</span>
+                <h2>{playerNames[currentPlayerIndex]}</h2>
+              </div>
+            </div>
 
-            <h2>
-              {playerNames[currentPlayerIndex]}
-            </h2>
+            <p className="turn-result-status">Correct!</p>
+            <p className="turn-result-earned">You earned</p>
+            <p className="turn-result-moves">
+              {movesEarned} <span>{movesEarned === 1 ? "Move" : "Moves"}</span>
+            </p>
 
-            <p>You earned:</p>
-
-            <h1>
-              {movesEarned} {movesEarned === 1 ? "Move" : "Moves"}!
-            </h1>
-
+            {gameMode === "maze" && isMazeFullscreen && (
+              <button
+                className="turn-question-fullscreen-exit"
+                type="button"
+                onClick={exitMazeFullscreen}
+              >
+                ✕ Exit Full Screen
+              </button>
+            )}
 
             <button
-              className="selection-button"
+              className="maze-gold-button maze-answer-button"
               onClick={() => {
                 if (gameMode === "maze") {
                   returnToMaze();
@@ -1486,13 +1569,19 @@ function App() {
               onMovesUsed={() => {
                 setMovesEarned((previous) => Math.max(0, previous - 1));
               }}
-              onAnswerQuestion={openMazeQuestion}
+              onChooseDifficulty={(d) => {
+                returnToMazeFullscreenRef.current = Boolean(
+                  document.fullscreenElement?.classList.contains("app")
+                );
+                setTurnDifficulty(d);
+                generateTurnQuestionFor(d);
+              }}
               onTurnEnd={() => {
                 setTurnDifficulty(null);
                 setCurrentPlayerIndex(
                   (currentPlayerIndex + 1) % playerCount
                 );
-                setScreen("turnDifficulty");
+                setScreen("maze");
               }}
               playerNames={playerNames}
               playerColors={playerColors}
@@ -1500,6 +1589,7 @@ function App() {
               playerPositions={playerPositions}
               setPlayerPositions={setPlayerPositions}
               currentPlayerIndex={currentPlayerIndex}
+              showDifficultyOnMount={showMazeDifficultyOnReturn}
             />
           </div>
         )

@@ -3,6 +3,7 @@ import { useMemo, useState, useRef, useEffect } from "react";
 import "./MazeBoard.css";
 import Character from "./Character";
 import ChristmasTree from "./ChristmasTree";
+import DifficultyOverlay from "./DifficultyOverlay";
 
 const FESTIVE = true;
 
@@ -68,21 +69,53 @@ export function generateMaze(size) {
         movesAvailable = 0,
         onMovesUsed,
         onTurnEnd,
-        onAnswerQuestion,
+        onChooseDifficulty,
         playerNames,
         playerColors,
         playerCharacters,
         playerPositions,
         setPlayerPositions,
         currentPlayerIndex,
+        showDifficultyOnMount = false,
     }) {
 
         const mazeContainerRef = useRef(null);
-        const [isFullscreen, setIsFullscreen] = useState(false);
+        const answerButtonRef = useRef(null);
+        const [isFullscreen, setIsFullscreen] = useState(
+            () => Boolean(document.fullscreenElement)
+        );
+        const [showDifficulty, setShowDifficulty] = useState(showDifficultyOnMount);
+
+        function closeDifficulty() {
+            setShowDifficulty(false);
+            answerButtonRef.current?.focus();
+        }
+
+        function handleTurnEnd() {
+            setTurnComplete(false);
+            setShowDifficulty(true);
+            onTurnEnd();
+        }
+
+        useEffect(() => {
+            if (!showDifficulty) return;
+
+            function handleEscape(event) {
+                if (event.key === "Escape") {
+                    event.preventDefault();
+                    closeDifficulty();
+                }
+            }
+
+            window.addEventListener("keydown", handleEscape);
+            return () => window.removeEventListener("keydown", handleEscape);
+        }, [showDifficulty]);
 
         async function toggleFullscreen() {
             if (!document.fullscreenElement) {
-                await mazeContainerRef.current?.requestFullscreen();
+                const fullscreenTarget =
+                    mazeContainerRef.current?.closest(".app") || mazeContainerRef.current;
+                await fullscreenTarget?.requestFullscreen();
             } else {
                 await document.exitFullscreen();
             }
@@ -397,18 +430,13 @@ export function generateMaze(size) {
                         </div>
                     )}
 
-                    {turnComplete ? (
-                        <button className="maze-gold-button maze-answer-button" onClick={onTurnEnd}>
-                            Next Turn →
-                        </button>
-                    ) : (
-                        <button
-                            className={`maze-gold-button maze-answer-button ${movesAvailable === 0 ? "maze-answer-pulse" : ""}`}
-                            onClick={onAnswerQuestion}
-                        >
-                            Answer Question to Earn Moves
-                        </button>
-                    )}
+                    <button
+                        ref={answerButtonRef}
+                        className={`maze-gold-button maze-answer-button ${movesAvailable === 0 ? "maze-answer-pulse" : ""}`}
+                        onClick={turnComplete ? handleTurnEnd : () => setShowDifficulty(true)}
+                    >
+                        {turnComplete ? "Next Turn →" : "Answer Question to Earn Moves"}
+                    </button>
 
                     <button className="maze-fullscreen-button" onClick={toggleFullscreen}>
                         {isFullscreen ? "✕ Exit Full Screen" : "⛶ Full Screen"}
@@ -420,6 +448,17 @@ export function generateMaze(size) {
                         <span><i className="maze-legend-exit" />Exit</span>
                     </div>
                 </aside>
+                {showDifficulty && (
+                    <DifficultyOverlay
+                        playerName={playerNames[currentPlayerIndex] || `Player ${currentPlayerIndex + 1}`}
+                        playerColor={playerColors[currentPlayerIndex]?.circle || "#f8f8f8"}
+                        onChoose={(selectedDifficulty) => {
+                            setShowDifficulty(false);
+                            onChooseDifficulty(selectedDifficulty);
+                        }}
+                        onBack={closeDifficulty}
+                    />
+                )}
             </div>
         );
     }
