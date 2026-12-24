@@ -37,7 +37,7 @@ const backToTheFuture = [
     {
         id: "BackToTheFuture-6",
         category: "Back to the Future",
-        difficulty: "Hard",
+        difficulty: "Medium",
         question: "What is the flux capacitor's required power in the first movie?",
         answer: "1.21 gigawatts"
     },
@@ -228,7 +228,7 @@ const backToTheFuture = [
         category: "Back to the Future",
         difficulty: "Hard",
         question: "What does Doc use to calculate the exact time of the lightning strike?",
-        answer: "The clock tower's stopped clock and the weather information"
+        answer: "The 'Save the Clock Tower' flyer"
     },
     {
         id: "BackToTheFuture-34",
@@ -318,8 +318,8 @@ const backToTheFuture = [
         id: "BackToTheFuture-46",
         category: "Back to the Future",
         difficulty: "Hard",
-        question: "What is the name of the newspaper headline that reports Marty McFly's disappearance in 1985?",
-        answer: "It reports that Marty McFly disappeared after the clock tower incident"
+        question: "In Back to the Future Part II, when Marty is absent from the dystopian 1985 timeline, what headline does the Hill Valley Telegraph run about Doc Brown?",
+        answer: " 'EMMETT BROWN COMMITTED' (which later changes to EMMETT BROWN COMMENDED)"
     },
     {
         id: "BackToTheFuture-47",
@@ -333,20 +333,20 @@ const backToTheFuture = [
         category: "Back to the Future",
         difficulty: "Hard",
         question: "What was the name of the Native American tribe that attacks the DeLorean in 1885?",
-        answer: "The Apache"
+        answer: "The Pohatchee Tribe"
     },
     {
         id: "BackToTheFuture-49",
         category: "Back to the Future",
         difficulty: "Hard",
-        question: "What is the name of the ravine that becomes Eastwood Ravine in 1985?",
+        question: "What is the name of the ravine in 1885 that becomes Eastwood Ravine in 1985?",
         answer: "Shonash Ravine"
     },
     {
         id: "BackToTheFuture-50",
         category: "Back to the Future",
         difficulty: "Hard",
-        question: "What was the original name of Twin Pines Mall before Marty ran over one of Old Man Peabody's trees in 1955?",
+        question: "What was the name of Twin Pines Mall after Marty ran over one of Old Man Peabody's trees in 1955?",
         answer: "Lone Pine Mall in 1985"
     },
     {
@@ -360,7 +360,7 @@ const backToTheFuture = [
         id: "BackToTheFuture-52",
         category: "Back to the Future",
         difficulty: "Hard",
-        question: "What is the name of the an earlier editor on the front window of the Hill Valley Telegraph office in 1885?",
+        question: "What is the name of the editor on the front window of the Hill Valley Telegraph office in 1885?",
         answer: "M.R. Gale (named after co-creator Bob Gale)"
     },
     {

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import "./DifficultyOverlay.css";
-import Pepperoni from "./Pepperoni";
+import Character from "./Character";
 
 const difficulties = [
     { name: "Easy", moves: 1, tone: "#4ade80" },
@@ -8,7 +8,7 @@ const difficulties = [
     { name: "Hard", moves: 3, tone: "#ef4444" },
 ];
 
-function DifficultyOverlay({ playerName, playerColor, onChoose, onBack }) {
+function DifficultyOverlay({ playerName, playerColor, playerCharacter, onChoose, onBack }) {
     const firstDifficultyButtonRef = useRef(null);
 
     useEffect(() => {
@@ -32,7 +32,12 @@ function DifficultyOverlay({ playerName, playerColor, onChoose, onBack }) {
                 </button>
 
                 <header className="difficulty-overlay-header">
-                    <Pepperoni accent={playerColor} size={48} />
+                    <Character
+                        character={playerCharacter || "pepperoni"}
+                        accent={playerColor}
+                        size={48}
+                        title={playerName}
+                    />
                     <div>
                         <h2 id="difficulty-overlay-title">Choose your difficulty</h2>
                         <p>{playerName}'s turn · Harder questions earn more moves</p>

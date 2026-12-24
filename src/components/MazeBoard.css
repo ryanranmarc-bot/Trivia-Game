@@ -275,6 +275,25 @@
   border-color: #f0c93c;
 }
 
+.maze-reveal-button {
+  width: 100%;
+  margin-top: auto;
+  padding: 11px 14px;
+  color: var(--maze-muted-color);
+  background: transparent;
+  border: 2px solid var(--maze-panel-border);
+  border-radius: 10px;
+  font-family: var(--nunito-font);
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.maze-reveal-button:hover {
+  color: var(--maze-text-color);
+  border-color: #f0c93c;
+}
+
 .maze-turn-complete {
   margin: -4px 0 10px;
   text-align: center;

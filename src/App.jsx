@@ -79,10 +79,30 @@ const pictureGuesserImages = Object.entries(
 const questionCategories = [...new Set(questions.map(({ category }) => category))]
   .sort((first, second) => first.localeCompare(second));
 
+const PLAYER_SETTINGS_STORAGE_KEY = "trivia-quest-player-settings";
+
+function loadPlayerSettings() {
+  try {
+    const savedSettings = window.localStorage.getItem(PLAYER_SETTINGS_STORAGE_KEY);
+    if (!savedSettings) return null;
+
+    const parsedSettings = JSON.parse(savedSettings);
+    if (!parsedSettings || typeof parsedSettings !== "object" || Array.isArray(parsedSettings)) {
+      throw new Error("Saved player settings must be an object.");
+    }
+
+    return parsedSettings;
+  } catch (error) {
+    console.error("Unable to load saved player settings.", error);
+    return null;
+  }
+}
+
 function App() {
   const pictureGuesserImageRef = useRef(null);
   const pictureGuesserImagePoolRef = useRef([]);
   const returnToMazeFullscreenRef = useRef(false);
+  const [savedPlayerSettings] = useState(loadPlayerSettings);
   const [isMazeFullscreen, setIsMazeFullscreen] = useState(false);
   const [pictureGuesserRevealMode, setPictureGuesserRevealMode] = useState("Blur");
   const [pictureGuesserActiveRevealMode, setPictureGuesserActiveRevealMode] = useState("Blur");
@@ -115,27 +135,29 @@ function App() {
   );
   const [openPlayerShowSelector, setOpenPlayerShowSelector] = useState(null);
   const [boardSize, setBoardSize] = useState(15);
+  const [mazeEnding, setMazeEnding] = useState(() =>
+    savedPlayerSettings?.mazeEnding === "centered" ? "centered" : "randomized"
+  );
   const [maze, setMaze] = useState(null);
+  const [showWholeMaze, setShowWholeMaze] = useState(false);
 
-  const [playStyle, setPlayStyle] = useState("individual");
-  const [playerCount, setPlayerCount] = useState(3);
-  const [playerNames, setPlayerNames] = useState([
-    "Player 1",
-    "Player 2",
-    "Player 3",
-  ]);
-
-  const handleCountChange = (newCount) => {
-    if (newCount < 1 || newCount > 6) return;
-
-    setPlayerCount(newCount);
-    setPlayerNames(
-      Array.from(
-        { length: newCount },
-        (_, i) => `${playStyle === "individual" ? "Player" : "Team"} ${i + 1}`
-      )
+  const [playStyle, setPlayStyle] = useState(() =>
+    savedPlayerSettings?.playStyle === "teams" ? "teams" : "individual"
+  );
+  const [playerCount, setPlayerCount] = useState(() => {
+    const savedCount = savedPlayerSettings?.playerCount;
+    return Number.isInteger(savedCount) && savedCount >= 1 && savedCount <= 6
+      ? savedCount
+      : 3;
+  });
+  const [playerNames, setPlayerNames] = useState(() => {
+    const savedNames = savedPlayerSettings?.playerNames;
+    return Array.from({ length: playerCount }, (_, index) =>
+      Array.isArray(savedNames) && typeof savedNames[index] === "string"
+        ? savedNames[index]
+        : `${playStyle === "individual" ? "Player" : "Team"} ${index + 1}`
     );
-  };
+  });
 
   function getSelectedQuestionCategories(playerIndex, selections = playerShowSelections) {
     const selection = selections[playerIndex];
@@ -170,16 +192,121 @@ function App() {
     setUsedQuestions([]);
   }
 
-  const [playerColors, setPlayerColors] = useState(
-    Array.from({ length: 6 }, () => ({ circle: "#f8f8f8" }))
+  const [playerColors, setPlayerColors] = useState(() =>
+    Array.from({ length: 6 }, (_, index) => {
+      const savedColor = savedPlayerSettings?.playerColors?.[index]?.circle;
+      return {
+        circle:
+          index < playerCount &&
+          typeof savedColor === "string" &&
+          /^#[0-9a-f]{6}$/i.test(savedColor)
+            ? savedColor
+            : "#f8f8f8",
+      };
+    })
   );
-  const [playerCharacters, setPlayerCharacters] = useState(
-    Array.from({ length: 6 }, () => "pepperoni")
+  const [playerCharacters, setPlayerCharacters] = useState(() =>
+    Array.from({ length: 6 }, (_, index) => {
+      const savedCharacter = savedPlayerSettings?.playerCharacters?.[index];
+      return index < playerCount &&
+        CHARACTER_OPTIONS.some(({ id }) => id === savedCharacter)
+        ? savedCharacter
+        : "pepperoni";
+    })
   );
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(
+        PLAYER_SETTINGS_STORAGE_KEY,
+        JSON.stringify({
+          playStyle,
+          playerCount,
+          playerNames: playerNames.slice(0, playerCount),
+          playerColors: playerColors.slice(0, playerCount),
+          playerCharacters: playerCharacters.slice(0, playerCount),
+          mazeEnding,
+        })
+      );
+    } catch (error) {
+      console.error("Unable to save player settings.", error);
+    }
+  }, [playStyle, playerCount, playerNames, playerColors, playerCharacters, mazeEnding]);
+
+  const handleCountChange = (newCount) => {
+    if (newCount < 1 || newCount > 6) return;
+
+    setPlayerCount(newCount);
+    setPlayerNames((previous) =>
+      Array.from({ length: newCount }, (_, index) =>
+        previous[index] ?? `${playStyle === "individual" ? "Player" : "Team"} ${index + 1}`
+      )
+    );
+    setPlayerColors((previous) =>
+      Array.from({ length: 6 }, (_, index) =>
+        index < Math.min(playerCount, newCount)
+          ? previous[index] || { circle: "#f8f8f8" }
+          : { circle: "#f8f8f8" }
+      )
+    );
+    setPlayerCharacters((previous) =>
+      Array.from({ length: 6 }, (_, index) =>
+        index < Math.min(playerCount, newCount) ? previous[index] || "pepperoni" : "pepperoni"
+      )
+    );
+    setPlayerShowSelections((previous) =>
+      Array.from({ length: 6 }, (_, index) =>
+        index < Math.min(playerCount, newCount) ? previous[index] : null
+      )
+    );
+    setOpenPlayerShowSelector(null);
+  };
+
+  function removePlayer(playerIndex) {
+    if (playerCount <= 1 || playerIndex < 0 || playerIndex >= playerCount) return;
+
+    setPlayerCount(playerCount - 1);
+    setPlayerNames((previous) => previous.filter((_, index) => index !== playerIndex));
+    setPlayerColors((previous) => {
+      const remainingColors = previous
+        .slice(0, playerCount)
+        .filter((_, index) => index !== playerIndex);
+      return [
+        ...remainingColors,
+        ...Array.from({ length: 6 - remainingColors.length }, () => ({ circle: "#f8f8f8" })),
+      ];
+    });
+    setPlayerCharacters((previous) => {
+      const remainingCharacters = previous
+        .slice(0, playerCount)
+        .filter((_, index) => index !== playerIndex);
+      return [
+        ...remainingCharacters,
+        ...Array.from({ length: 6 - remainingCharacters.length }, () => "pepperoni"),
+      ];
+    });
+    setPlayerShowSelections((previous) => {
+      const remainingSelections = previous
+        .slice(0, playerCount)
+        .filter((_, index) => index !== playerIndex);
+      return [
+        ...remainingSelections,
+        ...Array.from({ length: 6 - remainingSelections.length }, () => null),
+      ];
+    });
+    setOpenPlayerShowSelector(null);
+  }
 
   const [currentPlayerIndex, setCurrentPlayerIndex] = useState(0);
   const [turnDifficulty, setTurnDifficulty] = useState(null);
   const [movesEarned, setMovesEarned] = useState(0);
+  const [movesRemoved, setMovesRemoved] = useState(0);
+
+  const maxMovesRemoved =
+    turnDifficulty === "Medium" ? 1 : turnDifficulty === "Hard" ? 2 : 0;
+  const correctMoveAward =
+    (turnDifficulty === "Easy" ? 1 : turnDifficulty === "Medium" ? 2 : 3) -
+    movesRemoved;
 
   const [playerPositions, setPlayerPositions] = useState([
     { row: 1, col: 1 },
@@ -598,6 +725,7 @@ function App() {
     setQuestion(selectedQuestion);
 
     setTurnDifficulty(selectedDifficulty);
+    setMovesRemoved(0);
 
     setUsedQuestions([
       ...usedQuestions,
@@ -606,6 +734,32 @@ function App() {
 
     setShowAnswer(false);
     setScreen("turnQuestion");
+  }
+
+  function advanceToNextPlayer() {
+    setTurnDifficulty(null);
+    setMovesRemoved(0);
+    setCurrentPlayerIndex((index) => (index + 1) % playerCount);
+
+    if (gameMode === "maze") {
+      setShowMazeDifficultyOnReturn(true);
+      setScreen("maze");
+    } else {
+      setScreen("turnDifficulty");
+    }
+  }
+
+  function skipTurnQuestion() {
+    const skippedQuestionId = `${question.category}-${question.id}`;
+    setUsedQuestions((used) =>
+      used.filter((usedQuestionId) => usedQuestionId !== skippedQuestionId)
+    );
+    advanceToNextPlayer();
+  }
+
+  function awardTurnMoves(moves) {
+    setMovesEarned(moves);
+    setScreen("turnResult");
   }
 
 
@@ -757,17 +911,27 @@ function App() {
                     return (
                       <div className="player-setup-card" key={index}>
                       <div className="player-name-field">
-
-                        <input
-                          type="text"
-                          value={name}
-                          onChange={(e) => {
-                            const updatedNames = [...playerNames];
-                            updatedNames[index] = e.target.value;
-                            setPlayerNames(updatedNames);
-                          }}
-                          placeholder="Enter name"
-                        />
+                        <div className="player-name-input-row">
+                          <input
+                            type="text"
+                            value={name}
+                            onChange={(e) => {
+                              const updatedNames = [...playerNames];
+                              updatedNames[index] = e.target.value;
+                              setPlayerNames(updatedNames);
+                            }}
+                            placeholder="Enter name"
+                          />
+                          <button
+                            className="player-remove-button"
+                            type="button"
+                            aria-label={`Remove ${playerLabel} from the game`}
+                            disabled={playerCount <= 1}
+                            onClick={() => removePlayer(index)}
+                          >
+                            -
+                          </button>
+                        </div>
 
                         <div className="player-color-settings">
                           <input
@@ -914,6 +1078,32 @@ function App() {
             </div>
           )}
 
+          {gameMode === "maze" && (
+            <div className="board-size-selection maze-ending-selection">
+              <h3 className="board-size-title">Maze Ending</h3>
+              <div className="board-size-options maze-ending-options">
+                <button
+                  type="button"
+                  aria-pressed={mazeEnding === "randomized"}
+                  className={`board-size-card ${mazeEnding === "randomized" ? "selected" : ""}`}
+                  onClick={() => setMazeEnding("randomized")}
+                >
+                  <strong>Randomized maze ending</strong>
+                  <span>The exit appears at a random edge location.</span>
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={mazeEnding === "centered"}
+                  className={`board-size-card ${mazeEnding === "centered" ? "selected" : ""}`}
+                  onClick={() => setMazeEnding("centered")}
+                >
+                  <strong>Centered maze ending</strong>
+                  <span>The exit is in the center with one entrance.</span>
+                </button>
+              </div>
+            </div>
+          )}
+
           {gameMode === "picture" && (
             <div className="picture-guesser-target-selection">
               <h3 className="picture-guesser-target-title">Points to Win</h3>
@@ -1022,7 +1212,8 @@ function App() {
                   }))
                 );
 
-                setMaze(generateMaze(boardSize));
+                setMaze(generateMaze(boardSize, mazeEnding));
+                setShowWholeMaze(false);
 
                 if (gameMode === "maze") {
                   setScreen("maze");
@@ -1507,15 +1698,6 @@ function App() {
               <span className="turn-question-difficulty">
                 {turnDifficulty} · {turnDifficulty === "Easy" ? "1 move" : turnDifficulty === "Medium" ? "2 moves" : "3 moves"}
               </span>
-              {gameMode === "maze" && isMazeFullscreen && (
-                <button
-                  className="turn-question-fullscreen-exit"
-                  type="button"
-                  onClick={exitMazeFullscreen}
-                >
-                  ✕ Exit Full Screen
-                </button>
-              )}
             </header>
 
             <section className="turn-question-card" aria-label="Question">
@@ -1537,51 +1719,66 @@ function App() {
               ) : (
                 <>
                   <p className="turn-question-instruction">Answer out loud, then reveal the answer.</p>
-                  <button
-                    className="turn-question-reveal"
-                    type="button"
-                    onClick={() => setShowAnswer(true)}
-                  >
-                    Reveal Answer
-                  </button>
+                  <div className="turn-question-actions">
+                    <button
+                      className="turn-question-reveal"
+                      type="button"
+                      onClick={() => setShowAnswer(true)}
+                    >
+                      Reveal Answer
+                    </button>
+                    <button
+                      className="turn-question-unknown"
+                      type="button"
+                      onClick={skipTurnQuestion}
+                    >
+                      I Don't Know
+                    </button>
+                  </div>
                 </>
               )}
             </section>
 
             {showAnswer && (
               <section className="turn-question-result" aria-label="Answer result">
-                <p>Did {playerNames[currentPlayerIndex]} answer correctly?</p>
-                <div className="turn-question-actions">
+                <p>
+                  {turnDifficulty === "Easy"
+                    ? `Did ${playerNames[currentPlayerIndex]} answer correctly?`
+                    : `How should ${playerNames[currentPlayerIndex]}'s answer be scored?`}
+                </p>
+                <div
+                  className={`turn-question-actions turn-question-result-actions ${
+                    maxMovesRemoved > 0 ? "has-move-adjustment" : ""
+                  }`}
+                >
                   <button
                     className="turn-question-correct"
                     type="button"
-                    onClick={() => {
-                      const moves =
-                        turnDifficulty === "Easy" ? 1 :
-                          turnDifficulty === "Medium" ? 2 : 3;
-
-                      setMovesEarned(moves);
-                      setScreen("turnResult");
-                    }}
+                    onClick={() => awardTurnMoves(correctMoveAward)}
                   >
-                    Correct!
+                    Correct! ({correctMoveAward} {correctMoveAward === 1 ? "move" : "moves"})
                   </button>
+
+                  {maxMovesRemoved > 0 && (
+                    <button
+                      className="turn-question-minus"
+                      type="button"
+                      aria-label="Remove one move from the correct answer award"
+                      disabled={movesRemoved >= maxMovesRemoved}
+                      onClick={() =>
+                        setMovesRemoved((removed) =>
+                          Math.min(removed + 1, maxMovesRemoved)
+                        )
+                      }
+                    >
+                      -
+                    </button>
+                  )}
 
                   <button
                     className="turn-question-incorrect"
                     type="button"
-                    onClick={() => {
-                      setTurnDifficulty(null);
-                      setCurrentPlayerIndex(
-                        (currentPlayerIndex + 1) % playerCount
-                      );
-                      if (gameMode === "maze") {
-                        setShowMazeDifficultyOnReturn(true);
-                        setScreen("maze");
-                      } else {
-                        setScreen("turnDifficulty");
-                      }
-                    }}
+                    onClick={advanceToNextPlayer}
                   >
                     Incorrect
                   </button>
@@ -1608,21 +1805,16 @@ function App() {
               </div>
             </div>
 
-            <p className="turn-result-status">Correct!</p>
+            <p className="turn-result-status">
+              {movesEarned < (
+                turnDifficulty === "Easy" ? 1 :
+                  turnDifficulty === "Medium" ? 2 : 3
+              ) ? "Partial credit!" : "Correct!"}
+            </p>
             <p className="turn-result-earned">You earned</p>
             <p className="turn-result-moves">
               {movesEarned} <span>{movesEarned === 1 ? "Move" : "Moves"}</span>
             </p>
-
-            {gameMode === "maze" && isMazeFullscreen && (
-              <button
-                className="turn-question-fullscreen-exit"
-                type="button"
-                onClick={exitMazeFullscreen}
-              >
-                ✕ Exit Full Screen
-              </button>
-            )}
 
             <button
               className="maze-gold-button maze-answer-button"
@@ -1641,6 +1833,13 @@ function App() {
               {gameMode === "maze" ? "Enter Maze →" : "Next Turn →"}
             </button>
 
+            <button
+              className="turn-result-back-button"
+              type="button"
+              onClick={() => setScreen("turnQuestion")}
+            >
+              ← Back to Question
+            </button>
           </div>
         )
       }
@@ -1659,6 +1858,8 @@ function App() {
             <MazeBoard
               size={boardSize}
               maze={maze}
+              showWholeMaze={showWholeMaze}
+              setShowWholeMaze={setShowWholeMaze}
               movesAvailable={movesEarned}
               onMovesUsed={() => {
                 setMovesEarned((previous) => Math.max(0, previous - 1));
