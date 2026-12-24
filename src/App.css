@@ -774,6 +774,86 @@ button.play-style-card.selected {
   width: 80%;
 }
 
+.player-show-selection {
+  position: relative;
+  font-family: var(--nunito-font);
+  width: 80%;
+}
+
+.player-show-selection-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 14px;
+  color: #eef2ff;
+  background: var(--maze-control-background);
+  border: 2px solid #0a1b4e;
+  border-radius: 10px;
+  font-family: var(--nunito-font);
+  text-align: left;
+}
+
+.player-show-selection-toggle strong {
+  margin-left: auto;
+  color: var(--gold-2);
+  font-size: .9rem;
+}
+
+.player-show-selection-toggle:hover {
+  border-color: var(--gold-2);
+}
+
+.player-show-selection-menu {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 6px;
+  padding: 12px;
+  color: #eef2ff;
+  background: var(--maze-panel-background);
+  border: 2px solid #0a1b4e;
+  border-radius: 10px;
+  text-align: left;
+}
+
+.player-show-selection-heading {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 8px;
+  color: #9fb8ff;
+  font-weight: 800;
+}
+
+.player-show-selection-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 7px 9px;
+  background: var(--maze-control-background);
+  border: 1px solid #0a1b4e;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.player-show-selection-option input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--gold-2);
+}
+
+.player-show-selection-option input:disabled {
+  cursor: not-allowed;
+}
+
+.player-show-selection-option span {
+  overflow-wrap: anywhere;
+}
+
 .player-character-option {
   display: flex;
   flex-direction: column;
@@ -1510,6 +1590,14 @@ button.picture-guesser-no-button:focus {
   .player-character-options {
     width: 100%;
     gap: 4px;
+  }
+
+  .player-show-selection {
+    width: 100%;
+  }
+
+  .player-show-selection-menu {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .player-character-option {

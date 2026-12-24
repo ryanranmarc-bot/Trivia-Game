@@ -76,6 +76,9 @@ const pictureGuesserImages = Object.entries(
   };
 });
 
+const questionCategories = [...new Set(questions.map(({ category }) => category))]
+  .sort((first, second) => first.localeCompare(second));
+
 function App() {
   const pictureGuesserImageRef = useRef(null);
   const pictureGuesserImagePoolRef = useRef([]);
@@ -107,6 +110,10 @@ function App() {
   const [screen, setScreen] = useState("home");
   const [gameMode, setGameMode] = useState(null);
   const [showMazeDifficultyOnReturn, setShowMazeDifficultyOnReturn] = useState(false);
+  const [playerShowSelections, setPlayerShowSelections] = useState(() =>
+    Array.from({ length: 6 }, () => null)
+  );
+  const [openPlayerShowSelector, setOpenPlayerShowSelector] = useState(null);
   const [boardSize, setBoardSize] = useState(15);
   const [maze, setMaze] = useState(null);
 
@@ -129,6 +136,39 @@ function App() {
       )
     );
   };
+
+  function getSelectedQuestionCategories(playerIndex, selections = playerShowSelections) {
+    const selection = selections[playerIndex];
+    if (!Array.isArray(selection)) return questionCategories;
+
+    const selectedCategories = questionCategories.filter((show) =>
+      selection.includes(show)
+    );
+    return selectedCategories.length > 0 ? selectedCategories : questionCategories;
+  }
+
+  function getPlayerQuestionCategories(playerIndex) {
+    if (gameMode !== "maze" && gameMode !== "board") return null;
+    return getSelectedQuestionCategories(playerIndex);
+  }
+
+  function togglePlayerQuestionCategory(playerIndex, selectedCategory) {
+    setPlayerShowSelections((previous) => {
+      const currentSelection = getSelectedQuestionCategories(playerIndex, previous);
+      const nextSelection = currentSelection.includes(selectedCategory)
+        ? currentSelection.filter((show) => show !== selectedCategory)
+        : [...currentSelection, selectedCategory];
+
+      if (nextSelection.length === 0) return previous;
+      const nextStoredSelection =
+        nextSelection.length === questionCategories.length ? null : nextSelection;
+
+      return previous.map((shows, index) =>
+        index === playerIndex ? nextStoredSelection : shows
+      );
+    });
+    setUsedQuestions([]);
+  }
 
   const [playerColors, setPlayerColors] = useState(
     Array.from({ length: 6 }, () => ({ circle: "#f8f8f8" }))
@@ -162,12 +202,6 @@ function App() {
     document.addEventListener("fullscreenchange", handleFullscreenChange);
     return () => document.removeEventListener("fullscreenchange", handleFullscreenChange);
   }, []);
-
-  useEffect(() => {
-    if (screen === "maze" && showMazeDifficultyOnReturn) {
-      setShowMazeDifficultyOnReturn(false);
-    }
-  }, [screen, showMazeDifficultyOnReturn]);
 
   async function exitMazeFullscreen() {
     if (document.fullscreenElement?.classList.contains("app")) {
@@ -493,9 +527,11 @@ function App() {
   }
 
   function generateQuestion() {
+    const allowedCategories = getPlayerQuestionCategories(currentPlayerIndex);
     const filteredQuestions = questions.filter((q) => {
       const categoryMatch =
-        category === "All" || q.category === category;
+        (category === "All" || q.category === category) &&
+        (!allowedCategories || allowedCategories.includes(q.category));
 
       const difficultyMatch =
         difficulty === "All" || q.difficulty === difficulty;
@@ -532,9 +568,11 @@ function App() {
   }
 
   function generateTurnQuestionFor(selectedDifficulty) {
+    const allowedCategories = getPlayerQuestionCategories(currentPlayerIndex);
     const filteredQuestions = questions.filter((q) => {
       const categoryMatch =
-        category === "All" || q.category === category;
+        (category === "All" || q.category === category) &&
+        (!allowedCategories || allowedCategories.includes(q.category));
 
       return categoryMatch && q.difficulty === selectedDifficulty;
     });
@@ -712,8 +750,12 @@ function App() {
 
                 <div className="player-name-list">
 
-                  {playerNames.map((name, index) => (
-                    <div className="player-setup-card" key={index}>
+                  {playerNames.map((name, index) => {
+                    const selectedShows = getSelectedQuestionCategories(index);
+                    const playerLabel = name || `Player ${index + 1}`;
+
+                    return (
+                      <div className="player-setup-card" key={index}>
                       <div className="player-name-field">
 
                         <input
@@ -772,8 +814,67 @@ function App() {
                           </button>
                         ))}
                       </div>
-                    </div>
-                  ))}
+
+                      {(gameMode === "maze" || gameMode === "board") && (
+                        <div className="player-show-selection">
+                          <button
+                            className="player-show-selection-toggle"
+                            type="button"
+                            aria-expanded={openPlayerShowSelector === index}
+                            aria-controls={
+                              openPlayerShowSelector === index
+                                ? `player-show-selector-${index}`
+                                : undefined
+                            }
+                            onClick={() => setOpenPlayerShowSelector(
+                              openPlayerShowSelector === index ? null : index
+                            )}
+                          >
+                            <span>Questions</span>
+                            <strong>
+                              {selectedShows.length === questionCategories.length
+                                ? "All shows"
+                                : `${selectedShows.length} selected`}
+                            </strong>
+                            <span aria-hidden="true">
+                              {openPlayerShowSelector === index ? "−" : "+"}
+                            </span>
+                          </button>
+
+                          {openPlayerShowSelector === index && (
+                            <div
+                              className="player-show-selection-menu"
+                              id={`player-show-selector-${index}`}
+                              role="group"
+                              aria-label={`${playerLabel} question shows`}
+                            >
+                              <div className="player-show-selection-heading">
+                                <span>Choose shows for {playerLabel}</span>
+                              </div>
+
+                              {questionCategories.map((show) => (
+                                <label className="player-show-selection-option" key={show}>
+                                  <input
+                                    type="checkbox"
+                                    checked={selectedShows.includes(show)}
+                                    disabled={
+                                      selectedShows.length === 1 &&
+                                      selectedShows.includes(show)
+                                    }
+                                    onChange={() =>
+                                      togglePlayerQuestionCategory(index, show)
+                                    }
+                                  />
+                                  <span>{show}</span>
+                                </label>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      )}
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             </div>
@@ -892,13 +993,6 @@ function App() {
           )}
 
           <div className="setup-footer">
-
-            <button
-              className="Questions-setup-button"
-              onClick={() => setScreen("menu")}
-            >
-              Question Setup
-            </button>
 
             <button
               className="continue-setup-button"
@@ -1590,6 +1684,7 @@ function App() {
               setPlayerPositions={setPlayerPositions}
               currentPlayerIndex={currentPlayerIndex}
               showDifficultyOnMount={showMazeDifficultyOnReturn}
+              onDifficultyClosed={() => setShowMazeDifficultyOnReturn(false)}
             />
           </div>
         )

@@ -77,6 +77,7 @@ export function generateMaze(size) {
         setPlayerPositions,
         currentPlayerIndex,
         showDifficultyOnMount = false,
+        onDifficultyClosed,
     }) {
 
         const mazeContainerRef = useRef(null);
@@ -88,6 +89,7 @@ export function generateMaze(size) {
 
         function closeDifficulty() {
             setShowDifficulty(false);
+            onDifficultyClosed?.();
             answerButtonRef.current?.focus();
         }
 
@@ -454,6 +456,7 @@ export function generateMaze(size) {
                         playerColor={playerColors[currentPlayerIndex]?.circle || "#f8f8f8"}
                         onChoose={(selectedDifficulty) => {
                             setShowDifficulty(false);
+                            onDifficultyClosed?.();
                             onChooseDifficulty(selectedDifficulty);
                         }}
                         onBack={closeDifficulty}
