@@ -80,22 +80,80 @@ const questionCategories = [...new Set(questions.map(({ category }) => category)
   .sort((first, second) => first.localeCompare(second));
 
 const PLAYER_SETTINGS_STORAGE_KEY = "trivia-quest-player-settings";
+const PLAYER_PROFILE_STORAGE_KEYS = {
+  individual: `${PLAYER_SETTINGS_STORAGE_KEY}-individual`,
+  teams: `${PLAYER_SETTINGS_STORAGE_KEY}-teams`,
+};
 
-function loadPlayerSettings() {
+function loadStoredSettings(storageKey) {
   try {
-    const savedSettings = window.localStorage.getItem(PLAYER_SETTINGS_STORAGE_KEY);
-    if (!savedSettings) return null;
+    const storedSettings = window.localStorage.getItem(storageKey);
+    if (!storedSettings) return null;
 
-    const parsedSettings = JSON.parse(savedSettings);
+    const parsedSettings = JSON.parse(storedSettings);
     if (!parsedSettings || typeof parsedSettings !== "object" || Array.isArray(parsedSettings)) {
       throw new Error("Saved player settings must be an object.");
     }
 
     return parsedSettings;
   } catch (error) {
-    console.error("Unable to load saved player settings.", error);
+    console.error(`Unable to load saved player settings from ${storageKey}.`, error);
     return null;
   }
+}
+
+function createPlayerProfile(settings, style) {
+  const defaultName = style === "individual" ? "Player" : "Team";
+  const playerCount =
+    Number.isInteger(settings?.playerCount) && settings.playerCount >= 1 && settings.playerCount <= 6
+      ? settings.playerCount
+      : style === "individual"
+        ? 3
+        : 1;
+
+  return {
+    playerCount,
+    playerNames: Array.from({ length: playerCount }, (_, index) =>
+      typeof settings?.playerNames?.[index] === "string"
+        ? settings.playerNames[index]
+        : `${defaultName} ${index + 1}`
+    ),
+    playerColors: Array.from({ length: 6 }, (_, index) => {
+      const savedColor = settings?.playerColors?.[index]?.circle;
+      return {
+        circle:
+          typeof savedColor === "string" && /^#[0-9a-f]{6}$/i.test(savedColor)
+            ? savedColor
+            : "#f8f8f8",
+      };
+    }),
+    playerCharacters: Array.from({ length: 6 }, (_, index) => {
+      const savedCharacter = settings?.playerCharacters?.[index];
+      return CHARACTER_OPTIONS.some(({ id }) => id === savedCharacter)
+        ? savedCharacter
+        : "pepperoni";
+    }),
+  };
+}
+
+function loadPlayerSettings() {
+  const sharedSettings = loadStoredSettings(PLAYER_SETTINGS_STORAGE_KEY);
+  const legacyProfile = sharedSettings?.playerCount ? sharedSettings : null;
+  const individualSettings =
+    loadStoredSettings(PLAYER_PROFILE_STORAGE_KEYS.individual) ||
+    (sharedSettings?.playStyle === "individual" ? legacyProfile : null);
+  const teamSettings =
+    loadStoredSettings(PLAYER_PROFILE_STORAGE_KEYS.teams) ||
+    (sharedSettings?.playStyle === "teams" ? legacyProfile : null);
+
+  return {
+    playStyle: sharedSettings?.playStyle,
+    mazeEnding: sharedSettings?.mazeEnding,
+    profiles: {
+      individual: createPlayerProfile(individualSettings, "individual"),
+      teams: createPlayerProfile(teamSettings, "teams"),
+    },
+  };
 }
 
 function App() {
@@ -144,20 +202,33 @@ function App() {
   const [playStyle, setPlayStyle] = useState(() =>
     savedPlayerSettings?.playStyle === "teams" ? "teams" : "individual"
   );
-  const [playerCount, setPlayerCount] = useState(() => {
-    const savedCount = savedPlayerSettings?.playerCount;
-    return Number.isInteger(savedCount) && savedCount >= 1 && savedCount <= 6
-      ? savedCount
-      : 3;
-  });
-  const [playerNames, setPlayerNames] = useState(() => {
-    const savedNames = savedPlayerSettings?.playerNames;
-    return Array.from({ length: playerCount }, (_, index) =>
-      Array.isArray(savedNames) && typeof savedNames[index] === "string"
-        ? savedNames[index]
-        : `${playStyle === "individual" ? "Player" : "Team"} ${index + 1}`
-    );
-  });
+  const [playerProfiles, setPlayerProfiles] = useState(
+    () => savedPlayerSettings.profiles
+  );
+  const { playerCount, playerNames, playerColors, playerCharacters } =
+    playerProfiles[playStyle];
+
+  function updatePlayerProfile(setting, value) {
+    setPlayerProfiles((previous) => {
+      const currentProfile = previous[playStyle];
+      const updatedValue =
+        typeof value === "function" ? value(currentProfile[setting]) : value;
+
+      return {
+        ...previous,
+        [playStyle]: {
+          ...currentProfile,
+          [setting]: updatedValue,
+        },
+      };
+    });
+  }
+
+  const setPlayerCount = (value) => updatePlayerProfile("playerCount", value);
+  const setPlayerNames = (value) => updatePlayerProfile("playerNames", value);
+  const setPlayerColors = (value) => updatePlayerProfile("playerColors", value);
+  const setPlayerCharacters = (value) =>
+    updatePlayerProfile("playerCharacters", value);
 
   function getSelectedQuestionCategories(playerIndex, selections = playerShowSelections) {
     const selection = selections[playerIndex];
@@ -192,40 +263,19 @@ function App() {
     setUsedQuestions([]);
   }
 
-  const [playerColors, setPlayerColors] = useState(() =>
-    Array.from({ length: 6 }, (_, index) => {
-      const savedColor = savedPlayerSettings?.playerColors?.[index]?.circle;
-      return {
-        circle:
-          index < playerCount &&
-          typeof savedColor === "string" &&
-          /^#[0-9a-f]{6}$/i.test(savedColor)
-            ? savedColor
-            : "#f8f8f8",
-      };
-    })
-  );
-  const [playerCharacters, setPlayerCharacters] = useState(() =>
-    Array.from({ length: 6 }, (_, index) => {
-      const savedCharacter = savedPlayerSettings?.playerCharacters?.[index];
-      return index < playerCount &&
-        CHARACTER_OPTIONS.some(({ id }) => id === savedCharacter)
-        ? savedCharacter
-        : "pepperoni";
-    })
-  );
-
   useEffect(() => {
     try {
       window.localStorage.setItem(
         PLAYER_SETTINGS_STORAGE_KEY,
+        JSON.stringify({ playStyle, mazeEnding })
+      );
+      window.localStorage.setItem(
+        PLAYER_PROFILE_STORAGE_KEYS[playStyle],
         JSON.stringify({
-          playStyle,
           playerCount,
           playerNames: playerNames.slice(0, playerCount),
           playerColors: playerColors.slice(0, playerCount),
           playerCharacters: playerCharacters.slice(0, playerCount),
-          mazeEnding,
         })
       );
     } catch (error) {
@@ -852,8 +902,6 @@ function App() {
                   }`}
                 onClick={() => {
                   setPlayStyle("individual");
-                  setPlayerCount(1);
-                  setPlayerNames(["Player 1"]);
                 }}
               >
                 Individual Players
@@ -864,8 +912,6 @@ function App() {
                   }`}
                 onClick={() => {
                   setPlayStyle("teams");
-                  setPlayerCount(1);
-                  setPlayerNames(["Team 1"]);
                 }}
               >
                 Teams
