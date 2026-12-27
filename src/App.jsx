@@ -110,29 +110,71 @@ function createPlayerProfile(settings, style) {
       : style === "individual"
         ? 3
         : 1;
+  const playerNames = Array.from({ length: 6 }, (_, index) =>
+    typeof settings?.playerNames?.[index] === "string"
+      ? settings.playerNames[index]
+      : `${defaultName} ${index + 1}`
+  );
+  const playerColors = Array.from({ length: 6 }, (_, index) => {
+    const savedColor = settings?.playerColors?.[index]?.circle;
+    return {
+      circle:
+        typeof savedColor === "string" && /^#[0-9a-f]{6}$/i.test(savedColor)
+          ? savedColor
+          : "#f8f8f8",
+    };
+  });
+  const playerCharacters = Array.from({ length: 6 }, (_, index) => {
+    const savedCharacter = settings?.playerCharacters?.[index];
+    return CHARACTER_OPTIONS.some(({ id }) => id === savedCharacter)
+      ? savedCharacter
+      : "pepperoni";
+  });
+  const savedPlayers = Array.isArray(settings?.savedPlayers)
+    ? settings.savedPlayers.flatMap((savedPlayer) => {
+        if (
+          !savedPlayer ||
+          typeof savedPlayer.name !== "string" ||
+          !savedPlayer.name.trim() ||
+          !CHARACTER_OPTIONS.some(({ id }) => id === savedPlayer.characterId)
+        ) {
+          return [];
+        }
+
+        return [{
+          name: savedPlayer.name.trim(),
+          color:
+            typeof savedPlayer.color === "string" &&
+            /^#[0-9a-f]{6}$/i.test(savedPlayer.color)
+              ? savedPlayer.color
+              : "#f8f8f8",
+          characterId: savedPlayer.characterId,
+        }];
+      })
+    : playerNames.flatMap((name, index) =>
+        name.trim() && name !== `${defaultName} ${index + 1}`
+          ? [{
+              name: name.trim(),
+              color: playerColors[index].circle,
+              characterId: playerCharacters[index],
+            }]
+          : []
+      );
+  const uniqueSavedPlayers = [
+    ...new Map(
+      savedPlayers.map((savedPlayer) => [
+        savedPlayer.name.toLocaleLowerCase(),
+        savedPlayer,
+      ])
+    ).values(),
+  ];
 
   return {
     playerCount,
-    playerNames: Array.from({ length: playerCount }, (_, index) =>
-      typeof settings?.playerNames?.[index] === "string"
-        ? settings.playerNames[index]
-        : `${defaultName} ${index + 1}`
-    ),
-    playerColors: Array.from({ length: 6 }, (_, index) => {
-      const savedColor = settings?.playerColors?.[index]?.circle;
-      return {
-        circle:
-          typeof savedColor === "string" && /^#[0-9a-f]{6}$/i.test(savedColor)
-            ? savedColor
-            : "#f8f8f8",
-      };
-    }),
-    playerCharacters: Array.from({ length: 6 }, (_, index) => {
-      const savedCharacter = settings?.playerCharacters?.[index];
-      return CHARACTER_OPTIONS.some(({ id }) => id === savedCharacter)
-        ? savedCharacter
-        : "pepperoni";
-    }),
+    playerNames,
+    playerColors,
+    playerCharacters,
+    savedPlayers: uniqueSavedPlayers,
   };
 }
 
@@ -192,6 +234,7 @@ function App() {
     Array.from({ length: 6 }, () => null)
   );
   const [openPlayerShowSelector, setOpenPlayerShowSelector] = useState(null);
+  const [openSavedPlayerSelector, setOpenSavedPlayerSelector] = useState(null);
   const [boardSize, setBoardSize] = useState(15);
   const [mazeEnding, setMazeEnding] = useState(() =>
     savedPlayerSettings?.mazeEnding === "centered" ? "centered" : "randomized"
@@ -205,7 +248,13 @@ function App() {
   const [playerProfiles, setPlayerProfiles] = useState(
     () => savedPlayerSettings.profiles
   );
-  const { playerCount, playerNames, playerColors, playerCharacters } =
+  const {
+    playerCount,
+    playerNames,
+    playerColors,
+    playerCharacters,
+    savedPlayers,
+  } =
     playerProfiles[playStyle];
 
   function updatePlayerProfile(setting, value) {
@@ -229,6 +278,64 @@ function App() {
   const setPlayerColors = (value) => updatePlayerProfile("playerColors", value);
   const setPlayerCharacters = (value) =>
     updatePlayerProfile("playerCharacters", value);
+
+  function savePlayerPreset(playerIndex, updates = {}) {
+    const name = (updates.name ?? playerNames[playerIndex]).trim();
+    const defaultName = playStyle === "individual" ? "Player" : "Team";
+    if (!name || name === `${defaultName} ${playerIndex + 1}`) return;
+
+    const savedPlayer = {
+      name,
+      color: updates.color ?? playerColors[playerIndex]?.circle ?? "#f8f8f8",
+      characterId: updates.characterId ?? playerCharacters[playerIndex],
+    };
+
+    setPlayerProfiles((previous) => {
+      const currentProfile = previous[playStyle];
+      const remainingSavedPlayers = currentProfile.savedPlayers.filter(
+        ({ name: savedName }) =>
+          savedName.toLocaleLowerCase() !== name.toLocaleLowerCase()
+      );
+
+      return {
+        ...previous,
+        [playStyle]: {
+          ...currentProfile,
+          savedPlayers: [...remainingSavedPlayers, savedPlayer],
+        },
+      };
+    });
+  }
+
+  function removeSavedPlayer(name) {
+    setPlayerProfiles((previous) => {
+      const currentProfile = previous[playStyle];
+
+      return {
+        ...previous,
+        [playStyle]: {
+          ...currentProfile,
+          savedPlayers: currentProfile.savedPlayers.filter(
+            (savedPlayer) =>
+              savedPlayer.name.toLocaleLowerCase() !== name.toLocaleLowerCase()
+          ),
+        },
+      };
+    });
+  }
+
+  const savedPlayerOptions = savedPlayers.map((savedPlayer, index) => {
+    const characterId = savedPlayer.characterId;
+    const character = CHARACTER_OPTIONS.find(({ id }) => id === characterId);
+
+    return {
+      id: `${index}`,
+      name: savedPlayer.name,
+      color: savedPlayer.color,
+      characterId,
+      characterName: character?.name,
+    };
+  });
 
   function getSelectedQuestionCategories(playerIndex, selections = playerShowSelections) {
     const selection = selections[playerIndex];
@@ -273,35 +380,42 @@ function App() {
         PLAYER_PROFILE_STORAGE_KEYS[playStyle],
         JSON.stringify({
           playerCount,
-          playerNames: playerNames.slice(0, playerCount),
-          playerColors: playerColors.slice(0, playerCount),
-          playerCharacters: playerCharacters.slice(0, playerCount),
+          playerNames,
+          playerColors,
+          playerCharacters,
+          savedPlayers,
         })
       );
     } catch (error) {
       console.error("Unable to save player settings.", error);
     }
-  }, [playStyle, playerCount, playerNames, playerColors, playerCharacters, mazeEnding]);
+  }, [
+    playStyle,
+    playerCount,
+    playerNames,
+    playerColors,
+    playerCharacters,
+    savedPlayers,
+    mazeEnding,
+  ]);
 
   const handleCountChange = (newCount) => {
     if (newCount < 1 || newCount > 6) return;
 
     setPlayerCount(newCount);
     setPlayerNames((previous) =>
-      Array.from({ length: newCount }, (_, index) =>
+      Array.from({ length: 6 }, (_, index) =>
         previous[index] ?? `${playStyle === "individual" ? "Player" : "Team"} ${index + 1}`
       )
     );
     setPlayerColors((previous) =>
       Array.from({ length: 6 }, (_, index) =>
-        index < Math.min(playerCount, newCount)
-          ? previous[index] || { circle: "#f8f8f8" }
-          : { circle: "#f8f8f8" }
+        previous[index] || { circle: "#f8f8f8" }
       )
     );
     setPlayerCharacters((previous) =>
       Array.from({ length: 6 }, (_, index) =>
-        index < Math.min(playerCount, newCount) ? previous[index] || "pepperoni" : "pepperoni"
+        previous[index] || "pepperoni"
       )
     );
     setPlayerShowSelections((previous) =>
@@ -310,30 +424,31 @@ function App() {
       )
     );
     setOpenPlayerShowSelector(null);
+    setOpenSavedPlayerSelector(null);
   };
 
   function removePlayer(playerIndex) {
     if (playerCount <= 1 || playerIndex < 0 || playerIndex >= playerCount) return;
 
     setPlayerCount(playerCount - 1);
-    setPlayerNames((previous) => previous.filter((_, index) => index !== playerIndex));
+    setPlayerNames((previous) => {
+      const remainingNames = previous.filter((_, index) => index !== playerIndex);
+      return Array.from({ length: 6 }, (_, index) =>
+        remainingNames[index] ??
+        `${playStyle === "individual" ? "Player" : "Team"} ${index + 1}`
+      );
+    });
     setPlayerColors((previous) => {
-      const remainingColors = previous
-        .slice(0, playerCount)
-        .filter((_, index) => index !== playerIndex);
-      return [
-        ...remainingColors,
-        ...Array.from({ length: 6 - remainingColors.length }, () => ({ circle: "#f8f8f8" })),
-      ];
+      const remainingColors = previous.filter((_, index) => index !== playerIndex);
+      return Array.from({ length: 6 }, (_, index) =>
+        remainingColors[index] || { circle: "#f8f8f8" }
+      );
     });
     setPlayerCharacters((previous) => {
-      const remainingCharacters = previous
-        .slice(0, playerCount)
-        .filter((_, index) => index !== playerIndex);
-      return [
-        ...remainingCharacters,
-        ...Array.from({ length: 6 - remainingCharacters.length }, () => "pepperoni"),
-      ];
+      const remainingCharacters = previous.filter((_, index) => index !== playerIndex);
+      return Array.from({ length: 6 }, (_, index) =>
+        remainingCharacters[index] || "pepperoni"
+      );
     });
     setPlayerShowSelections((previous) => {
       const remainingSelections = previous
@@ -345,6 +460,7 @@ function App() {
       ];
     });
     setOpenPlayerShowSelector(null);
+    setOpenSavedPlayerSelector(null);
   }
 
   const [currentPlayerIndex, setCurrentPlayerIndex] = useState(0);
@@ -902,6 +1018,7 @@ function App() {
                   }`}
                 onClick={() => {
                   setPlayStyle("individual");
+                  setOpenSavedPlayerSelector(null);
                 }}
               >
                 Individual Players
@@ -912,6 +1029,7 @@ function App() {
                   }`}
                 onClick={() => {
                   setPlayStyle("teams");
+                  setOpenSavedPlayerSelector(null);
                 }}
               >
                 Teams
@@ -950,7 +1068,7 @@ function App() {
 
                 <div className="player-name-list">
 
-                  {playerNames.map((name, index) => {
+                  {playerNames.slice(0, playerCount).map((name, index) => {
                     const selectedShows = getSelectedQuestionCategories(index);
                     const playerLabel = name || `Player ${index + 1}`;
 
@@ -958,16 +1076,94 @@ function App() {
                       <div className="player-setup-card" key={index}>
                       <div className="player-name-field">
                         <div className="player-name-input-row">
-                          <input
-                            type="text"
-                            value={name}
-                            onChange={(e) => {
-                              const updatedNames = [...playerNames];
-                              updatedNames[index] = e.target.value;
-                              setPlayerNames(updatedNames);
-                            }}
-                            placeholder="Enter name"
-                          />
+                          <div className="player-name-combo">
+                            <input
+                              type="text"
+                              value={name}
+                              aria-label={`${playStyle === "individual" ? "Player" : "Team"} ${index + 1} name`}
+                              onChange={(e) => {
+                                const updatedNames = [...playerNames];
+                                updatedNames[index] = e.target.value;
+                                setPlayerNames(updatedNames);
+                              }}
+                              onBlur={() => savePlayerPreset(index)}
+                              placeholder="Enter name"
+                            />
+                            <button
+                              className="saved-player-dropdown-toggle"
+                              type="button"
+                              aria-label={`Choose a saved ${playStyle === "individual" ? "player" : "team"} name`}
+                              aria-haspopup="menu"
+                              aria-expanded={openSavedPlayerSelector === index}
+                              aria-controls={
+                                openSavedPlayerSelector === index
+                                  ? `saved-player-menu-${index}`
+                                  : undefined
+                              }
+                              onClick={() =>
+                                setOpenSavedPlayerSelector(
+                                  openSavedPlayerSelector === index ? null : index
+                                )
+                              }
+                            >
+                              <span aria-hidden="true">▾</span>
+                            </button>
+                            {openSavedPlayerSelector === index && (
+                              <div
+                                id={`saved-player-menu-${index}`}
+                                className="saved-player-menu"
+                                role="menu"
+                                aria-label={`Saved ${playStyle === "individual" ? "players" : "teams"}`}
+                              >
+                                {savedPlayerOptions.length > 0 ? (
+                                  savedPlayerOptions.map((savedPlayer) => (
+                                    <div className="saved-player-menu-row" role="none" key={savedPlayer.id}>
+                                      <button
+                                        className="saved-player-menu-item"
+                                        type="button"
+                                        role="menuitem"
+                                        onClick={() => {
+                                          const updatedNames = [...playerNames];
+                                          updatedNames[index] = savedPlayer.name;
+                                          setPlayerNames(updatedNames);
+
+                                          const updatedColors = [...playerColors];
+                                          updatedColors[index] = {
+                                            ...updatedColors[index],
+                                            circle: savedPlayer.color,
+                                          };
+                                          setPlayerColors(updatedColors);
+
+                                          const updatedCharacters = [...playerCharacters];
+                                          updatedCharacters[index] = savedPlayer.characterId;
+                                          setPlayerCharacters(updatedCharacters);
+                                          setOpenSavedPlayerSelector(null);
+                                        }}
+                                      >
+                                        <span>{savedPlayer.name}</span>
+                                        <span className="saved-player-character">
+                                          {savedPlayer.characterName}
+                                        </span>
+                                      </button>
+                                      <button
+                                        className="saved-player-remove"
+                                        type="button"
+                                        role="menuitem"
+                                        aria-label={`Remove ${savedPlayer.name} from saved ${playStyle === "individual" ? "players" : "teams"}`}
+                                        onClick={() => removeSavedPlayer(savedPlayer.name)}
+                                      >
+                                        -
+                                      </button>
+                                    </div>
+                                  ))
+                                ) : (
+                                  <span className="saved-player-menu-empty">
+                                    No saved names yet
+                                  </span>
+                                )}
+                              </div>
+                            )}
+                          </div>
                           <button
                             className="player-remove-button"
                             type="button"
@@ -991,6 +1187,7 @@ function App() {
                                 circle: e.target.value,
                               };
                               setPlayerColors(updatedColors);
+                              savePlayerPreset(index, { color: e.target.value });
                             }}
                           />
                         </div>
@@ -1012,6 +1209,7 @@ function App() {
                               const updatedCharacters = [...playerCharacters];
                               updatedCharacters[index] = id;
                               setPlayerCharacters(updatedCharacters);
+                              savePlayerPreset(index, { characterId: id });
                             }}
                           >
                             <Character
