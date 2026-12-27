@@ -324,7 +324,7 @@ const macgyver = [
     {
         id: "MacGyver-47",
         category: "MacGyver",
-        difficulty: "Hard",
+        difficulty: "Medium",
         question: "In the pilot episode, where does MacGyver live?",
         answer: "An apartment inside the Griffith Observatory in Los Angeles"
     },
@@ -347,7 +347,7 @@ const macgyver = [
         category: "MacGyver",
         difficulty: "Hard",
         question: "In MacGyver, what was the name of the recurring ex-Russian agent and love interest of MacGyver played by Elyssa Davalos?",
-        answer: "Nikki Carpenter"
+        answer: "Lisa Kosov"
     }
 ];
 
