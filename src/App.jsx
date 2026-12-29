@@ -132,34 +132,34 @@ function createPlayerProfile(settings, style) {
   });
   const savedPlayers = Array.isArray(settings?.savedPlayers)
     ? settings.savedPlayers.flatMap((savedPlayer) => {
-        if (
-          !savedPlayer ||
-          typeof savedPlayer.name !== "string" ||
-          !savedPlayer.name.trim() ||
-          !CHARACTER_OPTIONS.some(({ id }) => id === savedPlayer.characterId)
-        ) {
-          return [];
-        }
+      if (
+        !savedPlayer ||
+        typeof savedPlayer.name !== "string" ||
+        !savedPlayer.name.trim() ||
+        !CHARACTER_OPTIONS.some(({ id }) => id === savedPlayer.characterId)
+      ) {
+        return [];
+      }
 
-        return [{
-          name: savedPlayer.name.trim(),
-          color:
-            typeof savedPlayer.color === "string" &&
+      return [{
+        name: savedPlayer.name.trim(),
+        color:
+          typeof savedPlayer.color === "string" &&
             /^#[0-9a-f]{6}$/i.test(savedPlayer.color)
-              ? savedPlayer.color
-              : "#f8f8f8",
-          characterId: savedPlayer.characterId,
-        }];
-      })
+            ? savedPlayer.color
+            : "#f8f8f8",
+        characterId: savedPlayer.characterId,
+      }];
+    })
     : playerNames.flatMap((name, index) =>
-        name.trim() && name !== `${defaultName} ${index + 1}`
-          ? [{
-              name: name.trim(),
-              color: playerColors[index].circle,
-              characterId: playerCharacters[index],
-            }]
-          : []
-      );
+      name.trim() && name !== `${defaultName} ${index + 1}`
+        ? [{
+          name: name.trim(),
+          color: playerColors[index].circle,
+          characterId: playerCharacters[index],
+        }]
+        : []
+    );
   const uniqueSavedPlayers = [
     ...new Map(
       savedPlayers.map((savedPlayer) => [
@@ -479,6 +479,16 @@ function App() {
     { row: 1, col: 1 },
     { row: 1, col: 1 },
   ]);
+  const [completedMazePlayerIndices, setCompletedMazePlayerIndices] = useState([]);
+
+  function getNextActivePlayerIndex(startIndex) {
+    for (let offset = 1; offset <= playerCount; offset += 1) {
+      const nextIndex = (startIndex + offset) % playerCount;
+      if (!completedMazePlayerIndices.includes(nextIndex)) return nextIndex;
+    }
+
+    return startIndex;
+  }
 
   useEffect(() => {
     function handleFullscreenChange() {
@@ -672,16 +682,16 @@ function App() {
         shuffledImages.length > 1 &&
         pictureGuesserImage &&
         shuffledImages[shuffledImages.length - 1].src ===
-          pictureGuesserImage.src
+        pictureGuesserImage.src
       ) {
         const swapIndex = Math.floor(Math.random() * (shuffledImages.length - 1));
         [
           shuffledImages[swapIndex],
           shuffledImages[shuffledImages.length - 1],
         ] = [
-          shuffledImages[shuffledImages.length - 1],
-          shuffledImages[swapIndex],
-        ];
+            shuffledImages[shuffledImages.length - 1],
+            shuffledImages[swapIndex],
+          ];
       }
 
       pictureGuesserImagePoolRef.current = shuffledImages;
@@ -691,8 +701,8 @@ function App() {
     const nextRevealMode =
       pictureGuesserRevealMode === "Shuffle"
         ? pictureGuesserRevealEffects[
-            Math.floor(Math.random() * pictureGuesserRevealEffects.length)
-          ]
+        Math.floor(Math.random() * pictureGuesserRevealEffects.length)
+        ]
         : pictureGuesserRevealMode;
 
     setPictureGuesserImage(nextImage);
@@ -1074,212 +1084,212 @@ function App() {
 
                     return (
                       <div className="player-setup-card" key={index}>
-                      <div className="player-name-field">
-                        <div className="player-name-input-row">
-                          <div className="player-name-combo">
-                            <input
-                              type="text"
-                              value={name}
-                              aria-label={`${playStyle === "individual" ? "Player" : "Team"} ${index + 1} name`}
-                              onChange={(e) => {
-                                const updatedNames = [...playerNames];
-                                updatedNames[index] = e.target.value;
-                                setPlayerNames(updatedNames);
-                              }}
-                              onBlur={() => savePlayerPreset(index)}
-                              placeholder="Enter name"
-                            />
+                        <div className="player-name-field">
+                          <div className="player-name-input-row">
+                            <div className="player-name-combo">
+                              <input
+                                type="text"
+                                value={name}
+                                aria-label={`${playStyle === "individual" ? "Player" : "Team"} ${index + 1} name`}
+                                onChange={(e) => {
+                                  const updatedNames = [...playerNames];
+                                  updatedNames[index] = e.target.value;
+                                  setPlayerNames(updatedNames);
+                                }}
+                                onBlur={() => savePlayerPreset(index)}
+                                placeholder="Enter name"
+                              />
+                              <button
+                                className="saved-player-dropdown-toggle"
+                                type="button"
+                                aria-label={`Choose a saved ${playStyle === "individual" ? "player" : "team"} name`}
+                                aria-haspopup="menu"
+                                aria-expanded={openSavedPlayerSelector === index}
+                                aria-controls={
+                                  openSavedPlayerSelector === index
+                                    ? `saved-player-menu-${index}`
+                                    : undefined
+                                }
+                                onClick={() =>
+                                  setOpenSavedPlayerSelector(
+                                    openSavedPlayerSelector === index ? null : index
+                                  )
+                                }
+                              >
+                                <span aria-hidden="true">▾</span>
+                              </button>
+                              {openSavedPlayerSelector === index && (
+                                <div
+                                  id={`saved-player-menu-${index}`}
+                                  className="saved-player-menu"
+                                  role="menu"
+                                  aria-label={`Saved ${playStyle === "individual" ? "players" : "teams"}`}
+                                >
+                                  {savedPlayerOptions.length > 0 ? (
+                                    savedPlayerOptions.map((savedPlayer) => (
+                                      <div className="saved-player-menu-row" role="none" key={savedPlayer.id}>
+                                        <button
+                                          className="saved-player-menu-item"
+                                          type="button"
+                                          role="menuitem"
+                                          onClick={() => {
+                                            const updatedNames = [...playerNames];
+                                            updatedNames[index] = savedPlayer.name;
+                                            setPlayerNames(updatedNames);
+
+                                            const updatedColors = [...playerColors];
+                                            updatedColors[index] = {
+                                              ...updatedColors[index],
+                                              circle: savedPlayer.color,
+                                            };
+                                            setPlayerColors(updatedColors);
+
+                                            const updatedCharacters = [...playerCharacters];
+                                            updatedCharacters[index] = savedPlayer.characterId;
+                                            setPlayerCharacters(updatedCharacters);
+                                            setOpenSavedPlayerSelector(null);
+                                          }}
+                                        >
+                                          <span>{savedPlayer.name}</span>
+                                          <span className="saved-player-character">
+                                            {savedPlayer.characterName}
+                                          </span>
+                                        </button>
+                                        <button
+                                          className="saved-player-remove"
+                                          type="button"
+                                          role="menuitem"
+                                          aria-label={`Remove ${savedPlayer.name} from saved ${playStyle === "individual" ? "players" : "teams"}`}
+                                          onClick={() => removeSavedPlayer(savedPlayer.name)}
+                                        >
+                                          -
+                                        </button>
+                                      </div>
+                                    ))
+                                  ) : (
+                                    <span className="saved-player-menu-empty">
+                                      No saved names yet
+                                    </span>
+                                  )}
+                                </div>
+                              )}
+                            </div>
                             <button
-                              className="saved-player-dropdown-toggle"
+                              className="player-remove-button"
                               type="button"
-                              aria-label={`Choose a saved ${playStyle === "individual" ? "player" : "team"} name`}
-                              aria-haspopup="menu"
-                              aria-expanded={openSavedPlayerSelector === index}
+                              aria-label={`Remove ${playerLabel} from the game`}
+                              disabled={playerCount <= 1}
+                              onClick={() => removePlayer(index)}
+                            >
+                              -
+                            </button>
+                          </div>
+
+                          <div className="player-color-settings">
+                            <input
+                              type="color"
+                              aria-label={`${name || `Player ${index + 1}`} accent color`}
+                              value={playerColors[index]?.circle || "#f8f8f8"}
+                              onChange={(e) => {
+                                const updatedColors = [...playerColors];
+                                updatedColors[index] = {
+                                  ...updatedColors[index],
+                                  circle: e.target.value,
+                                };
+                                setPlayerColors(updatedColors);
+                                savePlayerPreset(index, { color: e.target.value });
+                              }}
+                            />
+                          </div>
+                        </div>
+
+                        <div
+                          className="player-character-options"
+                          role="group"
+                          aria-label={`${name || `Player ${index + 1}`} character selection`}
+                        >
+                          {CHARACTER_OPTIONS.map(({ id, name: characterName }) => (
+                            <button
+                              className={`player-character-option ${playerCharacters[index] === id ? "selected" : ""}`}
+                              type="button"
+                              key={id}
+                              aria-label={`${name || `Player ${index + 1}`}: select ${characterName}`}
+                              aria-pressed={playerCharacters[index] === id}
+                              onClick={() => {
+                                const updatedCharacters = [...playerCharacters];
+                                updatedCharacters[index] = id;
+                                setPlayerCharacters(updatedCharacters);
+                                savePlayerPreset(index, { characterId: id });
+                              }}
+                            >
+                              <Character
+                                character={id}
+                                accent={playerColors[index]?.circle || "#f8f8f8"}
+                                size={36}
+                                title={characterName}
+                              />
+                              <span>{characterName}</span>
+                            </button>
+                          ))}
+                        </div>
+
+                        {(gameMode === "maze" || gameMode === "board") && (
+                          <div className="player-show-selection">
+                            <button
+                              className="player-show-selection-toggle"
+                              type="button"
+                              aria-expanded={openPlayerShowSelector === index}
                               aria-controls={
-                                openSavedPlayerSelector === index
-                                  ? `saved-player-menu-${index}`
+                                openPlayerShowSelector === index
+                                  ? `player-show-selector-${index}`
                                   : undefined
                               }
-                              onClick={() =>
-                                setOpenSavedPlayerSelector(
-                                  openSavedPlayerSelector === index ? null : index
-                                )
-                              }
+                              onClick={() => setOpenPlayerShowSelector(
+                                openPlayerShowSelector === index ? null : index
+                              )}
                             >
-                              <span aria-hidden="true">▾</span>
+                              <span>Questions</span>
+                              <strong>
+                                {selectedShows.length === questionCategories.length
+                                  ? "All shows"
+                                  : `${selectedShows.length} selected`}
+                              </strong>
+                              <span aria-hidden="true">
+                                {openPlayerShowSelector === index ? "−" : "+"}
+                              </span>
                             </button>
-                            {openSavedPlayerSelector === index && (
+
+                            {openPlayerShowSelector === index && (
                               <div
-                                id={`saved-player-menu-${index}`}
-                                className="saved-player-menu"
-                                role="menu"
-                                aria-label={`Saved ${playStyle === "individual" ? "players" : "teams"}`}
+                                className="player-show-selection-menu"
+                                id={`player-show-selector-${index}`}
+                                role="group"
+                                aria-label={`${playerLabel} question shows`}
                               >
-                                {savedPlayerOptions.length > 0 ? (
-                                  savedPlayerOptions.map((savedPlayer) => (
-                                    <div className="saved-player-menu-row" role="none" key={savedPlayer.id}>
-                                      <button
-                                        className="saved-player-menu-item"
-                                        type="button"
-                                        role="menuitem"
-                                        onClick={() => {
-                                          const updatedNames = [...playerNames];
-                                          updatedNames[index] = savedPlayer.name;
-                                          setPlayerNames(updatedNames);
+                                <div className="player-show-selection-heading">
+                                  <span>Choose shows for {playerLabel}</span>
+                                </div>
 
-                                          const updatedColors = [...playerColors];
-                                          updatedColors[index] = {
-                                            ...updatedColors[index],
-                                            circle: savedPlayer.color,
-                                          };
-                                          setPlayerColors(updatedColors);
-
-                                          const updatedCharacters = [...playerCharacters];
-                                          updatedCharacters[index] = savedPlayer.characterId;
-                                          setPlayerCharacters(updatedCharacters);
-                                          setOpenSavedPlayerSelector(null);
-                                        }}
-                                      >
-                                        <span>{savedPlayer.name}</span>
-                                        <span className="saved-player-character">
-                                          {savedPlayer.characterName}
-                                        </span>
-                                      </button>
-                                      <button
-                                        className="saved-player-remove"
-                                        type="button"
-                                        role="menuitem"
-                                        aria-label={`Remove ${savedPlayer.name} from saved ${playStyle === "individual" ? "players" : "teams"}`}
-                                        onClick={() => removeSavedPlayer(savedPlayer.name)}
-                                      >
-                                        -
-                                      </button>
-                                    </div>
-                                  ))
-                                ) : (
-                                  <span className="saved-player-menu-empty">
-                                    No saved names yet
-                                  </span>
-                                )}
+                                {questionCategories.map((show) => (
+                                  <label className="player-show-selection-option" key={show}>
+                                    <input
+                                      type="checkbox"
+                                      checked={selectedShows.includes(show)}
+                                      disabled={
+                                        selectedShows.length === 1 &&
+                                        selectedShows.includes(show)
+                                      }
+                                      onChange={() =>
+                                        togglePlayerQuestionCategory(index, show)
+                                      }
+                                    />
+                                    <span>{show}</span>
+                                  </label>
+                                ))}
                               </div>
                             )}
                           </div>
-                          <button
-                            className="player-remove-button"
-                            type="button"
-                            aria-label={`Remove ${playerLabel} from the game`}
-                            disabled={playerCount <= 1}
-                            onClick={() => removePlayer(index)}
-                          >
-                            -
-                          </button>
-                        </div>
-
-                        <div className="player-color-settings">
-                          <input
-                            type="color"
-                            aria-label={`${name || `Player ${index + 1}`} accent color`}
-                            value={playerColors[index]?.circle || "#f8f8f8"}
-                            onChange={(e) => {
-                              const updatedColors = [...playerColors];
-                              updatedColors[index] = {
-                                ...updatedColors[index],
-                                circle: e.target.value,
-                              };
-                              setPlayerColors(updatedColors);
-                              savePlayerPreset(index, { color: e.target.value });
-                            }}
-                          />
-                        </div>
-                      </div>
-
-                      <div
-                        className="player-character-options"
-                        role="group"
-                        aria-label={`${name || `Player ${index + 1}`} character selection`}
-                      >
-                        {CHARACTER_OPTIONS.map(({ id, name: characterName }) => (
-                          <button
-                            className={`player-character-option ${playerCharacters[index] === id ? "selected" : ""}`}
-                            type="button"
-                            key={id}
-                            aria-label={`${name || `Player ${index + 1}`}: select ${characterName}`}
-                            aria-pressed={playerCharacters[index] === id}
-                            onClick={() => {
-                              const updatedCharacters = [...playerCharacters];
-                              updatedCharacters[index] = id;
-                              setPlayerCharacters(updatedCharacters);
-                              savePlayerPreset(index, { characterId: id });
-                            }}
-                          >
-                            <Character
-                              character={id}
-                              accent={playerColors[index]?.circle || "#f8f8f8"}
-                              size={36}
-                              title={characterName}
-                            />
-                            <span>{characterName}</span>
-                          </button>
-                        ))}
-                      </div>
-
-                      {(gameMode === "maze" || gameMode === "board") && (
-                        <div className="player-show-selection">
-                          <button
-                            className="player-show-selection-toggle"
-                            type="button"
-                            aria-expanded={openPlayerShowSelector === index}
-                            aria-controls={
-                              openPlayerShowSelector === index
-                                ? `player-show-selector-${index}`
-                                : undefined
-                            }
-                            onClick={() => setOpenPlayerShowSelector(
-                              openPlayerShowSelector === index ? null : index
-                            )}
-                          >
-                            <span>Questions</span>
-                            <strong>
-                              {selectedShows.length === questionCategories.length
-                                ? "All shows"
-                                : `${selectedShows.length} selected`}
-                            </strong>
-                            <span aria-hidden="true">
-                              {openPlayerShowSelector === index ? "−" : "+"}
-                            </span>
-                          </button>
-
-                          {openPlayerShowSelector === index && (
-                            <div
-                              className="player-show-selection-menu"
-                              id={`player-show-selector-${index}`}
-                              role="group"
-                              aria-label={`${playerLabel} question shows`}
-                            >
-                              <div className="player-show-selection-heading">
-                                <span>Choose shows for {playerLabel}</span>
-                              </div>
-
-                              {questionCategories.map((show) => (
-                                <label className="player-show-selection-option" key={show}>
-                                  <input
-                                    type="checkbox"
-                                    checked={selectedShows.includes(show)}
-                                    disabled={
-                                      selectedShows.length === 1 &&
-                                      selectedShows.includes(show)
-                                    }
-                                    onChange={() =>
-                                      togglePlayerQuestionCategory(index, show)
-                                    }
-                                  />
-                                  <span>{show}</span>
-                                </label>
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                      )}
+                        )}
                       </div>
                     );
                   })}
@@ -1294,7 +1304,7 @@ function App() {
               <h3 className="board-size-title">Maze Size</h3>
 
               <div className="board-size-options">
-                {[9, 15, 21, 30, 50].map((size) => (
+                {[5, 9, 15, 21, 30, 50].map((size) => (
                   <button
                     key={size}
                     type="button"
@@ -1304,16 +1314,18 @@ function App() {
                   >
                     <p className="maze-size-numbers">{size} × {size}</p>
                     <span>
-                      {size === 9
-                        ? " Small"
-                        : size === 15
-                          ? " Medium"
-                          : size === 21
-                            ? " Large"
-                            : size === 30
-                              ? " Extra Large"
-                              : size === 50
-                                ? " Huge"
+                      {size === 5
+                        ? " Very Small"
+                      : size === 9
+                      ? " Small"
+                      : size === 15
+                      ? " Medium"
+                      : size === 21
+                      ? " Large"
+                      : size === 30
+                      ? " Extra Large"
+                      : size === 50
+                      ? " Huge"
                                 : ""}
                     </span>
                   </button>
@@ -1361,9 +1373,8 @@ function App() {
                     key={name}
                     type="button"
                     aria-pressed={pictureGuesserTargetScore === points}
-                    className={`picture-guesser-target-card ${
-                      pictureGuesserTargetScore === points ? "selected" : ""
-                    }`}
+                    className={`picture-guesser-target-card ${pictureGuesserTargetScore === points ? "selected" : ""
+                      }`}
                     onClick={() => setPictureGuesserTargetScore(points)}
                   >
                     <strong>{name}</strong>
@@ -1383,9 +1394,8 @@ function App() {
                     key={mode}
                     type="button"
                     aria-pressed={pictureGuesserRevealMode === mode}
-                    className={`picture-guesser-target-card ${
-                      pictureGuesserRevealMode === mode ? "selected" : ""
-                    }`}
+                    className={`picture-guesser-target-card ${pictureGuesserRevealMode === mode ? "selected" : ""
+                      }`}
                     onClick={() => setPictureGuesserRevealMode(mode)}
                   >
                     <strong>{mode}</strong>
@@ -1413,9 +1423,8 @@ function App() {
                     key={name}
                     type="button"
                     aria-pressed={pictureGuesserGuessStyle === name}
-                    className={`picture-guesser-target-card ${
-                      pictureGuesserGuessStyle === name ? "selected" : ""
-                    }`}
+                    className={`picture-guesser-target-card ${pictureGuesserGuessStyle === name ? "selected" : ""
+                      }`}
                     onClick={() => setPictureGuesserGuessStyle(name)}
                   >
                     <strong>{name}</strong>
@@ -1455,6 +1464,7 @@ function App() {
                     col: 1,
                   }))
                 );
+                setCompletedMazePlayerIndices([]);
 
                 setMaze(generateMaze(boardSize, mazeEnding));
                 setShowWholeMaze(false);
@@ -1480,39 +1490,35 @@ function App() {
           <div className="picture-guesser-image-frame">
             <span
               className="picture-guesser-points-badge"
-              aria-label={`${pictureGuesserImage.points} ${
-                pictureGuesserImage.points === 1 ? "point" : "points"
-              }`}
+              aria-label={`${pictureGuesserImage.points} ${pictureGuesserImage.points === 1 ? "point" : "points"
+                }`}
             >
               <strong>{pictureGuesserImage.points}</strong>
             </span>
             <img
               ref={pictureGuesserImageRef}
               key={pictureGuesserRound}
-              className={`picture-guesser-image ${pictureGuesserActiveRevealMode.toLowerCase()} ${
-                pictureGuesserPaused ? "paused" : ""
-              } ${
-                pictureGuesserAnswerRevealed ||
-                (pictureGuesserActiveRevealMode === "Pixelate" &&
-                  pictureGuesserPixelFrames.length > 0 &&
-                  pictureGuesserPixelFrameIndex >=
+              className={`picture-guesser-image ${pictureGuesserActiveRevealMode.toLowerCase()} ${pictureGuesserPaused ? "paused" : ""
+                } ${pictureGuesserAnswerRevealed ||
+                  (pictureGuesserActiveRevealMode === "Pixelate" &&
+                    pictureGuesserPixelFrames.length > 0 &&
+                    pictureGuesserPixelFrameIndex >=
                     pictureGuesserPixelFrames.length - 1)
                   ? "revealed"
                   : ""
-              } ${
-                pictureGuesserActiveRevealMode === "Pixelate" &&
-                pictureGuesserPixelFrames.length === 0 &&
-                !pictureGuesserPixelationError
+                } ${pictureGuesserActiveRevealMode === "Pixelate" &&
+                  pictureGuesserPixelFrames.length === 0 &&
+                  !pictureGuesserPixelationError
                   ? "pixelation-loading"
                   : ""
-              }`}
+                }`}
               style={{
                 "--picture-guesser-magnify-origin": pictureGuesserMagnifyOrigin,
               }}
               src={
                 pictureGuesserActiveRevealMode === "Pixelate"
                   ? pictureGuesserPixelFrames[pictureGuesserPixelFrameIndex] ||
-                    pictureGuesserImage.src
+                  pictureGuesserImage.src
                   : pictureGuesserImage.src
               }
               alt="Picture Guesser clue"
@@ -1613,9 +1619,9 @@ function App() {
                     <p className="picture-guesser-guess-prompt">
                       {pictureGuesserGuessStyle === "One Per Image"
                         ? `${getPictureGuesserPlayerName(
-                            playerNames[pictureGuesserCurrentPlayerIndex],
-                            pictureGuesserCurrentPlayerIndex
-                          )} guessed first. Did they get it right?`
+                          playerNames[pictureGuesserCurrentPlayerIndex],
+                          pictureGuesserCurrentPlayerIndex
+                        )} guessed first. Did they get it right?`
                         : "Did you get it right?"}
                     </p>
                     <div className="picture-guesser-result-actions">
@@ -1828,6 +1834,27 @@ function App() {
               >
                 Gilligan's Island
               </button>
+
+              <button
+                className={`selection-button ${category === "Ice Age" ? "selected" : ""}`}
+                onClick={() => {
+                  setCategory("Ice Age");
+                  setUsedQuestions([]);
+                }}
+              >
+                Ice Age
+              </button>
+
+              <button
+                className={`selection-button ${category === "Kung Fu Panda" ? "selected" : ""}`}
+                onClick={() => {
+                  setCategory("Kung Fu Panda");
+                  setUsedQuestions([]);
+                }}
+              >
+                Kung Fu Panda
+              </button>
+
             </div>
 
             <div>
@@ -1991,9 +2018,8 @@ function App() {
                     : `How should ${playerNames[currentPlayerIndex]}'s answer be scored?`}
                 </p>
                 <div
-                  className={`turn-question-actions turn-question-result-actions ${
-                    maxMovesRemoved > 0 ? "has-move-adjustment" : ""
-                  }`}
+                  className={`turn-question-actions turn-question-result-actions ${maxMovesRemoved > 0 ? "has-move-adjustment" : ""
+                    }`}
                 >
                   <button
                     className="turn-question-correct"
@@ -2117,10 +2143,26 @@ function App() {
               }}
               onTurnEnd={() => {
                 setTurnDifficulty(null);
-                setCurrentPlayerIndex(
-                  (currentPlayerIndex + 1) % playerCount
-                );
+                setCurrentPlayerIndex(getNextActivePlayerIndex(currentPlayerIndex));
                 setScreen("maze");
+              }}
+              completedPlayerIndices={completedMazePlayerIndices}
+              onPlayerWins={(playerIndex) => {
+                setCompletedMazePlayerIndices((previous) =>
+                  previous.includes(playerIndex)
+                    ? previous
+                    : [...previous, playerIndex]
+                );
+              }}
+              onContinueGame={() => {
+                setCurrentPlayerIndex(getNextActivePlayerIndex(currentPlayerIndex));
+                setMovesEarned(0);
+              }}
+              onRestart={() => {
+                setCompletedMazePlayerIndices([]);
+                setCurrentPlayerIndex(0);
+                setMovesEarned(0);
+                setTurnDifficulty(null);
               }}
               playerNames={playerNames}
               playerColors={playerColors}

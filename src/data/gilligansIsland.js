@@ -3,7 +3,7 @@ const gilligansIsland = [
         id: "GilligansIsland-1",
         category: "Gilligan's Island",
         difficulty: "Easy",
-        question: "What is the name of Gilligan's boat?",
+        question: "What is the name of the boat that becomes shipwrecked?",
         answer: "The S.S. Minnow"
     },
     {
@@ -24,8 +24,8 @@ const gilligansIsland = [
         id: "GilligansIsland-4",
         category: "Gilligan's Island",
         difficulty: "Easy",
-        question: "What is the Professor's occupation?",
-        answer: "Science teacher (or simply 'Professor')"
+        question: "Which castaway is known for his scientific knowledge and inventions?",
+        answer: "The Professor"
     },
     {
         id: "GilligansIsland-5",
@@ -45,8 +45,8 @@ const gilligansIsland = [
         id: "GilligansIsland-7",
         category: "Gilligan's Island",
         difficulty: "Easy",
-        question: "What is the full name of the character known as Gilligan?",
-        answer: "Willy Gilligan"
+        question: "What is the Skipper's nickname for Gilligan?",
+        answer: "Little Buddy"
     },
     {
         id: "GilligansIsland-8",
@@ -94,8 +94,8 @@ const gilligansIsland = [
         id: "GilligansIsland-14",
         category: "Gilligan's Island",
         difficulty: "Easy",
-        question: "What kind of clothing is Gilligan commonly seen wearing?",
-        answer: "A red shirt and a white sailor hat"
+        question: "What color shirt does Gilligan usually wear?",
+        answer: "Red"
     },
     {
         id: "GilligansIsland-15",
@@ -108,105 +108,105 @@ const gilligansIsland = [
         id: "GilligansIsland-16",
         category: "Gilligan's Island",
         difficulty: "Easy",
-        question: "Which castaway is known for her pigtails and simple country style?",
+        question: "Which female castaway is known for her country-girl personality?",
         answer: "Mary Ann"
     },
     {
         id: "GilligansIsland-17",
         category: "Gilligan's Island",
         difficulty: "Easy",
-        question: "What is the millionaire family known for being?",
-        answer: "Very wealthy"
+        question: "Which two castaways are married to each other?",
+        answer: "Mr. and Mrs. Howell"
     },
     {
         id: "GilligansIsland-18",
         category: "Gilligan's Island",
         difficulty: "Easy",
-        question: "What type of place are the castaways stranded on?",
+        question: "What type of island are the castaways stranded on?",
         answer: "A tropical island"
     },
     {
         id: "GilligansIsland-19",
         category: "Gilligan's Island",
         difficulty: "Easy",
-        question: "Which castaway is known for being clumsy and causing accidents?",
+        question: "Which castaway is known for being clumsy and accidentally ruining rescue attempts?",
         answer: "Gilligan"
     },
     {
         id: "GilligansIsland-20",
         category: "Gilligan's Island",
         difficulty: "Easy",
-        question: "What is the Professor especially known for making?",
+        question: "What does the Professor frequently build to help the castaways?",
         answer: "Inventions and gadgets"
     },
     {
         id: "GilligansIsland-21",
         category: "Gilligan's Island",
         difficulty: "Easy",
-        question: "What is the name of the island's wealthy female castaway?",
+        question: "What is the name of the millionaire's wife?",
         answer: "Mrs. Howell (Lovey)"
     },
     {
         id: "GilligansIsland-22",
         category: "Gilligan's Island",
         difficulty: "Hard",
-        question: "What is the name radio used to communicate with the outside world?",
-        answer: "Packard Bell AM transistor radio"
+        question: "What brand of transistor radio was used by the castaways?",
+        answer: "Packard Bell"
     },
     {
         id: "GilligansIsland-23",
         category: "Gilligan's Island",
         difficulty: "Medium",
-        question: "What was the name of the millionaire's company?",
+        question: "What was the name of Thurston Howell III's company?",
         answer: "Howell Industries"
     },
     {
         id: "GilligansIsland-24",
         category: "Gilligan's Island",
         difficulty: "Medium",
-        question: "What is the name of the actress who played Ginger Grant?",
+        question: "Which actress played Ginger Grant?",
         answer: "Tina Louise"
     },
     {
         id: "GilligansIsland-25",
         category: "Gilligan's Island",
         difficulty: "Medium",
-        question: "What is the name of the actor who played the Professor?",
+        question: "Which actor played the Professor?",
         answer: "Russell Johnson"
     },
     {
         id: "GilligansIsland-26",
         category: "Gilligan's Island",
         difficulty: "Medium",
-        question: "What is the name of the actress who played Mary Ann?",
+        question: "Which actress played Mary Ann?",
         answer: "Dawn Wells"
     },
     {
         id: "GilligansIsland-27",
         category: "Gilligan's Island",
         difficulty: "Medium",
-        question: "What is the name of the actor who played Gilligan?",
+        question: "Which actor played Gilligan?",
         answer: "Bob Denver"
     },
     {
         id: "GilligansIsland-28",
         category: "Gilligan's Island",
         difficulty: "Medium",
-        question: "What is the name of the actor who played the Skipper?",
+        question: "Which actor played the Skipper?",
         answer: "Alan Hale Jr."
     },
     {
         id: "GilligansIsland-29",
         category: "Gilligan's Island",
         difficulty: "Medium",
-        question: "What is the name of the actor who played Thurston Howell III?",
+        question: "Which actor played Thurston Howell III?",
         answer: "Jim Backus"
     },
     {
         id: "GilligansIsland-30",
         category: "Gilligan's Island",
         difficulty: "Medium",
-        question: "What is the name of the actress who played Mrs. Howell?",
+        question: "Which actress played Mrs. Howell?",
         answer: "Natalie Schafer"
     },
     {
@@ -262,28 +262,28 @@ const gilligansIsland = [
         id: "GilligansIsland-38",
         category: "Gilligan's Island",
         difficulty: "Hard",
-        question: "What was the name of the rock group that arrives on the island in the episode 'Don't Bug the ...'?",
+        question: "What was the name of the rock group that visited the island in 'Don't Bug the Mosquitoes'?",
         answer: "The Mosquitoes"
     },
     {
         id: "GilligansIsland-39",
         category: "Gilligan's Island",
         difficulty: "Hard",
-        question: "What name do Ginger, Mary Ann, and Mrs. Howell use when they form a musical group to compete with the Mosquitoes?",
+        question: "What name do Ginger, Mary Ann, and Mrs. Howell use when they form a musical group?",
         answer: "The Honeybees"
     },
     {
         id: "GilligansIsland-40",
         category: "Gilligan's Island",
         difficulty: "Medium",
-        question: "In the episode 'So Sorry, My Island Now,' what nationality is the sailor who captures five of the castaways?",
+        question: "In 'So Sorry, My Island Now,' what nationality is the sailor who captures the castaways?",
         answer: "Japanese"
     },
     {
         id: "GilligansIsland-41",
         category: "Gilligan's Island",
         difficulty: "Easy",
-        question: "In the episode 'Voodoo,' which castaway is transformed into a zombie?",
+        question: "In 'Voodoo,' which castaway is transformed into a zombie?",
         answer: "The Professor"
     },
     {
@@ -303,25 +303,298 @@ const gilligansIsland = [
     {
         id: "GilligansIsland-44",
         category: "Gilligan's Island",
-        difficulty: "Hard",
-        question: "What was inside the treasure chest Gilligan and the Skipper discover in 'Plant You Now, Dig You Later'?",
+        difficulty: "Medium",
+        question: "What was inside the treasure chest discovered in 'Plant You Now, Dig You Later'?",
         answer: "Cannonballs"
     },
     {
         id: "GilligansIsland-45",
         category: "Gilligan's Island",
         difficulty: "Medium",
-        question: "What is the name of the big-game hunter who tries to hunt Gilligan in the episode 'The Hunter'?",
+        question: "What is the name of the big-game hunter who tries to hunt Gilligan in 'The Hunter'?",
         answer: "Jonathan Kincaid"
     },
     {
         id: "GilligansIsland-46",
         category: "Gilligan's Island",
         difficulty: "Medium",
-        question: "In the episode 'The Producer,' what Shakespeare play do the castaways work on turning into a musical?",
+        question: "In 'The Producer,' what Shakespeare play do the castaways turn into a musical?",
         answer: "Hamlet"
+    },
+    {
+        id: "GilligansIsland-47",
+        category: "Gilligan's Island",
+        difficulty: "Easy",
+        question: "How long was the S.S. Minnow's original sightseeing trip supposed to last?",
+        answer: "Three hours"
+    },
+    {
+        id: "GilligansIsland-48",
+        category: "Gilligan's Island",
+        difficulty: "Easy",
+        question: "What kind of weather caused the S.S. Minnow to become shipwrecked?",
+        answer: "A storm"
+    },
+    {
+        id: "GilligansIsland-49",
+        category: "Gilligan's Island",
+        difficulty: "Easy",
+        question: "What is Gilligan's job aboard the S.S. Minnow?",
+        answer: "First mate"
+    },
+    {
+        id: "GilligansIsland-50",
+        category: "Gilligan's Island",
+        difficulty: "Easy",
+        question: "What nickname does Thurston Howell III use for his wife?",
+        answer: "Lovey"
+    },
+    {
+        id: "GilligansIsland-51",
+        category: "Gilligan's Island",
+        difficulty: "Easy",
+        question: "What does the Skipper frequently hit Gilligan with when he makes a mistake?",
+        answer: "His captain's hat"
+    },
+    {
+        id: "GilligansIsland-52",
+        category: "Gilligan's Island",
+        difficulty: "Easy",
+        question: "What is the name of the red-haired movie star stranded on the island?",
+        answer: "Ginger Grant"
+    },
+    {
+        id: "GilligansIsland-53",
+        category: "Gilligan's Island",
+        difficulty: "Easy",
+        question: "What natural material does the Professor frequently use to build inventions?",
+        answer: "Bamboo"
+    },
+    {
+        id: "GilligansIsland-54",
+        category: "Gilligan's Island",
+        difficulty: "Easy",
+        question: "What is the main goal of the seven castaways throughout the series?",
+        answer: "To escape the island and return home"
+    },
+    {
+        id: "GilligansIsland-55",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "What is Mrs. Howell's first name?",
+        answer: "Eunice"
+    },
+    {
+        id: "GilligansIsland-56",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "From what Hawaiian harbor did the S.S. Minnow originally depart?",
+        answer: "Honolulu Harbor"
+    },
+    {
+        id: "GilligansIsland-57",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "In 'Our Vines Have Tender Apes,' what is the ape-man actually revealed to be?",
+        answer: "A Hollywood actor preparing for a role"
+    },
+    {
+        id: "GilligansIsland-58",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "In 'The Big Gold Strike,' what valuable resource does Mr. Howell discover on the island?",
+        answer: "Gold"
+    },
+    {
+        id: "GilligansIsland-59",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "Which famous British rock band did the Mosquitoes resemble?",
+        answer: "The Beatles"
+    },
+    {
+        id: "GilligansIsland-60",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "What does Gilligan discover hidden in the jungle in 'Wrongway Feldman'?",
+        answer: "An airplane"
+    },
+    {
+        id: "GilligansIsland-61",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "What is the name of the famous aviator who is discovered living on the island?",
+        answer: "Wrongway Feldman"
+    },
+    {
+        id: "GilligansIsland-62",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "In 'Gilligan's Living Doll,' what unusual mechanical visitor arrives on the island?",
+        answer: "A robot"
+    },
+    {
+        id: "GilligansIsland-63",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "What is the name of the episode in which a lion arrives on the island?",
+        answer: "Feed the Kitty"
+    },
+    {
+        id: "GilligansIsland-64",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "In 'The Friendly Physician,' what does Dr. Balinkoff invite the castaways to visit?",
+        answer: "His neighboring island"
+    },
+    {
+        id: "GilligansIsland-65",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "What is the name of the scientist who experiments with transferring the castaways' personalities?",
+        answer: "Dr. Boris Balinkoff"
+    },
+    {
+        id: "GilligansIsland-66",
+        category: "Gilligan's Island",
+        difficulty: "Hard",
+        question: "Which actor originally played the Professor in the unaired pilot episode?",
+        answer: "John Gabriel"
+    },
+    {
+        id: "GilligansIsland-67",
+        category: "Gilligan's Island",
+        difficulty: "Hard",
+        question: "What was the title of the original unaired pilot episode of Gilligan's Island?",
+        answer: "Marooned"
+    },
+    {
+        id: "GilligansIsland-68",
+        category: "Gilligan's Island",
+        difficulty: "Hard",
+        question: "What year did the original Gilligan's Island television series end?",
+        answer: "1967"
+    },
+    {
+        id: "GilligansIsland-69",
+        category: "Gilligan's Island",
+        difficulty: "Hard",
+        question: "How many episodes were produced during the original three-season run?",
+        answer: "98 episodes"
+    },
+    {
+        id: "GilligansIsland-70",
+        category: "Gilligan's Island",
+        difficulty: "Hard",
+        question: "Who co-wrote the music for the Gilligan's Island theme song with Sherwood Schwartz?",
+        answer: "George Wyle"
+    },
+    {
+        id: "GilligansIsland-71",
+        category: "Gilligan's Island",
+        difficulty: "Hard",
+        question: "What was the title of the final episode of the original television series?",
+        answer: "Gilligan the Goddess"
+    },
+    {
+        id: "GilligansIsland-72",
+        category: "Gilligan's Island",
+        difficulty: "Hard",
+        question: "What was the name of the 1979 television movie sequel to Rescue from Gilligan's Island?",
+        answer: "The Castaways on Gilligan's Island"
+    },
+    {
+        id: "GilligansIsland-73",
+        category: "Gilligan's Island",
+        difficulty: "Hard",
+        question: "What was the title of the 1981 television movie featuring the Harlem Globetrotters?",
+        answer: "The Harlem Globetrotters on Gilligan's Island"
+    },
+    {
+        id: "GilligansIsland-74",
+        category: "Gilligan's Island",
+        difficulty: "Hard",
+        question: "What was the name of the animated Gilligan's Island series that premiered in 1974?",
+        answer: "The New Adventures of Gilligan"
+    },
+    {
+        id: "GilligansIsland-75",
+        category: "Gilligan's Island",
+        difficulty: "Hard",
+        question: "What was the name of the animated science-fiction spinoff that premiered in 1982?",
+        answer: "Gilligan's Planet"
+    },
+        {
+        id: "GilligansIsland-76",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "In 'Pass the Vegetables, Please,' what unusual property do the vegetables have that causes the castaways to develop superhuman abilities?",
+        answer: "They are radioactive"
+    },
+    {
+        id: "GilligansIsland-77",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "What unusual condition allows the Skipper to figure out how to turn the radio into a transmitter?",
+        answer: "Sleepwalking"
+    },
+    {
+        id: "GilligansIsland-78",
+        category: "Gilligan's Island",
+        difficulty: "Hard",
+        question: "How much money does Mr. Howell lose to Gilligan in a golf competition?",
+        answer: "Three million dollars"
+    },
+    {
+        id: "GilligansIsland-79",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "In 'Seer Gilligan,' what does Gilligan eat that temporarily gives him the ability to read minds?",
+        answer: "Sunflower seeds"
+    },
+    {
+        id: "GilligansIsland-80",
+        category: "Gilligan's Island",
+        difficulty: "Hard",
+        question: "In 'Hi-Fi Gilligan,' what unusual ability does Gilligan develop after being struck on the head?",
+        answer: "His mouth becomes a radio receiver"
+    },
+    {
+        id: "GilligansIsland-81",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "In 'Smile, You're on Mars Camera,' what do NASA scientists mistakenly believe they are seeing when the castaways appear covered in glue and feathers?",
+        answer: "Life on Mars"
+    },
+    {
+        id: "GilligansIsland-82",
+        category: "Gilligan's Island",
+        difficulty: "Hard",
+        question: "In 'Quick Before It Sinks,' what mistake causes the Professor to incorrectly believe the island is sinking?",
+        answer: "Gilligan moves the Professor's water-level measuring stick"
+    },
+    {
+        id: "GilligansIsland-83",
+        category: "Gilligan's Island",
+        difficulty: "Easy",
+        question: "In 'Up at Bat,' what animal bites Gilligan and convinces him that he is turning into a vampire?",
+        answer: "A bat"
+    },
+    {
+        id: "GilligansIsland-84",
+        category: "Gilligan's Island",
+        difficulty: "Hard",
+        question: "In 'Where There's a Will,' what are the castaways actually preparing when Mr. Howell mistakenly believes they are plotting to kill him?",
+        answer: "A surprise party with a wild boar"
+    },
+    {
+        id: "GilligansIsland-85",
+        category: "Gilligan's Island",
+        difficulty: "Hard",
+        question: "In 'It's a Bird, It's a Plane,' what unusual military equipment washes ashore that the Professor hopes to use for a rescue?",
+        answer: "A jet pack"
     }
 
-    ];
+];
 
 export default gilligansIsland;

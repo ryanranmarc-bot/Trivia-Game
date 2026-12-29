@@ -458,6 +458,10 @@ export function generateMaze(size, endingMode = "randomized") {
         onMovesUsed,
         onTurnEnd,
         onChooseDifficulty,
+        completedPlayerIndices = [],
+        onPlayerWins,
+        onContinueGame,
+        onRestart,
         playerNames,
         playerColors,
         playerCharacters,
@@ -603,6 +607,7 @@ export function generateMaze(size, endingMode = "randomized") {
             // Check whether the player reached the exit.
             if (maze[row][col] === 3) {
                 setHasWon(true);
+                onPlayerWins?.(currentPlayerIndex);
             }
         }
 
@@ -615,31 +620,60 @@ export function generateMaze(size, endingMode = "randomized") {
 
         function restartMaze() {
             setPlayerPositions(
-                playerNames.map(() => ({ row: 1, col: 1 }))
+                playerPositions.map(() => ({ row: 1, col: 1 }))
             );
             setDiscoveredTiles(new Set(["1,1"]));
             setHasWon(false);
             setTurnComplete(false);
             setPlayerFacings({});
             setShowWholeMaze(false);
+            onRestart?.();
+        }
+
+        function continueGame() {
+            setHasWon(false);
+            setTurnComplete(false);
+            setPlayerFacings({});
+            onContinueGame?.();
         }
 
         if (hasWon) {
+            const isFinalWinner = completedPlayerIndices.length >= playerPositions.length;
             return (
                 <div className="maze-container maze-victory-screen">
                     <div className="victory-content">
                         <div className="victory-icon">🏆</div>
 
-                        <h1>You Reached the Exit!</h1>
+                        <Character
+                            character={playerCharacters?.[currentPlayerIndex] || "pepperoni"}
+                            accent={playerColors[currentPlayerIndex]?.circle || "#f59e0b"}
+                            size={88}
+                            title={playerNames[currentPlayerIndex]}
+                        />
 
-                        <p>Congratulations! You successfully escaped the maze!</p>
+                        <p className="victory-eyebrow">Maze completed</p>
+                        <h1>{playerNames[currentPlayerIndex] || `Player ${currentPlayerIndex + 1}`} won!</h1>
+                        <p>
+                            {isFinalWinner
+                                ? "Everyone has made it through the maze!"
+                                : "Congratulations! You successfully escaped the maze."}
+                        </p>
 
-                        <button
-                            className="maze-fullscreen-button"
-                            onClick={restartMaze}
-                        >
-                            Play Again
-                        </button>
+                        {isFinalWinner ? (
+                            <button
+                                className="maze-gold-button"
+                                onClick={restartMaze}
+                            >
+                                Play Again
+                            </button>
+                        ) : (
+                            <button
+                                className="maze-gold-button"
+                                onClick={continueGame}
+                            >
+                                Continue the Game
+                            </button>
+                        )}
                     </div>
                 </div>
             );
@@ -689,6 +723,9 @@ export function generateMaze(size, endingMode = "randomized") {
 
                                 const playersOnTile = playerPositions
                                     .map((position, index) => ({ position, index }))
+                                    .filter(({ index }) =>
+                                        !completedPlayerIndices.includes(index)
+                                    )
                                     .filter(({ position }) =>
                                         position.row === rowIndex &&
                                         position.col === colIndex
