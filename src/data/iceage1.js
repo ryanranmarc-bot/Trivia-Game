@@ -425,15 +425,15 @@ const iceAge = [
         id: "IceAge-61",
         category: "Ice Age",
         difficulty: "Hard",
-        question: "In Ice Age 2, what prehistoric species is Cretaceous, and what color is he?",
+        question: "In Ice Age 2, what prehistoric species is Cretaceous (skinny shark), and what color is he?",
         answer: "A purple Metriorhynchus"
     },
     {
         id: "IceAge-62",
         category: "Ice Age",
         difficulty: "Hard",
-        question: "In Ice Age 2, what prehistoric species is Maelstrom, and what color is he?",
-        answer: "A dark green Globidens"
+        question: "In Ice Age 2, what prehistoric species is Maelstrom (fat shark), and what color is he?",
+        answer: "A dark green Globidens or pliosaur"
     },
     {
         id: "IceAge-63",
@@ -657,14 +657,14 @@ const iceAge = [
         category: "Ice Age",
         difficulty: "Hard",
         question: "In Ice Age 3, what pack of dinosaurs causes a rock slide that separates Ellie from the rest of the group near Lava Falls?",
-        answer: "Guanlong"
+        answer: "Guanlong (blue looking dinosaurs)"
     },
     {
         id: "IceAge-95",
         category: "Ice Age",
         difficulty: "Hard",
         question: "In Ice Age 3, what flying reptile do Buck, Crash, and Eddie ride to reach Lava Falls?",
-        answer: "A Harpactognathus"
+        answer: "A Harpactognathus (Pteranodon)"
     },
     {
         id: "IceAge-96",

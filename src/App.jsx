@@ -239,6 +239,17 @@ function App() {
   const [mazeEnding, setMazeEnding] = useState(() =>
     savedPlayerSettings?.mazeEnding === "centered" ? "centered" : "randomized"
   );
+  const [timerEnabled, setTimerEnabled] = useState(
+    () => savedPlayerSettings?.timerEnabled === true
+  );
+  const [timerSeconds, setTimerSeconds] = useState(() => {
+    const savedSeconds = Number(savedPlayerSettings?.timerSeconds);
+    return Number.isInteger(savedSeconds) && savedSeconds > 0
+      ? savedSeconds
+      : 30;
+  });
+  const [questionTimerRemaining, setQuestionTimerRemaining] = useState(30);
+  const [questionTimerPaused, setQuestionTimerPaused] = useState(false);
   const [maze, setMaze] = useState(null);
   const [showWholeMaze, setShowWholeMaze] = useState(false);
 
@@ -374,7 +385,7 @@ function App() {
     try {
       window.localStorage.setItem(
         PLAYER_SETTINGS_STORAGE_KEY,
-        JSON.stringify({ playStyle, mazeEnding })
+        JSON.stringify({ playStyle, mazeEnding, timerEnabled, timerSeconds })
       );
       window.localStorage.setItem(
         PLAYER_PROFILE_STORAGE_KEYS[playStyle],
@@ -397,6 +408,8 @@ function App() {
     playerCharacters,
     savedPlayers,
     mazeEnding,
+    timerEnabled,
+    timerSeconds,
   ]);
 
   const handleCountChange = (newCount) => {
@@ -505,6 +518,26 @@ function App() {
     document.addEventListener("fullscreenchange", handleFullscreenChange);
     return () => document.removeEventListener("fullscreenchange", handleFullscreenChange);
   }, []);
+
+  useEffect(() => {
+    if (
+      screen !== "turnQuestion" ||
+      !timerEnabled ||
+      questionTimerPaused ||
+      showAnswer ||
+      questionTimerRemaining <= 0
+    ) {
+      return undefined;
+    }
+
+    const timer = window.setTimeout(() => {
+      setQuestionTimerRemaining((remaining) =>
+        Math.max(0, remaining - 1)
+      );
+    }, 1000);
+
+    return () => window.clearTimeout(timer);
+  }, [screen, timerEnabled, questionTimerPaused, showAnswer, questionTimerRemaining]);
 
   async function exitMazeFullscreen() {
     if (document.fullscreenElement?.classList.contains("app")) {
@@ -909,13 +942,19 @@ function App() {
     ]);
 
     setShowAnswer(false);
+    setQuestionTimerRemaining(timerEnabled ? timerSeconds : 0);
+    setQuestionTimerPaused(false);
     setScreen("turnQuestion");
   }
 
   function advanceToNextPlayer() {
     setTurnDifficulty(null);
     setMovesRemoved(0);
-    setCurrentPlayerIndex((index) => (index + 1) % playerCount);
+    setCurrentPlayerIndex((index) =>
+      gameMode === "maze"
+        ? getNextActivePlayerIndex(index)
+        : (index + 1) % playerCount
+    );
 
     if (gameMode === "maze") {
       setShowMazeDifficultyOnReturn(true);
@@ -1359,6 +1398,53 @@ function App() {
               </div>
             </div>
           )}
+
+          <div className="board-size-selection timer-selection">
+            <h3 className="board-size-title">Answer Timer</h3>
+            <div className="timer-selection-content">
+              <div className="timer-enabled-options">
+                <button
+                  type="button"
+                  aria-pressed={!timerEnabled}
+                  className={`board-size-card ${!timerEnabled ? "selected" : ""}`}
+                  onClick={() => setTimerEnabled(false)}
+                >
+                  <strong>Off</strong>
+                  <span>No answer timer</span>
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={timerEnabled}
+                  className={`board-size-card ${timerEnabled ? "selected" : ""}`}
+                  onClick={() => setTimerEnabled(true)}
+                >
+                  <strong>On</strong>
+                  <span>Time each answer</span>
+                </button>
+              </div>
+              {timerEnabled && (
+                <label className="timer-duration-field">
+                  <span>Time per question</span>
+                  <div className="timer-duration-input">
+                    <input
+                      type="number"
+                      min="1"
+                      step="1"
+                      value={timerSeconds}
+                      aria-label="Answer timer duration in seconds"
+                      onChange={(event) => {
+                        const value = Number(event.target.value);
+                        if (Number.isSafeInteger(value) && value > 0) {
+                          setTimerSeconds(value);
+                        }
+                      }}
+                    />
+                    <span>seconds</span>
+                  </div>
+                </label>
+              )}
+            </div>
+          </div>
 
           {gameMode === "picture" && (
             <div className="picture-guesser-target-selection">
@@ -1969,6 +2055,35 @@ function App() {
               <span className="turn-question-difficulty">
                 {turnDifficulty} · {turnDifficulty === "Easy" ? "1 move" : turnDifficulty === "Medium" ? "2 moves" : "3 moves"}
               </span>
+              {timerEnabled && (
+                <div className="turn-question-timer-group">
+                  <span
+                    className={`turn-question-timer ${
+                      questionTimerRemaining <= timerSeconds * 0.1
+                        ? "timer-red"
+                        : questionTimerRemaining <= timerSeconds * 0.5
+                          ? "timer-yellow"
+                          : "timer-normal"
+                    }`}
+                    role="timer"
+                    aria-live="off"
+                  >
+                    {Math.floor(questionTimerRemaining / 60)
+                      .toString()
+                      .padStart(2, "0")}
+                    :
+                    {(questionTimerRemaining % 60).toString().padStart(2, "0")}
+                  </span>
+                  <button
+                    className="turn-question-timer-pause"
+                    type="button"
+                    disabled={questionTimerRemaining <= 0 || showAnswer}
+                    onClick={() => setQuestionTimerPaused((paused) => !paused)}
+                  >
+                    {questionTimerPaused ? "Resume" : "Pause"}
+                  </button>
+                </div>
+              )}
             </header>
 
             <section className="turn-question-card" aria-label="Question">

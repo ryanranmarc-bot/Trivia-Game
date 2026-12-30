@@ -486,8 +486,8 @@ const gilligansIsland = [
         id: "GilligansIsland-70",
         category: "Gilligan's Island",
         difficulty: "Hard",
-        question: "Who co-wrote the music for the Gilligan's Island theme song with Sherwood Schwartz?",
-        answer: "George Wyle"
+        question: "Who wrote the music for the Gilligan's Island theme song?",
+        answer: "Sherwood Schwartz and George Wyle"
     },
     {
         id: "GilligansIsland-71",

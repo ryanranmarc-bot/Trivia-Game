@@ -25,8 +25,8 @@ const drQuinn = [
         id: "DrQuinn-4",
         category: "Dr. Quinn, Medicine Woman",
         difficulty: "Medium",
-        question: "In the Dr. Quinn, Medicine Woman episode \"The Visitor\", which actress guest-stars as Dr. Mike's mother, who struggles to accept her daughter's frontier life?",
-        answer: "Jane Wyman"
+        question: "In Dr. Quinn, Medicine Woman episode, who is the actress that plays Dr. Michaela?",
+        answer: "Jane Seymour"
     },
     {
         id: "DrQuinn-5",
@@ -60,8 +60,8 @@ const drQuinn = [
         id: "DrQuinn-9",
         category: "Dr. Quinn, Medicine Woman",
         difficulty: "Hard",
-        question: "In the Dr. Quinn, Medicine Woman episode \"The Great American Medicine Show\", which actor plays the medicine-showman Dr. Mike tries to discredit?",
-        answer: "Robert Culp"
+        question: "In Dr. Quinn, Medicine Woman, who is the actor that plays Brian?",
+        answer: "Shawn Toovey"
     },
     {
         id: "DrQuinn-10",
@@ -116,13 +116,13 @@ const drQuinn = [
         id: "DrQuinn-17",
         category: "Dr. Quinn, Medicine Woman",
         difficulty: "Hard",
-        question: "In the Dr. Quinn, Medicine Woman episode \"The Secret\", which young actor plays the orphaned son of Ruby Johnson whom Dr. Mike takes in?",
-        answer: "Joseph Gordon-Levitt"
+        question: "In Dr. Quinn, Medicine Woman, who is the actor that plays Matthew?",
+        answer: "Chad Allen"
     },
     {
         id: "DrQuinn-18",
         category: "Dr. Quinn, Medicine Woman",
-        difficulty: "Medium",
+        difficulty: "Hard",
         question: "In the Dr. Quinn, Medicine Woman episode \"Portraits\", which country music star plays a famous Civil War photographer with diabetes who realizes he is going blind?",
         answer: "Kenny Rogers"
     },
@@ -230,8 +230,8 @@ const drQuinn = [
         id: "DrQuinn-33",
         category: "Dr. Quinn, Medicine Woman",
         difficulty: "Hard",
-        question: "In the Dr. Quinn, Medicine Woman episode \"Another Woman\", which Twin Peaks actress plays the woman living with Native Americans who falls for Sully?",
-        answer: "Sheryl Lee"
+        question: "In Dr. Quinn, Medicine Woman, who is the actor who plays Sully?",
+        answer: "Joe Lando"
     },
     {
         id: "DrQuinn-34",
@@ -307,8 +307,8 @@ const drQuinn = [
         id: "DrQuinn-44",
         category: "Dr. Quinn, Medicine Woman",
         difficulty: "Hard",
-        question: "In the Dr. Quinn, Medicine Woman episode \"Return Engagement\" (Part 1), which actor plays the stranger with close ties to Dr. Mike who arrives with his own agenda?",
-        answer: "Maxwell Caulfield"
+        question: "In Dr. Quinn, Medicine Woman, who is the actor that plays Jake Slicker?",
+        answer: "Jim Knobeloch"
     },
     {
         id: "DrQuinn-45",

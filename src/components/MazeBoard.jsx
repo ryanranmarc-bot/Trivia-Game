@@ -639,6 +639,17 @@ export function generateMaze(size, endingMode = "randomized") {
 
         if (hasWon) {
             const isFinalWinner = completedPlayerIndices.length >= playerPositions.length;
+            const finishPlace = completedPlayerIndices.indexOf(currentPlayerIndex) + 1;
+            const finishPlaceSuffix =
+                finishPlace % 100 >= 11 && finishPlace % 100 <= 13
+                    ? "th"
+                    : finishPlace % 10 === 1
+                        ? "st"
+                        : finishPlace % 10 === 2
+                            ? "nd"
+                            : finishPlace % 10 === 3
+                                ? "rd"
+                                : "th";
             return (
                 <div className="maze-container maze-victory-screen">
                     <div className="victory-content">
@@ -652,7 +663,9 @@ export function generateMaze(size, endingMode = "randomized") {
                         />
 
                         <p className="victory-eyebrow">Maze completed</p>
-                        <h1>{playerNames[currentPlayerIndex] || `Player ${currentPlayerIndex + 1}`} won!</h1>
+                        <h1>
+                            {playerNames[currentPlayerIndex] || `Player ${currentPlayerIndex + 1}`} got {finishPlace}{finishPlaceSuffix}
+                        </h1>
                         <p>
                             {isFinalWinner
                                 ? "Everyone has made it through the maze!"
