@@ -30,9 +30,9 @@ const gilligansIsland = [
     {
         id: "GilligansIsland-5",
         category: "Gilligan's Island",
-        difficulty: "Hard",
-        question: "What was Gilligan's first name?",
-        answer: "Willy"
+        difficulty: "Easy",
+        question: "In Gilligan's Island Season 1, which famed aviator crashes on the island and secretly sabotages his own repaired plane because he is afraid to fly?",
+        answer: "Wrongway Feldman"
     },
     {
         id: "GilligansIsland-6",
@@ -86,9 +86,9 @@ const gilligansIsland = [
     {
         id: "GilligansIsland-13",
         category: "Gilligan's Island",
-        difficulty: "Hard",
-        question: "What is the Skipper's real name?",
-        answer: "Jonas Grumby"
+        difficulty: "Easy",
+        question: "In Gilligan's Island Season 1, how much money does Gilligan win from Mr. Howell in a putting contest?",
+        answer: "$3 million"
     },
     {
         id: "GilligansIsland-14",
@@ -262,8 +262,8 @@ const gilligansIsland = [
         id: "GilligansIsland-38",
         category: "Gilligan's Island",
         difficulty: "Hard",
-        question: "What was the name of the rock group that visited the island in 'Don't Bug the Mosquitoes'?",
-        answer: "The Mosquitoes"
+        question: "In \"Don't Bug the Mosquitoes\", what is the name of the band the male castaways form hoping to become The Mosquitoes' backup band?",
+        answer: "The Gnats"
     },
     {
         id: "GilligansIsland-39",
@@ -275,23 +275,23 @@ const gilligansIsland = [
     {
         id: "GilligansIsland-40",
         category: "Gilligan's Island",
-        difficulty: "Medium",
-        question: "In 'So Sorry, My Island Now,' what nationality is the sailor who captures the castaways?",
-        answer: "Japanese"
+        difficulty: "Easy",
+        question: "In Gilligan's Island Season 1, what does Gilligan initially mistake for a sea serpent in the lagoon?",
+        answer: "The periscope of a tiny one-man Japanese submarine"
     },
     {
         id: "GilligansIsland-41",
         category: "Gilligan's Island",
-        difficulty: "Easy",
-        question: "In 'Voodoo,' which castaway is transformed into a zombie?",
-        answer: "The Professor"
+        difficulty: "Medium",
+        question: "In \"Voodoo\", how does Gilligan get rid of the witch-doctor after the Skipper breaks the spell on the Professor?",
+        answer: "He makes a voodoo doll of the witch-doctor and sticks a pin in it"
     },
     {
         id: "GilligansIsland-42",
         category: "Gilligan's Island",
-        difficulty: "Hard",
-        question: "In 'Gilligan Goes Gung-Ho,' what item does Mr. Howell take from the Skipper?",
-        answer: "Binoculars"
+        difficulty: "Medium",
+        question: "In \"Gilligan Goes Gung-Ho\", what happens when Deputy Gilligan tries to keep law and order as a search plane approaches?",
+        answer: "He locks all the castaways—and himself—inside the cave jail"
     },
     {
         id: "GilligansIsland-43",
@@ -303,23 +303,23 @@ const gilligansIsland = [
     {
         id: "GilligansIsland-44",
         category: "Gilligan's Island",
-        difficulty: "Medium",
-        question: "What was inside the treasure chest discovered in 'Plant You Now, Dig You Later'?",
+        difficulty: "Easy",
+        question: "In Gilligan's Island Season 1, what is actually inside the chained treasure chest Gilligan digs up?",
         answer: "Cannonballs"
     },
     {
         id: "GilligansIsland-45",
         category: "Gilligan's Island",
-        difficulty: "Medium",
-        question: "What is the name of the big-game hunter who tries to hunt Gilligan in 'The Hunter'?",
-        answer: "Jonathan Kincaid"
+        difficulty: "Hard",
+        question: "In \"The Hunter\", what is the name of Jonathan Kincaid's assistant played by Harold Sakata?",
+        answer: "Ramoo"
     },
     {
         id: "GilligansIsland-46",
         category: "Gilligan's Island",
         difficulty: "Medium",
-        question: "In 'The Producer,' what Shakespeare play do the castaways turn into a musical?",
-        answer: "Hamlet"
+        question: "In \"The Producer\", which actor guest-stars as the egocentric Hollywood producer Harold Hecuba?",
+        answer: "Phil Silvers"
     },
     {
         id: "GilligansIsland-47",
@@ -395,15 +395,15 @@ const gilligansIsland = [
         id: "GilligansIsland-57",
         category: "Gilligan's Island",
         difficulty: "Medium",
-        question: "In 'Our Vines Have Tender Apes,' what is the ape-man actually revealed to be?",
-        answer: "A Hollywood actor preparing for a role"
+        question: "In \"Our Vines Have Tender Apes\", what is the name of the actor pretending to be a savage jungle lord?",
+        answer: "Tongo"
     },
     {
         id: "GilligansIsland-58",
         category: "Gilligan's Island",
         difficulty: "Medium",
-        question: "In 'The Big Gold Strike,' what valuable resource does Mr. Howell discover on the island?",
-        answer: "Gold"
+        question: "In Gilligan's Island Season 1, what causes the inflatable life raft to sink into the lagoon?",
+        answer: "Everyone secretly smuggles gold aboard"
     },
     {
         id: "GilligansIsland-59",
@@ -430,15 +430,15 @@ const gilligansIsland = [
         id: "GilligansIsland-62",
         category: "Gilligan's Island",
         difficulty: "Medium",
-        question: "In 'Gilligan's Living Doll,' what unusual mechanical visitor arrives on the island?",
-        answer: "A robot"
+        question: "In \"Gilligan's Living Doll\", what good-luck charm does Gilligan attach to the robot that ends up demagnetizing its memory bank?",
+        answer: "A rabbit's foot"
     },
     {
         id: "GilligansIsland-63",
         category: "Gilligan's Island",
         difficulty: "Medium",
-        question: "What is the name of the episode in which a lion arrives on the island?",
-        answer: "Feed the Kitty"
+        question: "In \"Feed the Kitty\", what canned food does Gilligan use to train the lion?",
+        answer: "Corned beef"
     },
     {
         id: "GilligansIsland-64",
@@ -524,68 +524,68 @@ const gilligansIsland = [
         question: "What was the name of the animated science-fiction spinoff that premiered in 1982?",
         answer: "Gilligan's Planet"
     },
-        {
+    {
         id: "GilligansIsland-76",
         category: "Gilligan's Island",
         difficulty: "Medium",
-        question: "In 'Pass the Vegetables, Please,' what unusual property do the vegetables have that causes the castaways to develop superhuman abilities?",
-        answer: "They are radioactive"
+        question: "In \"Pass the Vegetables, Please\", what does the Professor make the castaways eat to cure them after they consume radioactive vegetables?",
+        answer: "Plant-based soap"
     },
     {
         id: "GilligansIsland-77",
         category: "Gilligan's Island",
         difficulty: "Medium",
-        question: "What unusual condition allows the Skipper to figure out how to turn the radio into a transmitter?",
-        answer: "Sleepwalking"
+        question: "In Gilligan's Island Season 1, what is the name of the aviatrix on an around-the-world flight whom Gilligan accidentally contacts by banging on the radio?",
+        answer: "Alice McNeil"
     },
     {
         id: "GilligansIsland-78",
         category: "Gilligan's Island",
-        difficulty: "Hard",
-        question: "How much money does Mr. Howell lose to Gilligan in a golf competition?",
-        answer: "Three million dollars"
+        difficulty: "Medium",
+        question: "In Gilligan's Island Season 1, what animal leads Gilligan to an underground cave full of fresh water?",
+        answer: "A wet frog"
     },
     {
         id: "GilligansIsland-79",
         category: "Gilligan's Island",
         difficulty: "Medium",
-        question: "In 'Seer Gilligan,' what does Gilligan eat that temporarily gives him the ability to read minds?",
-        answer: "Sunflower seeds"
+        question: "In \"Seer Gilligan\", why does Gilligan burn the bush containing the mind-reading seeds?",
+        answer: "Because everyone started fighting and arguing when they could read each other's minds"
     },
     {
         id: "GilligansIsland-80",
         category: "Gilligan's Island",
-        difficulty: "Hard",
-        question: "In 'Hi-Fi Gilligan,' what unusual ability does Gilligan develop after being struck on the head?",
-        answer: "His mouth becomes a radio receiver"
+        difficulty: "Medium",
+        question: "In \"Hi-Fi Gilligan\", what gets knocked loose in Gilligan's mouth to turn him into a radio receiver?",
+        answer: "A filling in his tooth"
     },
     {
         id: "GilligansIsland-81",
         category: "Gilligan's Island",
         difficulty: "Medium",
-        question: "In 'Smile, You're on Mars Camera,' what do NASA scientists mistakenly believe they are seeing when the castaways appear covered in glue and feathers?",
-        answer: "Life on Mars"
+        question: "In \"Smile, You're on Mars Camera\", what happens to the Mars Probe after the scientists mistake the feathered castaways for chicken people?",
+        answer: "Gilligan trips over the Probe and breaks it"
     },
     {
         id: "GilligansIsland-82",
         category: "Gilligan's Island",
-        difficulty: "Hard",
-        question: "In 'Quick Before It Sinks,' what mistake causes the Professor to incorrectly believe the island is sinking?",
-        answer: "Gilligan moves the Professor's water-level measuring stick"
+        difficulty: "Medium",
+        question: "In \"Quick Before It Sinks\", why was Gilligan moving the Professor's water-level measuring stick?",
+        answer: "He was using it to catch lobsters"
     },
     {
         id: "GilligansIsland-83",
         category: "Gilligan's Island",
         difficulty: "Easy",
-        question: "In 'Up at Bat,' what animal bites Gilligan and convinces him that he is turning into a vampire?",
-        answer: "A bat"
+        question: "In \"Up at Bat\", what kind of bat does the Professor reveal actually bit Gilligan?",
+        answer: "A fruit bat"
     },
     {
         id: "GilligansIsland-84",
         category: "Gilligan's Island",
-        difficulty: "Hard",
-        question: "In 'Where There's a Will,' what are the castaways actually preparing when Mr. Howell mistakenly believes they are plotting to kill him?",
-        answer: "A surprise party with a wild boar"
+        difficulty: "Medium",
+        question: "In \"Where There's a Will\", what does Mr. Howell lead the castaways to believe happened to him while he hides from them?",
+        answer: "That he fell into quicksand"
     },
     {
         id: "GilligansIsland-85",
@@ -593,8 +593,427 @@ const gilligansIsland = [
         difficulty: "Hard",
         question: "In 'It's a Bird, It's a Plane,' what unusual military equipment washes ashore that the Professor hopes to use for a rescue?",
         answer: "A jet pack"
+    },
+    {
+        id: "GilligansIsland-86",
+        category: "Gilligan's Island",
+        difficulty: "Easy",
+        question: "In Gilligan's Island Season 1, what is the full name of the Skipper?",
+        answer: "Jonas Grumby"
+    },
+    {
+        id: "GilligansIsland-87",
+        category: "Gilligan's Island",
+        difficulty: "Easy",
+        question: "In Gilligan's Island Season 1, where does the castaways' second community hut end up after a bad storm hits?",
+        answer: "Floating in the lagoon"
+    },
+    {
+        id: "GilligansIsland-88",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "In Gilligan's Island Season 1, what animal turns out to be the \"thief\" that robbed the supply hut and stole Gilligan's clothes?",
+        answer: "A chimpanzee"
+    },
+    {
+        id: "GilligansIsland-89",
+        category: "Gilligan's Island",
+        difficulty: "Easy",
+        question: "In Gilligan's Island Season 1, who is elected President of the island instead of Mr. Howell or the Skipper?",
+        answer: "Gilligan"
+    },
+    {
+        id: "GilligansIsland-90",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "In Gilligan's Island Season 1, which famous voice actor provides the voice of the migratory duck in \"Sound of Quacking\"?",
+        answer: "Mel Blanc"
+    },
+    {
+        id: "GilligansIsland-91",
+        category: "Gilligan's Island",
+        difficulty: "Easy",
+        question: "In Gilligan's Island Season 1, what substance do the castaways use to patch the S.S. Minnow before discovering it isn't permanent?",
+        answer: "Glue made from tree sap"
+    },
+    {
+        id: "GilligansIsland-92",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "In Gilligan's Island Season 1, which ancient witch doctor does Gilligan disguise himself as to cure the Skipper's curse?",
+        answer: "The Great Watubi"
+    },
+    {
+        id: "GilligansIsland-93",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "In Gilligan's Island Season 1, what historical role does Ginger play in Thurston Howell's on-island play?",
+        answer: "Cleopatra"
+    },
+    {
+        id: "GilligansIsland-94",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "In Gilligan's Island Season 1, what happens when the castaways hear on the radio that a rescue boat is close on Christmas Eve?",
+        answer: "It rescues a different set of castaways"
+    },
+    {
+        id: "GilligansIsland-95",
+        category: "Gilligan's Island",
+        difficulty: "Hard",
+        question: "In Gilligan's Island Season 1, what is the name of the gangster played by Larry Storch who hides out on the island with half a million dollars?",
+        answer: "Jackson Farrell"
+    },
+    {
+        id: "GilligansIsland-96",
+        category: "Gilligan's Island",
+        difficulty: "Hard",
+        question: "In Gilligan's Island Season 1, what is the code name for the Pentagon missile test aimed at the island?",
+        answer: "Operation Powderkeg"
+    },
+    {
+        id: "GilligansIsland-97",
+        category: "Gilligan's Island",
+        difficulty: "Easy",
+        question: "In Gilligan's Island Season 1, which future movie star guest-stars as the Jungle Boy?",
+        answer: "Kurt Russell"
+    },
+    {
+        id: "GilligansIsland-98",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "In Gilligan's Island Season 1, what ancient Greek comedy inspires the women to separate and build their own camp?",
+        answer: "Lysistrata"
+    },
+    {
+        id: "GilligansIsland-99",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "In Gilligan's Island Season 1, what happens to super surfer Duke Williams after he leaves the island on a tsunami?",
+        answer: "He hits his head on a rock in Hawaii and develops amnesia"
+    },
+    {
+        id: "GilligansIsland-100",
+        category: "Gilligan's Island",
+        difficulty: "Easy",
+        question: "In Gilligan's Island Season 1, what draws a gorilla to Mrs. Howell—and later to Gilligan?",
+        answer: "Mrs. Howell's perfume"
+    },
+    {
+        id: "GilligansIsland-101",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "In Gilligan's Island Season 1, why does the Skipper plan to dress up as a headhunter and capture the castaways?",
+        answer: "To let Gilligan \"rescue\" them and feel like a hero"
+    },
+    {
+        id: "GilligansIsland-102",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "In Gilligan's Island Season 1, where does Wrongway Feldman end up after the castaways drive him off the island a second time?",
+        answer: "Another uncharted island where he is pampered by native women"
+    },
+    {
+        id: "GilligansIsland-103",
+        category: "Gilligan's Island",
+        difficulty: "Easy",
+        question: "In Gilligan's Island Season 1, whom does Mrs. Howell originally try to play matchmaker for?",
+        answer: "Gilligan and Mary Ann"
+    },
+    {
+        id: "GilligansIsland-104",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "In Gilligan's Island Season 1, what instrument do the Howells end up playing when Mrs. Howell forms an island orchestra?",
+        answer: "Mr. Howell plays the triangle (and Mrs. Howell conducts)"
+    },
+    {
+        id: "GilligansIsland-105",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "In Gilligan's Island Season 1, what are the castaways actually looking for when they follow a parrot named Sam into a cave?",
+        answer: "A box of crackers (instead of the gangsters' jewelry)"
+    },
+    {
+        id: "GilligansIsland-106",
+        category: "Gilligan's Island",
+        difficulty: "Easy",
+        question: "In Gilligan's Island Season 1, what kind of races do Mr. Howell and the Skipper bet on, resulting in Gilligan becoming the Howells' man-servant?",
+        answer: "Turtle races"
+    },
+    {
+        id: "GilligansIsland-107",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "In Gilligan's Island Season 1, what is the name of the \"lucky stone\" Gilligan finds that supposedly grants three wishes?",
+        answer: "The Eye of the Idol"
+    },
+    {
+        id: "GilligansIsland-108",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "In Gilligan's Island Season 1, what causes the Skipper to get amnesia at the start of \"Forget Me Not\"?",
+        answer: "Gilligan accidentally knocks him out cold while building a signal tower"
+    },
+    {
+        id: "GilligansIsland-109",
+        category: "Gilligan's Island",
+        difficulty: "Hard",
+        question: "In Gilligan's Island Season 1, which Akira Kurosawa film inspires the conflicting diary flashbacks of the Japanese sailor's arrival?",
+        answer: "Rashomon"
+    },
+    {
+        id: "GilligansIsland-110",
+        category: "Gilligan's Island",
+        difficulty: "Easy",
+        question: "In Gilligan's Island Season 1, what happens to the Professor's phosphorescent dye marker before it can be launched on a raft?",
+        answer: "Gilligan accidentally eats it while being force-fed"
+    },
+    {
+        id: "GilligansIsland-111",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "In Gilligan's Island Season 1, what causes the cake for Gilligan's party to blow up?",
+        answer: "Gilligan switches flash powder with the flour used to bake the cake"
+    },
+    {
+        id: "GilligansIsland-112",
+        category: "Gilligan's Island",
+        difficulty: "Hard",
+        question: "In Gilligan's Island Season 1, who is the reclusive, snobbish painter played by Harold J. Stone?",
+        answer: "Alexandre Gregor Dubov"
+    },
+    {
+        id: "GilligansIsland-113",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "In Gilligan's Island Season 1, what name do the Howells briefly give Gilligan after deciding to adopt him?",
+        answer: "Gilligan Thurston Howell IV"
+    },
+    {
+        id: "GilligansIsland-114",
+        category: "Gilligan's Island",
+        difficulty: "Easy",
+        question: "In the Gilligan's Island Season 1 finale, what does the Professor actually do to \"operate\" on Gilligan's swollen nose?",
+        answer: "Nothing—they just bandage it and wait for the swelling to go down"
+    },
+    {
+        id: "GilligansIsland-115",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "In Gilligan's Island Season 2, how does Gilligan defeat the Native Warrior in a spear-throwing duel for the chief's daughter?",
+        answer: "Coconuts drop on the Warrior's head and knock him out"
+    },
+    {
+        id: "GilligansIsland-116",
+        category: "Gilligan's Island",
+        difficulty: "Easy",
+        question: "In Gilligan's Island Season 2, who wins the \"Miss Castaway\" beauty pageant after Gilligan casts the deciding vote?",
+        answer: "Gladys the Monkey"
+    },
+    {
+        id: "GilligansIsland-117",
+        category: "Gilligan's Island",
+        difficulty: "Hard",
+        question: "In Gilligan's Island Season 2, what is the full name of the exiled dictator played by Nehemiah Persoff who declares himself President of the island?",
+        answer: "Pancho Hernando Gonzales Enrico Rodriguez"
+    },
+    {
+        id: "GilligansIsland-118",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "In Gilligan's Island Season 2, why can't Gilligan actually claim the $1 million Argentinian Sweepstakes ticket that Mr. Howell finds?",
+        answer: "The ticket was from the previous year"
+    },
+    {
+        id: "GilligansIsland-119",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "In Gilligan's Island Season 2, what honor does the castaways' silent movie win after it washes away on a raft?",
+        answer: "The grand prize at the Cannes Film Festival"
+    },
+    {
+        id: "GilligansIsland-120",
+        category: "Gilligan's Island",
+        difficulty: "Easy",
+        question: "In Gilligan's Island Season 2, why do the Howells discover they aren't actually bankrupt after hearing a radio report?",
+        answer: "It was Powell Industries that collapsed, not Howell Industries"
+    },
+    {
+        id: "GilligansIsland-121",
+        category: "Gilligan's Island",
+        difficulty: "Hard",
+        question: "In Gilligan's Island Season 2, what are the names of the two Soviet cosmonauts who land off course on the island?",
+        answer: "Ivan and Igor"
+    },
+    {
+        id: "GilligansIsland-122",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "In Gilligan's Island Season 2, why did the Skipper stage his own kidnapping by headhunters in \"The Chain of Command\"?",
+        answer: "To test Gilligan's ability to take charge as a leader"
+    },
+    {
+        id: "GilligansIsland-123",
+        category: "Gilligan's Island",
+        difficulty: "Hard",
+        question: "In Gilligan's Island Season 2, what is the name of the supposedly deadly bug that everyone fears will kill them within 24 hours?",
+        answer: "The Mantis Khani"
+    },
+    {
+        id: "GilligansIsland-124",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "In Gilligan's Island Season 2, what do Gilligan and the Professor accidentally discover that drags Gilligan's neck chain and Mr. Howell's watch toward the WWII mine?",
+        answer: "The mine is magnetized"
+    },
+    {
+        id: "GilligansIsland-125",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "In Gilligan's Island Season 2, which actress guest-stars as socialite Erika Tiffany-Smith?",
+        answer: "Zsa Zsa Gabor"
+    },
+    {
+        id: "GilligansIsland-126",
+        category: "Gilligan's Island",
+        difficulty: "Hard",
+        question: "In Gilligan's Island Season 2, what turns out to have actually fired the spear gun that killed Randolph Blake?",
+        answer: "Slamming the door"
+    },
+    {
+        id: "GilligansIsland-127",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "In Gilligan's Island Season 2, what washes onto the shore of the lagoon that the Professor uses to build a telephone?",
+        answer: "An international underwater telephone cable"
+    },
+    {
+        id: "GilligansIsland-128",
+        category: "Gilligan's Island",
+        difficulty: "Hard",
+        question: "In Gilligan's Island Season 2, what is the name of Mary Ann's supposed hometown sweetheart whom she actually made up?",
+        answer: "Horace Higgenbothum"
+    },
+    {
+        id: "GilligansIsland-129",
+        category: "Gilligan's Island",
+        difficulty: "Easy",
+        question: "In Gilligan's Island Season 2, why do the castaways boycott the Howells' cotillion in \"Love Me, Love My Skipper\"?",
+        answer: "They mistakenly believe the Skipper wasn't invited (he had dropped his invitation)"
+    },
+    {
+        id: "GilligansIsland-130",
+        category: "Gilligan's Island",
+        difficulty: "Easy",
+        question: "In Gilligan's Island Season 2, how does Gilligan solve the problem of a gorilla throwing World War II hand grenades?",
+        answer: "He teaches the gorilla to throw them into the lagoon"
+    },
+    {
+        id: "GilligansIsland-131",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "In Gilligan's Island Season 2, why does the Professor ask Ginger to pretend she can predict the future and tell everyone a rescue boat is coming?",
+        answer: "To give the arguing castaways hope and cure their \"Island Madness\""
+    },
+    {
+        id: "GilligansIsland-132",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "In Gilligan's Island Season 2, what does the Skipper mistakenly think Gilligan accidentally drank while they are trying to stop a volcano from erupting?",
+        answer: "Nitroglycerin"
+    },
+    {
+        id: "GilligansIsland-133",
+        category: "Gilligan's Island",
+        difficulty: "Easy",
+        question: "In Gilligan's Island Season 2, how much money does Mr. Howell offer the castaways to get him off the island so he can stop an imposter from selling his stocks?",
+        answer: "One million dollars"
+    },
+    {
+        id: "GilligansIsland-134",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "In \"Gilligan vs. Gilligan\", what is the Russian agent's shiny gold pocket knife actually used as?",
+        answer: "A two-way radio"
+    },
+    {
+        id: "GilligansIsland-135",
+        category: "Gilligan's Island",
+        difficulty: "Hard",
+        question: "In \"Man with a Net\", what rare butterfly is Lord Beasley Waterford searching for on the island?",
+        answer: "The Pussycat Swallowtail"
+    },
+    {
+        id: "GilligansIsland-136",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "In \"Hair Today, Gone Tomorrow\", what actually caused Gilligan's and the Skipper's hair to turn white and fall out?",
+        answer: "The bleach Gilligan was using for the laundry"
+    },
+    {
+        id: "GilligansIsland-137",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "In \"Ring Around Gilligan\", what famous location does Dr. Boris Balinkoff plan to have the mind-controlled castaways rob?",
+        answer: "Fort Knox"
+    },
+    {
+        id: "GilligansIsland-138",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "In \"Topsy-Turvy\", how does Gilligan scare the headhunters into fleeing the island?",
+        answer: "He tricks them into drinking a berry potion that makes them see 35 castaways"
+    },
+    {
+        id: "GilligansIsland-139",
+        category: "Gilligan's Island",
+        difficulty: "Easy",
+        question: "In \"The Invasion\", what era do the \"top secret\" U.S. defense plans inside the briefcase actually turn out to be from?",
+        answer: "World War I"
+    },
+    {
+        id: "GilligansIsland-140",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "In \"The Kidnapper\", which comedian guest-stars as the kidnapper Norbett Wiley?",
+        answer: "Don Rickles"
+    },
+    {
+        id: "GilligansIsland-141",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "In \"And Then There Were None\", where were the missing castaways actually trapped?",
+        answer: "An old World War II Japanese munitions pit"
+    },
+    {
+        id: "GilligansIsland-142",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "In \"All About Eva\", what does Eva Grubb do after the girls give her a makeover that makes her look exactly like Ginger?",
+        answer: "She ties up Ginger and leaves in the boat to pose as her in Hollywood"
+    },
+    {
+        id: "GilligansIsland-143",
+        category: "Gilligan's Island",
+        difficulty: "Hard",
+        question: "In \"Take a Dare\", where does contestant George Barkley learn his $10,000 prize money was hidden?",
+        answer: "In a secret compartment inside his transmitter"
+    },
+    {
+        id: "GilligansIsland-144",
+        category: "Gilligan's Island",
+        difficulty: "Medium",
+        question: "In \"Court-Martial\", which castaway does the Maritime Board initially blame for the loss of the S.S. Minnow?",
+        answer: "The Skipper"
+    },
+    {
+        id: "GilligansIsland-145",
+        category: "Gilligan's Island",
+        difficulty: "Easy",
+        question: "In \"Lovey's Secret Admirer\", who turns out to actually be writing the love letters to Mrs. Howell?",
+        answer: "Mr. Howell (Thurston)"
     }
-
 ];
 
 export default gilligansIsland;
