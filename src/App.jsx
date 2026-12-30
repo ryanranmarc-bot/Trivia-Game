@@ -1941,6 +1941,16 @@ function App() {
                 Kung Fu Panda
               </button>
 
+              <button
+                className={`selection-button ${category === "Hawaii Five-0" ? "selected" : ""}`}
+                onClick={() => {
+                  setCategory("Hawaii Five-0");
+                  setUsedQuestions([]);
+                }}
+              >
+                Hawaii Five-0
+              </button>
+
             </div>
 
             <div>
