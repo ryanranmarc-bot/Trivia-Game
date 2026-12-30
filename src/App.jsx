@@ -37,7 +37,7 @@ const pictureGuesserTitles = {
   "spiderman-nwh": "Spider-Man: No Way Home",
   "the-proposal": "The Proposal",
   "tpg": "The Perfect Game",
-  "vampire-diaries": "The Vampire Diaries",
+  "vampire-diaries": "Vampire Diaries",
   "wild-kratts-creature-christmas": "Wild Kratts: A Creature Christmas",
   "zack-and-cody": "The Suite Life of Zack & Cody",
 };

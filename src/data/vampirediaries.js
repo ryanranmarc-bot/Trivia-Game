@@ -1086,112 +1086,112 @@ const vampireDiaries = [
     },
     {
         id: "VampireDiaries-156",
-        category: "The Vampire Diaries",
+        category: "Vampire Diaries",
         difficulty: "Medium",
         question: "In the Season 8 premiere (\"Hello, Brother\"), what ancient Greek myth do Bonnie and Alaric connect to Enzo's killing methods and the vault monster?",
         answer: "Sirens (The Messengers of the Devil)"
     },
     {
         id: "VampireDiaries-157",
-        category: "The Vampire Diaries",
+        category: "Vampire Diaries",
         difficulty: "Medium",
         question: "In Season 8's \"Today Will Be Different,\" how does Sybil alter Damon's memories after killing Sarah Salvatore?",
         answer: "She replaces his memories of Elena with herself"
     },
     {
         id: "VampireDiaries-158",
-        category: "The Vampire Diaries",
+        category: "Vampire Diaries",
         difficulty: "Medium",
         question: "In Season 8's \"You Decided That I Was Worth Saving,\" whom does Bonnie choose when Sybil forces her to pick between Damon and Enzo?",
         answer: "Enzo"
     },
     {
         id: "VampireDiaries-159",
-        category: "The Vampire Diaries",
+        category: "Vampire Diaries",
         difficulty: "Easy",
         question: "In Season 8's \"An Eternity of Misery,\" which former Mystic Falls character does Damon reveal he killed when Matt Donovan finds the body?",
         answer: "Tyler Lockwood"
     },
     {
         id: "VampireDiaries-160",
-        category: "The Vampire Diaries",
+        category: "Vampire Diaries",
         difficulty: "Medium",
         question: "In Season 8's \"Coming Home Was a Mistake,\" how does Bonnie forcibly switch Enzo's humanity back on?",
         answer: "She traps him inside the cabin with a magical candle and sets it on fire"
     },
     {
         id: "VampireDiaries-161",
-        category: "The Vampire Diaries",
+        category: "Vampire Diaries",
         difficulty: "Medium",
         question: "In Season 8's \"Detoured on Some Random Backwoods Path to Hell,\" what deal does Stefan make with Cade to save Caroline's twins?",
         answer: "He offers up his own soul to serve Cade instead of Lizzie and Josie"
     },
     {
         id: "VampireDiaries-162",
-        category: "The Vampire Diaries",
+        category: "Vampire Diaries",
         difficulty: "Medium",
         question: "In Season 8's \"The Next Time I Hurt Somebody, It Could Be You,\" what Christmas gift from Caroline causes Damon to rip out Sybil's heart?",
         answer: "Elena's old necklace"
     },
     {
         id: "VampireDiaries-163",
-        category: "The Vampire Diaries",
+        category: "Vampire Diaries",
         difficulty: "Hard",
         question: "In Season 8's \"We Have History Together,\" where had Matt's father originally thrown the Maxwell bell to get rid of it?",
         answer: "Into the lake under Wickery Bridge"
     },
     {
         id: "VampireDiaries-164",
-        category: "The Vampire Diaries",
+        category: "Vampire Diaries",
         difficulty: "Medium",
         question: "In Season 8's \"The Simple Intimacy of the Near Touch,\" what does Bonnie suggest to Enzo after he gives her a vial of his blood hoping she will become a vampire?",
         answer: "That Enzo take the cure instead"
     },
     {
         id: "VampireDiaries-165",
-        category: "The Vampire Diaries",
+        category: "Vampire Diaries",
         difficulty: "Medium",
         question: "In Season 8's \"Nostalgia's a Bitch,\" at which ring of the Maxwell bell does Damon stop Matt from destroying Mystic Falls?",
         answer: "The eleventh ring"
     },
     {
         id: "VampireDiaries-166",
-        category: "The Vampire Diaries",
+        category: "Vampire Diaries",
         difficulty: "Easy",
         question: "In Season 8's \"You Made a Choice to Be Good,\" who kills Enzo at the house in New York?",
         answer: "Stefan Salvatore"
     },
     {
         id: "VampireDiaries-167",
-        category: "The Vampire Diaries",
+        category: "Vampire Diaries",
         difficulty: "Hard",
         question: "In Season 8's \"What Are You?,\" which two ancestors created the Maxwell bell and trapped the sirens in 1790?",
         answer: "Matt's ancestor Ethan and Bonnie's ancestor Beatrice"
     },
     {
         id: "VampireDiaries-168",
-        category: "The Vampire Diaries",
+        category: "Vampire Diaries",
         difficulty: "Medium",
         question: "In Season 8's \"The Lies Will Catch Up to You,\" why does Kai Parker offer to help Damon and Alaric defeat Cade?",
         answer: "To be brought back fully from Hell in exchange for waking up Elena"
     },
     {
         id: "VampireDiaries-169",
-        category: "The Vampire Diaries",
+        category: "Vampire Diaries",
         difficulty: "Easy",
         question: "In Season 8's \"It's Been a Hell of a Ride,\" who takes control of Hell after Stefan kills Cade?",
         answer: "Katherine Pierce"
     },
     {
         id: "VampireDiaries-170",
-        category: "The Vampire Diaries",
+        category: "Vampire Diaries",
         difficulty: "Medium",
         question: "In Season 8's \"We're Planning a June Wedding,\" whose resurrected character rings the Maxwell bell to bring hellfire to Mystic Falls while everyone is distracted?",
         answer: "Vicki Donovan"
     },
     {
         id: "VampireDiaries-171",
-        category: "The Vampire Diaries",
+        category: "Vampire Diaries",
         difficulty: "Easy",
         question: "In the series finale (\"I Was Feeling Epic\"), how does Stefan stop Damon from sacrificing himself to keep Katherine in Hell?",
         answer: "He injects Damon with his blood to make him human and takes his place in the tunnels"
