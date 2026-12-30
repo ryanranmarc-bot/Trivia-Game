@@ -1355,17 +1355,17 @@ function App() {
                     <span>
                       {size === 5
                         ? " Very Small"
-                      : size === 9
-                      ? " Small"
-                      : size === 15
-                      ? " Medium"
-                      : size === 21
-                      ? " Large"
-                      : size === 30
-                      ? " Extra Large"
-                      : size === 50
-                      ? " Huge"
-                                : ""}
+                        : size === 9
+                          ? " Small"
+                          : size === 15
+                            ? " Medium"
+                            : size === 21
+                              ? " Large"
+                              : size === 30
+                                ? " Extra Large"
+                                : size === 50
+                                  ? " Huge"
+                                  : ""}
                     </span>
                   </button>
                 ))}
@@ -2068,13 +2068,12 @@ function App() {
               {timerEnabled && (
                 <div className="turn-question-timer-group">
                   <span
-                    className={`turn-question-timer ${
-                      questionTimerRemaining <= timerSeconds * 0.1
+                    className={`turn-question-timer ${questionTimerRemaining <= timerSeconds * 0.1
                         ? "timer-red"
                         : questionTimerRemaining <= timerSeconds * 0.5
                           ? "timer-yellow"
                           : "timer-normal"
-                    }`}
+                      }`}
                     role="timer"
                     aria-live="off"
                   >
